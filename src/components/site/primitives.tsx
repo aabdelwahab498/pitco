@@ -110,7 +110,7 @@ export function PageHero({ eyebrow, label, title, intro, image, crumbs, aside }:
         <div className="container-site relative pt-36 pb-14 md:pb-20">
           {crumbs && <Breadcrumbs items={crumbs} light />}
           <Label light className="mt-8">{label ?? eyebrow}</Label>
-          <h1 className="display mt-6 max-w-6xl overflow-hidden"><span className="animate-lineup block">{title}</span></h1>
+          <h1 className="display mt-6 max-w-6xl overflow-hidden pb-[0.12em]"><span className="animate-lineup block">{title}</span></h1>
           {intro && <p className="mt-8 max-w-xl text-lg leading-8 text-on-image/75">{intro}</p>}
         </div>
       </section>

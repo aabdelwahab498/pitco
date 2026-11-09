@@ -40,7 +40,7 @@ function ProjectPage() {
         <div className="container-site relative pb-12 md:pb-16">
           <Breadcrumbs light items={[{ label: "سابقة أعمالنا", to: "/projects" }, { label: p.name }]} />
           <p className="label-en mt-10 text-on-image/60">PROJECT {num(index)} — {categoryLabel(p.category)}</p>
-          <h1 className="display mt-6 max-w-6xl overflow-hidden"><span className="animate-lineup block">{p.name}</span></h1>
+          <h1 className="display mt-6 max-w-6xl overflow-hidden pb-[0.12em]"><span className="animate-lineup block">{p.name}</span></h1>
         </div>
       </section>
 

@@ -33,7 +33,7 @@ function Portfolio() {
             <p className="label-en text-muted-foreground">{String(projects.length).padStart(2, "0")} PROJECTS</p>
           </div>
           <div className="mt-12 grid gap-10 md:grid-cols-12 md:items-end">
-            <h1 className="display overflow-hidden text-charcoal md:col-span-9"><span className="animate-lineup block">أعمال تتحدث عن نفسها.</span></h1>
+            <h1 className="display overflow-hidden pb-[0.12em] text-charcoal md:col-span-9"><span className="animate-lineup block">أعمال تتحدث عن نفسها.</span></h1>
             <p className="leading-7 text-muted-foreground md:col-span-3">
               مختارات من سابقة أعمال بيتكو كما وردت في بيانات الشركة. الصور المعروضة توضيحية لحين توفير صور المشروعات الفعلية.
             </p>

@@ -32,14 +32,14 @@ function Home() {
         <div className="hero-overlay absolute inset-0" />
         <IllustrativeBadge className="top-28 bottom-auto left-5" />
 
-        <div className="container-site relative flex h-full flex-col justify-end pb-10 md:pb-14">
+        <div className="container-site relative flex h-full flex-col justify-end pb-24 md:pb-14">
           <div className="hidden justify-between md:flex">
             <p className="label-en text-on-image/60">THE BUILT LANDSCAPE</p>
             <p className="label-en text-on-image/60">CONSTRUCTION · LANDSCAPE · IRRIGATION</p>
           </div>
-          <h1 className="mt-6 font-bold tracking-[-0.03em]" style={{ fontSize: "clamp(3.4rem, 11.5vw, 11.5rem)", lineHeight: 1.02 }}>
-            <span className="block overflow-hidden"><span className="animate-lineup block">نُشيّد المساحات.</span></span>
-            <span className="block overflow-hidden"><span className="animate-lineup block text-on-image/55 [animation-delay:180ms]">ونصنع الأثر.</span></span>
+          <h1 className="mt-6 font-bold tracking-[-0.03em]" style={{ fontSize: "clamp(2.9rem, 11.5vw, 11.5rem)", lineHeight: 1.1 }}>
+            <span className="block overflow-hidden pb-[0.12em]"><span className="animate-lineup block">نُشيّد المساحات.</span></span>
+            <span className="block overflow-hidden pb-[0.12em]"><span className="animate-lineup block text-on-image/55 [animation-delay:180ms]">ونصنع الأثر.</span></span>
           </h1>
           <div className="mt-10 grid gap-8 border-t border-on-image/20 pt-8 md:grid-cols-12 md:items-end">
             <p className="animate-rise max-w-md text-lg leading-8 text-on-image/80 [animation-delay:500ms] md:col-span-5">
@@ -50,7 +50,7 @@ function Home() {
               <Link to="/contact" className="text-on-image/70 transition-colors hover:text-on-image">تواصل معنا</Link>
             </div>
           </div>
-          <a href="#intro" className="label-en absolute bottom-10 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-3 text-on-image/60 md:flex" aria-label="انتقل للأسفل">
+          <a href="#intro" className="label-en absolute top-1/2 left-5 hidden -translate-y-1/2 flex-col items-center gap-3 text-on-image/60 md:flex" aria-label="انتقل للأسفل">
             SCROLL
             <span className="relative h-12 w-px overflow-hidden bg-on-image/20"><span className="animate-scrollcue absolute inset-x-0 top-0 h-5 bg-on-image" /></span>
           </a>
