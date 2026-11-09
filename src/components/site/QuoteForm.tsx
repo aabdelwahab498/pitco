@@ -32,7 +32,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string | undefi
   const clientType = watch("clientType");
 
   const next = async () => {
-    const ok = await trigger(steps[step].fields as unknown as (keyof QuoteInput)[]);
+    const ok = await trigger(steps[step]!.fields as unknown as (keyof QuoteInput)[]);
     if (ok) setStep((s) => s + 1);
   };
   const onSubmit = async (data: QuoteInput) => {
