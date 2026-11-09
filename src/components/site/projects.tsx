@@ -32,7 +32,7 @@ export function ProjectCard({ project, aspect = "aspect-[4/3]", large }: { proje
         </div>
         <div className="shrink-0 text-left text-sm text-muted-foreground">
           {project.location && <p className="flex items-center gap-1"><MapPin className="size-3.5" aria-hidden />{project.location}</p>}
-          {project.areaM2 && <p className="latin mt-1">{formatArea(project.areaM2)}</p>}
+          {project.areaM2 && <p className="mt-1">{formatArea(project.areaM2)}</p>}
         </div>
       </div>
     </Link>

@@ -44,7 +44,7 @@ function Portfolio() {
               </div>
               <dl className="grid grid-cols-2 gap-4 border-t border-on-image/15 pt-6 text-sm">
                 {hero.location && <div><dt className="text-deep-foreground/60">الموقع</dt><dd className="mt-1 text-lg">{hero.location}</dd></div>}
-                {hero.areaM2 && <div><dt className="text-deep-foreground/60">المساحة المدرجة</dt><dd className="latin mt-1 text-right text-lg">{formatArea(hero.areaM2)}</dd></div>}
+                {hero.areaM2 && <div><dt className="text-deep-foreground/60">المساحة المدرجة</dt><dd className="mt-1 text-lg">{formatArea(hero.areaM2)}</dd></div>}
               </dl>
               <span className="inline-flex items-center gap-2 font-semibold">استكشف المشروع <ArrowLeft className="size-4 transition-transform group-hover:-translate-x-1" aria-hidden /></span>
             </div>

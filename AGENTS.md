@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## PITCO site
+- All company, service, project and client content lives in typed files under `src/content/`; components never hardcode it (CMS-ready, easy to swap verified data).
+- Quote/contact forms are frontend demo only; `src/lib/quote-submit.ts` is the single integration point for a future backend.
+- Logo renders via the `Logo` component only, so an official SVG can replace the PNG in one place.

@@ -37,7 +37,7 @@ function Home() {
       <section className="relative flex min-h-[100svh] items-end overflow-hidden text-on-image">
         <img src={images.hero} alt="صورة توضيحية لمنتجع سياحي بحدائق وحمام سباحة" width={1920} height={1088} className="absolute inset-0 size-full scale-105 object-cover" fetchPriority="high" />
         <div className="hero-overlay absolute inset-0" />
-        <IllustrativeBadge className="bottom-6 left-6" />
+        <IllustrativeBadge className="top-24 bottom-auto left-6" />
         <div className="container-site relative pb-20 md:pb-28">
           <span className="eyebrow animate-rise text-sage">منذ 1997 — مقاولات · تشطيبات · لاندسكيب · ري</span>
           <h1 className="mt-6 max-w-4xl animate-rise text-4xl leading-[1.2] font-bold [animation-delay:120ms] sm:text-5xl md:text-7xl md:leading-[1.15]">

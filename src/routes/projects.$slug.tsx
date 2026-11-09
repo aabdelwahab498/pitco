@@ -25,7 +25,7 @@ function ProjectPage() {
   const facts = [
     { k: "التصنيف", v: categoryLabel(p.category) },
     p.location && { k: "الموقع", v: p.location },
-    p.areaM2 && { k: "المساحة (وفق بيانات الشركة)", v: <span className="latin">{formatArea(p.areaM2)}</span> },
+    p.areaM2 && { k: "المساحة (وفق بيانات الشركة)", v: formatArea(p.areaM2) },
   ].filter(Boolean) as { k: string; v: React.ReactNode }[];
 
   return (
@@ -33,7 +33,7 @@ function ProjectPage() {
       <section className="relative flex min-h-[78vh] items-end overflow-hidden text-on-image">
         <img src={images[p.image]} alt={`صورة توضيحية لمشروع ${p.name}`} width={1280} height={960} className="absolute inset-0 size-full object-cover" />
         <div className="hero-overlay absolute inset-0" />
-        <IllustrativeBadge className="bottom-4 left-4" />
+        <IllustrativeBadge className="top-24 bottom-auto left-4" />
         <div className="container-site relative pt-36 pb-16">
           <Breadcrumbs light items={[{ label: "سابقة أعمالنا", to: "/projects" }, { label: p.name }]} />
           <span className="eyebrow mt-6 text-sage">{categoryLabel(p.category)}</span>
