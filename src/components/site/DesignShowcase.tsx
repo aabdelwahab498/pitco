@@ -66,7 +66,7 @@ export function DesignShowcase() {
           <ul className="grid grid-cols-3 gap-6 md:col-span-8 md:grid-cols-5">
             {agencies.map((a) => (
               <li key={a.src} className="flex h-20 items-center justify-center bg-card p-3 grayscale transition hover:grayscale-0">
-                <img src={a.src} alt={a.name === "—" ? "وكالة معتمدة" : a.name} className="max-h-full max-w-full object-contain" loading="lazy" />
+                <img src={a.src} alt={a.name} className="max-h-full max-w-full object-contain" loading="lazy" />
               </li>
             ))}
           </ul>

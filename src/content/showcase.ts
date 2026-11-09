@@ -63,5 +63,5 @@ export const agencies = [
   { name: "Amiad", src: CDN + "6abe3eb9235f77.45070312_amiad-3inch-m103cl-filtomat-1000x1000.webp" },
   { name: "Omega Sport", src: CDN + "6abe3f46a9de09.50232383_154b4863b369f1caeb5ce8218ac61588.jpg" },
   { name: "Hayward", src: CDN + "6abe3fc7e7a3a2.22256435_OIP2.webp" },
-  { name: "—", src: CDN + "6abe40e9ad8218.91444426_Ha9fa28f9fb7f4494afffccb4a9204622V.avif" },
+  { name: "AstralPool", src: CDN + "6abe40e9ad8218.91444426_Ha9fa28f9fb7f4494afffccb4a9204622V.avif" },
 ];
