@@ -4,6 +4,7 @@ import { services } from "@/content/services";
 import { categoryLabel, formatArea, getProject, projects } from "@/content/projects";
 import { images } from "@/content/images";
 import { ArrowLink, CtaBand, IllustrativeBadge, Label, Reveal } from "@/components/site/primitives";
+import { DesignShowcase } from "@/components/site/DesignShowcase";
 import { ProjectCard, ProjectFeature } from "@/components/site/projects";
 
 export const Route = createFileRoute("/")({
@@ -173,11 +174,13 @@ function Home() {
         </div>
       </section>
 
+      <DesignShowcase />
+
       {/* CREDIBILITY */}
       <section className="relative overflow-hidden bg-deep py-28 text-on-image md:py-44">
         <div className="container-site">
           <div className="flex items-center justify-between border-b border-on-image/15 pb-5">
-            <Label light n="04">TRACK RECORD</Label>
+            <Label light n="05">TRACK RECORD</Label>
             <p className="label-en text-on-image/50">SINCE 1997</p>
           </div>
           <div className="mt-16 grid gap-16 md:grid-cols-12">
