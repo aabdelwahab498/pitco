@@ -3,7 +3,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Paperclip } from "lucide-react";
-import { quoteSchema, submitQuote, type QuoteInput } from "@/lib/quote-submit";
+import { quoteBaseSchema, quoteSchema, submitQuote, type QuoteInput } from "@/lib/quote-submit";
 import { services } from "@/content/services";
 import { btn } from "./primitives";
 import { cn } from "@/lib/utils";
@@ -24,15 +24,25 @@ export function QuoteForm({ defaultService }: { defaultService?: string | undefi
   const [step, setStep] = useState(0);
   const [file, setFile] = useState<File | null>(null);
   const navigate = useNavigate();
-  const { register, handleSubmit, trigger, watch, formState: { errors, isSubmitting } } = useForm<QuoteInput>({
+  const { register, handleSubmit, getValues, setError, clearErrors, watch, formState: { errors, isSubmitting } } = useForm<QuoteInput>({
     resolver: zodResolver(quoteSchema),
     defaultValues: { clientType: "individual", service: defaultService ?? "", email: "" },
     mode: "onTouched",
   });
   const clientType = watch("clientType");
 
-  const next = async () => {
-    const ok = await trigger(steps[step]!.fields as unknown as (keyof QuoteInput)[]);
+  const next = () => {
+    const fields = steps[step]!.fields.filter((f) => f !== "consent") as (keyof QuoteInput)[];
+    const mask = Object.fromEntries(fields.map((f) => [f, true])) as { [K in keyof QuoteInput]?: true };
+    const values = getValues();
+    const r = quoteBaseSchema.pick(mask).safeParse(values);
+    clearErrors(fields);
+    let ok = r.success;
+    if (!r.success) r.error.issues.forEach((i) => setError(i.path[0] as keyof QuoteInput, { message: i.message }));
+    if (step === 0 && values.clientType === "company" && (values.companyName ?? "").trim().length < 2) {
+      setError("companyName", { message: "يرجى إدخال اسم الشركة أو الجهة" });
+      ok = false;
+    }
     if (ok) setStep((s) => s + 1);
   };
   const onSubmit = async (data: QuoteInput) => {

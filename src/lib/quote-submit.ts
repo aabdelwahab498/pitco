@@ -1,7 +1,6 @@
 import { z } from "zod";
 
-export const quoteSchema = z
-  .object({
+export const quoteBaseSchema = z.object({
     fullName: z.string().trim().min(3, "يرجى إدخال الاسم الكامل").max(100, "الاسم طويل جدًا"),
     clientType: z.enum(["individual", "company"], { required_error: "يرجى اختيار نوع العميل" }),
     companyName: z.string().trim().max(150).optional(),
@@ -14,8 +13,9 @@ export const quoteSchema = z
     budget: z.string().optional(),
     description: z.string().trim().min(15, "يرجى كتابة وصف مختصر لا يقل عن 15 حرفًا").max(2000, "الوصف طويل جدًا"),
     consent: z.literal(true, { errorMap: () => ({ message: "يجب الموافقة على سياسة الخصوصية" }) }),
-  })
-  .refine((d) => d.clientType !== "company" || (d.companyName && d.companyName.length >= 2), {
+  });
+
+export const quoteSchema = quoteBaseSchema.refine((d) => d.clientType !== "company" || (d.companyName && d.companyName.length >= 2), {
     path: ["companyName"],
     message: "يرجى إدخال اسم الشركة أو الجهة",
   });

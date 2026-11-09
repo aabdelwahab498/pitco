@@ -18,7 +18,8 @@ export function SiteHeader() {
   }, []);
   useEffect(() => setOpen(false), [pathname]);
 
-  const solid = scrolled || open;
+  const darkHero = pathname === "/" || pathname === "/about" || /^\/(services|projects)\/[^/]+/.test(pathname);
+  const solid = scrolled || open || !darkHero;
   const isActive = (to: string) => (to === "/" ? pathname === "/" : pathname.startsWith(to));
 
   return (
