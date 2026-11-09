@@ -53,7 +53,7 @@ export function IllustrativeBadge({ className }: { className?: string }) {
 }
 
 /** Tiny editorial label like "01 / SELECTED WORKS". */
-export function Label({ n, children, className, light }: { n?: string; children: ReactNode; className?: string; light?: boolean }) {
+export function Label({ n, children, className, light }: { n?: string | undefined; children: ReactNode; className?: string; light?: boolean | undefined }) {
   return (
     <p className={cn("label-en flex items-center gap-3", light ? "text-on-image/60" : "text-leaf", className)}>
       {n && <span>{n}</span>}
