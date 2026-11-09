@@ -38,7 +38,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { slug: "reef-oasis", name: "قرية ريف أويسيس", category: "resorts", location: "شرم الشيخ", areaM2: 80000, image: "hero", gallery: ["hero", "pools", "landscape"], featured: true },
+  { slug: "reef-oasis", name: "قرية ريف أويسيس", category: "resorts", location: "شرم الشيخ", areaM2: 80000, image: "aerial", gallery: ["aerial", "hero", "pools", "landscape", "material"], featured: true },
   { slug: "golf-sinai", name: "قرية جولف سيناء", category: "resorts", location: "شرم الشيخ", areaM2: 252000, image: "landscape", gallery: ["landscape", "hero", "pools"], featured: true },
   { slug: "panorama-beach", name: "قرية بانوراما بيتش", category: "resorts", areaM2: 70000, image: "pools", gallery: ["pools", "hero", "landscape"] },
   { slug: "el-yasmeen", name: "قرية الياسمين", category: "resorts", location: "6 أكتوبر", areaM2: 65000, image: "villa", gallery: ["villa", "landscape", "pools"] },

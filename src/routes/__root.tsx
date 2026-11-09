@@ -102,7 +102,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[60] focus:bg-forest focus:p-3 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
       <SiteHeader />
-      <main id="main" className="pb-16 md:pb-0">
+      <main id="main" className="animate-pagein pb-16 md:pb-0">
         <Outlet />
       </main>
       <SiteFooter />
