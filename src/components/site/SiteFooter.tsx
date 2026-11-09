@@ -9,7 +9,8 @@ export function SiteFooter() {
     <footer className="bg-charcoal text-deep-foreground">
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr]">
         <div>
-          <Logo className="size-24" />
+          <Logo className="size-20" />
+          <p className="display-md mt-10 text-on-image">نُشيّد المساحات.<br /><span className="text-on-image/40">ونصنع الأثر.</span></p>
           <p className="mt-6 max-w-sm leading-7 text-deep-foreground/70">
             {company.nameAr}. منذ عام {company.founded} نقدم حلولًا متكاملة في المقاولات والتشطيبات واللاندسكيب وشبكات الري وحمامات السباحة.
           </p>
@@ -44,7 +45,7 @@ export function SiteFooter() {
 function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div>
-      <h3 className="text-sm font-semibold text-sage">{title}</h3>
+      <h3 className="label-en text-on-image/45">{title}</h3>
       <ul className="mt-5 space-y-3 text-deep-foreground/75">{children}</ul>
     </div>
   );

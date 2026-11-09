@@ -4,7 +4,7 @@ import { getService } from "@/content/services";
 import { projects } from "@/content/projects";
 import { images } from "@/content/images";
 import { CtaBand, PageHero, Reveal, SectionHeading, btn } from "@/components/site/primitives";
-import { ImageGallery, ProjectGrid } from "@/components/site/projects";
+import { ImageGallery, ProjectRow } from "@/components/site/projects";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -58,7 +58,7 @@ function ServicePage() {
       <section className="py-24 md:py-32">
         <div className="container-site">
           <SectionHeading eyebrow="مشروعات ذات صلة" title="من سابقة أعمالنا" />
-          <div className="mt-12"><ProjectGrid projects={related} /></div>
+          <div className="mt-12"><ProjectRow projects={related} /></div>
         </div>
       </section>
       <CtaBand />

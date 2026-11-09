@@ -5,7 +5,7 @@ import { services } from "@/content/services";
 import { projects } from "@/content/projects";
 import { images } from "@/content/images";
 import { CtaBand, IllustrativeBadge, PageHero, Reveal, SectionHeading } from "@/components/site/primitives";
-import { ProjectGrid } from "@/components/site/projects";
+import { ProjectRow } from "@/components/site/projects";
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -93,7 +93,7 @@ function About() {
       <section className="pb-24 md:pb-32">
         <div className="container-site">
           <SectionHeading eyebrow="من أعمالنا" title="مشروعات مختارة" />
-          <div className="mt-12"><ProjectGrid projects={projects.filter((p) => p.featured).slice(0, 3)} /></div>
+          <div className="mt-12"><ProjectRow projects={projects.filter((p) => p.featured).slice(0, 3)} /></div>
         </div>
       </section>
       <CtaBand />
