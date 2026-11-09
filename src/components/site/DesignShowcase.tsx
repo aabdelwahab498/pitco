@@ -38,7 +38,7 @@ export function DesignShowcase() {
             <figure className="hover-crop relative overflow-hidden md:col-span-7 md:row-span-2">
               <img src={first.src} alt={first.title} className="h-full min-h-[22rem] w-full object-cover" loading="lazy" />
               <IllustrativeBadge />
-              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-charcoal/80 to-transparent p-6 text-on-image">
+              <figcaption className="absolute inset-x-0 bottom-0 bg-charcoal/60 p-6 text-on-image">
                 <p className="text-2xl font-bold">{first.title}</p>
                 <p className="mt-1 opacity-80">{first.caption}</p>
               </figcaption>
