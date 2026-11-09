@@ -155,7 +155,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string | undefi
 
 const input = "w-full rounded-sm border bg-background px-4 py-3 text-[15px] outline-none transition-colors focus:border-forest aria-[invalid=true]:border-destructive";
 
-function Field({ label, error, children, className }: { label?: string; error?: string; children: ReactNode; className?: string }) {
+function Field({ label, error, children, className }: { label?: string; error?: string | undefined; children: ReactNode; className?: string }) {
   return (
     <div className={className}>
       {label ? (
