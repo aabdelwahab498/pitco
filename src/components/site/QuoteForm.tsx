@@ -36,6 +36,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string | undefi
     const mask = Object.fromEntries(fields.map((f) => [f, true])) as { [K in keyof QuoteInput]?: true };
     const values = getValues();
     const r = quoteBaseSchema.pick(mask).safeParse(values);
+    console.log("DBG", JSON.stringify(values), JSON.stringify(r.success ? "ok" : r.error.issues));
     clearErrors(fields);
     let ok = r.success;
     if (!r.success) r.error.issues.forEach((i) => setError(i.path[0] as keyof QuoteInput, { message: i.message }));
