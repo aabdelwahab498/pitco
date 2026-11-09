@@ -85,8 +85,8 @@ function Contact() {
               ))}
               <label className="block">
                 <span className="mb-2 block text-sm font-medium">الرسالة</span>
-                <textarea name="message" rows={5} aria-invalid={!!errors.message} className="w-full rounded-sm border bg-background px-4 py-3 outline-none focus:border-forest" />
-                {errors.message && <span role="alert" className="mt-2 block text-sm text-destructive">{errors.message}</span>}
+                <textarea name="message" rows={5} aria-invalid={!!errors["message"]} className="w-full rounded-sm border bg-background px-4 py-3 outline-none focus:border-forest" />
+                {errors["message"] && <span role="alert" className="mt-2 block text-sm text-destructive">{errors["message"]}</span>}
               </label>
             </div>
             <button type="submit" className={`${btn.primary} mt-8 w-full`}>إرسال (تجريبي)</button>

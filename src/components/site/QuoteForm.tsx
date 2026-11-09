@@ -20,7 +20,7 @@ const propertyTypes = {
 };
 const budgets = ["أقل من 500 ألف جنيه", "500 ألف – 2 مليون جنيه", "2 – 10 مليون جنيه", "أكثر من 10 مليون جنيه", "أفضّل المناقشة"];
 
-export function QuoteForm({ defaultService }: { defaultService?: string }) {
+export function QuoteForm({ defaultService }: { defaultService?: string | undefined }) {
   const [step, setStep] = useState(0);
   const [file, setFile] = useState<File | null>(null);
   const navigate = useNavigate();

@@ -72,7 +72,7 @@ export function ImageGallery({ items, title }: { items: ImageKey[]; title: strin
           <DialogTitle className="sr-only">{title}</DialogTitle>
           {idx !== null && (
             <div className="relative">
-              <img src={images[items[idx]]} alt={`صورة توضيحية — ${title}`} className="max-h-[85vh] w-full object-contain" />
+              <img src={images[items[idx] ?? items[0]!]} alt={`صورة توضيحية — ${title}`} className="max-h-[85vh] w-full object-contain" />
               <IllustrativeBadge />
               <button type="button" onClick={() => setIdx(null)} className="absolute top-3 left-3 rounded-full bg-on-image/90 p-2 text-forest" aria-label="إغلاق"><X className="size-5" /></button>
               {n > 1 && (

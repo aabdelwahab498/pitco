@@ -18,15 +18,16 @@ export function Logo({ className }: { className?: string }) {
   );
 }
 
-export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string | undefined; delay?: number }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          el.dataset.visible = "true";
+      (entries) => {
+        const e = entries[0];
+        if (e?.isIntersecting) {
+          el.dataset["visible"] = "true";
           io.disconnect();
         }
       },
