@@ -1,4 +1,41 @@
-// "about" page strings. Keep keys identical in ar and en.
-export const ar = {};
+export const ar = {
+  metaTitle: "من نحن — بيتكو PITCO منذ 1997",
+  metaDescription: "تعرّف على بيتكو، الشركة الهندسية للمقاولات والري والزراعات المتطورة، منذ تأسيسها عام 1997.",
+  label: "من نحن",
+  heroTitle: "منذ عام 1997، نبني الثقة قبل أن نبني المشروعات",
+  storyLabel: "قصتنا",
+  storyTitle: "شركة مصرية بخبرة تتجاوز ربع قرن",
+  founding: (name: string) => `تأسست بيتكو عام 1997 تحت اسم «${name}»، لتعمل في مجالات المقاولات العامة والتشطيبات واللاندسكيب وشبكات الري وحمامات السباحة والزراعات والملاعب الرياضية.`,
+  portfolio: "تضم سابقة أعمال الشركة — بحسب بياناتها — أكثر من 150 مشروعًا، تمتد من القرى والمنتجعات السياحية والاستادات والأندية، إلى المصانع والمنشآت الحكومية والجامعات والفيلات الخاصة.",
+  audiences: "نخدم المطورين العقاريين والفنادق والمنتجعات والجامعات والمنشآت الصناعية، كما نخدم أصحاب الفيلات والعقارات السكنية الباحثين عن تنفيذ متقن.",
+  leadership: "القيادة",
+  leadershipText: (name: string) => `يقود ${name} الشركة برؤية تقوم على التنفيذ المتقن والتكامل بين التخصصات الهندسية المختلفة.`,
+  foundingMilestone: "تأسيس الشركة الهندسية للمقاولات والري والزراعات المتطورة (بيتكو).",
+  today: "اليوم",
+  todayMilestone: "أكثر من 150 مشروعًا بحسب بيانات الشركة، في أربعة تخصصات رئيسية.",
+  expertise: "مجالات الخبرة",
+  specialisms: "تخصصاتنا الرئيسية",
+  workLabel: "من أعمالنا",
+  selectedProjects: "مشروعات مختارة",
+};
 
-export const en: typeof ar = {};
+export const en: typeof ar = {
+  metaTitle: "About PITCO — Engineering Expertise Since 1997",
+  metaDescription: "Discover PITCO — the Engineering Company for Contracting, Irrigation & Advanced Agriculture — established in 1997.",
+  label: "About Us",
+  heroTitle: "Since 1997, we build trust before we build projects",
+  storyLabel: "Our Story",
+  storyTitle: "An Egyptian company with over a quarter-century of expertise",
+  founding: (name: string) => `PITCO was founded in 1997 as the ${name}, working across general contracting, finishing, landscaping, irrigation networks, swimming pools, agriculture and sports fields.`,
+  portfolio: "According to company records, PITCO's portfolio spans more than 150 projects — from tourist villages, resorts, stadiums and clubs to factories, government facilities, universities and private villas.",
+  audiences: "We serve property developers, hotels, resorts, universities and industrial facilities, as well as villa and homeowners who expect precise, considered execution.",
+  leadership: "Leadership",
+  leadershipText: (name: string) => `${name} leads the company with a vision built on meticulous execution and close integration across engineering disciplines.`,
+  foundingMilestone: "The Engineering Company for Contracting, Irrigation & Advanced Agriculture (PITCO) is founded.",
+  today: "Today",
+  todayMilestone: "More than 150 projects across four core disciplines, according to company records.",
+  expertise: "Areas of Expertise",
+  specialisms: "Our Core Disciplines",
+  workLabel: "Our Work",
+  selectedProjects: "Selected Projects",
+};
