@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import logoAsset from "@/assets/pitco-logo.png.asset.json";
+import logoAsset from "@/assets/pitco-logo-transparent.png.asset.json";
 
 export const INTRO_KEY = "pitco-intro-seen";
 
@@ -74,8 +74,8 @@ export function LogoIntro() {
       <div ref={stage} className="absolute inset-0 bg-intro" />
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div ref={logo} className="relative aspect-square w-[70vw] max-w-[420px] will-change-transform">
-          <img ref={sketch} src={logoAsset.url} alt="" className="absolute inset-0 size-full object-contain mix-blend-multiply [filter:grayscale(1)_contrast(1.6)_opacity(.45)]" style={{ clipPath: "inset(0 0 100% 0)" }} />
-          <img ref={color} src={logoAsset.url} alt="شعار بيتكو PITCO" className="absolute inset-0 size-full object-contain mix-blend-multiply" style={{ clipPath: "inset(0 0 100% 0)" }} />
+          <img ref={sketch} src={logoAsset.url} alt="" className="absolute inset-0 size-full object-contain [filter:grayscale(1)_contrast(1.6)_opacity(.45)]" style={{ clipPath: "inset(0 0 100% 0)" }} />
+          <img ref={color} src={logoAsset.url} alt="شعار بيتكو PITCO" className="absolute inset-0 size-full object-contain" style={{ clipPath: "inset(0 0 100% 0)" }} />
           <span ref={pen} className="absolute inset-x-[8%] h-px bg-forest/60" style={{ top: 0, opacity: 0 }} />
         </div>
       </div>
