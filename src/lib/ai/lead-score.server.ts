@@ -7,7 +7,7 @@ import { CALL_THRESHOLD, IDEAL_CUSTOMER, type LeadInput, type LeadScore } from "
 const schema = z.object({ score: z.number(), summary: z.string(), reasons: z.array(z.string()) });
 
 export async function scoreLeadWithAI(lead: LeadInput): Promise<LeadScore> {
-  const apiKey = process.env.LOVABLE_API_KEY;
+  const apiKey = process.env['LOVABLE_API_KEY'];
   if (!apiKey) throw new Error("AI is not configured.");
   const runIdFetch = createLovableAiGatewayRunIdFetch();
   const provider = createOpenAI({
