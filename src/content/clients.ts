@@ -35,7 +35,7 @@ export const clientGroupRecords: ClientGroupRecord[] = [
     title: { ar: "المنشآت والتعليم", en: "Institutions & Education" },
     items: [
       { name: "مطار القاهرة الدولي", latin: "Cairo International Airport", logoUrl: airport.url },
-      { name: "وزارة الخارجية", latin: "Ministry of Foreign Affairs", logoUrl: mfa.url, logoTone: "dark" },
+      { name: "وزارة الخارجية", latin: "Ministry of Foreign Affairs", logoUrl: mfa.url },
       { name: "جامعة الجلالة", latin: "Galala University" },
       { name: "الجامعة الحديثة", latin: "Modern University", logoUrl: mti.url },
     ],
