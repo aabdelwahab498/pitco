@@ -36,8 +36,8 @@ export function ReferenceList() {
                 <Plus className={cn("size-4 self-center text-charcoal transition-transform duration-500", isOpen && "rotate-45")} aria-hidden />
               </button>
               <div className={cn("grid transition-[grid-template-rows] duration-700 ease-out", isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]")}>
-                <ol className="overflow-hidden md:ps-16">
-                  <div className="grid gap-x-10 pb-10 md:grid-cols-2">
+                <div className="overflow-hidden md:ps-16">
+                  <ol className="grid gap-x-10 pb-10 md:grid-cols-2">
                     {g.items.map((it, i) => (
                       <li key={i} className="flex items-baseline justify-between gap-6 border-t border-charcoal/10 py-4">
                         <div>
@@ -47,8 +47,8 @@ export function ReferenceList() {
                         {it.areaM2 && <span className="latin shrink-0 text-sm text-leaf">{formatArea(it.areaM2)}</span>}
                       </li>
                     ))}
-                  </div>
-                </ol>
+                  </ol>
+                </div>
               </div>
             </Reveal>
           );
