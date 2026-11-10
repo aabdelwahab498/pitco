@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_access_log: {
+        Row: {
+          actor_email: string | null
+          actor_id: string | null
+          created_at: string
+          event: string
+          id: string
+          role: string | null
+          target_email: string | null
+          user_agent: string | null
+        }
+        Insert: {
+          actor_email?: string | null
+          actor_id?: string | null
+          created_at?: string
+          event: string
+          id?: string
+          role?: string | null
+          target_email?: string | null
+          user_agent?: string | null
+        }
+        Update: {
+          actor_email?: string | null
+          actor_id?: string | null
+          created_at?: string
+          event?: string
+          id?: string
+          role?: string | null
+          target_email?: string | null
+          user_agent?: string | null
+        }
+        Relationships: []
+      }
       quote_requests: {
         Row: {
           ai_error: string | null

@@ -10,6 +10,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { rescoreRequest } from "@/lib/requests.functions";
 import { grantAdmin, listAdmins, revokeAdmin } from "@/lib/admins.functions";
+import { logOwnAccessEvent } from "@/lib/access-log.functions";
 import { CALL_THRESHOLD } from "@/lib/lead-scoring";
 import { Logo } from "@/components/site/primitives";
 type RequestStatus = "new" | "contacted" | "done";
@@ -36,6 +37,8 @@ const tabs = [
   { id: "projects", label: "المشروعات" },
   { id: "services", label: "الخدمات والعملاء" },
   { id: "users", label: "المشرفون" },
+  { id: "log", label: "سجل الدخول والصلاحيات" },
+  { id: "security", label: "كلمة المرور" },
 ] as const;
 type Tab = (typeof tabs)[number]["id"];
 
@@ -69,7 +72,16 @@ function AdminPage() {
     queryFn: async () => (await supabase.from("user_roles").select("role").eq("user_id", userId!)).data?.map((r) => r.role) ?? [],
   });
   const qc = useQueryClient();
-  const signOut = async () => { qc.clear(); await supabase.auth.signOut(); };
+  const logEvent = useServerFn(logOwnAccessEvent);
+  const isStaff = !!roles.data?.length;
+  useEffect(() => {
+    if (!userId || !isStaff) return;
+    const key = `pitco-admin-signin-logged:${userId}`;
+    if (sessionStorage.getItem(key)) return;
+    sessionStorage.setItem(key, "1");
+    void logEvent({ data: { event: "sign_in" } }).catch(() => sessionStorage.removeItem(key));
+  }, [userId, isStaff, logEvent]);
+  const signOut = async () => { qc.clear(); if (userId) sessionStorage.removeItem(`pitco-admin-signin-logged:${userId}`); await supabase.auth.signOut(); };
   if (!ready || (userId && roles.isLoading)) return <div className="min-h-screen bg-background" />;
   if (!userId) return <Login />;
   const isOwner = roles.data?.includes("owner") ?? false;
@@ -82,7 +94,7 @@ function AdminPage() {
       </div>
     </div>
   );
-  const visible = tabs.filter((t) => t.id !== "users" || isOwner);
+  const visible = tabs.filter((t) => (t.id !== "users" && t.id !== "log") || isOwner);
   return (
     <div dir="rtl" className="min-h-screen bg-background text-foreground">
       <header className="border-b border-border">
@@ -106,6 +118,8 @@ function AdminPage() {
         {tab === "projects" && <><DemoNote /><Projects /></>}
         {tab === "services" && <><DemoNote /><ServicesClients /></>}
         {tab === "users" && isOwner && <Users selfId={userId} />}
+        {tab === "log" && isOwner && <AccessLog />}
+        {tab === "security" && <ChangePassword email={email} />}
       </div>
     </div>
   );
@@ -349,5 +363,64 @@ function AiScore({ row, busy, onRun }: { row: ReqRow; busy: boolean; onRun: () =
       {row.ai_summary && <p className="mt-2">{row.ai_summary}</p>}
       {row.ai_reasons && row.ai_reasons.length > 0 && <ul className="mt-2 list-disc space-y-0.5 ps-5 text-muted-foreground">{row.ai_reasons.map((x) => <li key={x}>{x}</li>)}</ul>}
     </div>
+  );
+}
+
+const eventLabel: Record<string, string> = { sign_in: "تسجيل دخول", password_change: "تغيير كلمة المرور", grant_role: "منح صلاحية", revoke_role: "سحب صلاحية" };
+
+function AccessLog() {
+  const q = useQuery({
+    queryKey: ["access-log"],
+    queryFn: async () => (await supabase.from("admin_access_log").select("*").order("created_at", { ascending: false }).limit(200)).data ?? [],
+  });
+  if (q.isLoading) return <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>;
+  if (!q.data?.length) return <p className="text-sm text-muted-foreground">لا توجد أحداث مسجلة بعد.</p>;
+  return (
+    <section className="space-y-3">
+      <p className="text-sm text-muted-foreground">آخر 200 حدث: دخول المشرفين وأصحاب المشروع، وتغيير كلمات المرور، ومنح الصلاحيات وسحبها. لا يمكن تعديل السجل أو حذفه من اللوحة.</p>
+      {q.data.map((r) => (
+        <div key={r.id} className={`${card} grid gap-1 py-3 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4`}>
+          <span className="font-medium">{eventLabel[r.event] ?? r.event}</span>
+          <span className="min-w-0 text-sm">
+            <span dir="ltr" className="break-all">{r.actor_email ?? "—"}</span>
+            {r.target_email && <> ← <span dir="ltr" className="break-all">{r.target_email}</span>{r.role && ` (${r.role === "owner" ? "صاحب المشروع" : "مشرف"})`}</>}
+          </span>
+          <time className="text-sm text-muted-foreground" dir="ltr">{new Date(r.created_at).toLocaleString("en-GB", { timeZone: "Africa/Cairo" })}</time>
+        </div>
+      ))}
+    </section>
+  );
+}
+
+function ChangePassword({ email }: { email: string | null }) {
+  const logEvent = useServerFn(logOwnAccessEvent);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault(); setMsg(null);
+    const form = e.currentTarget;
+    const f = new FormData(form);
+    const current = String(f.get("current") ?? ""), next = String(f.get("next") ?? ""), confirm = String(f.get("confirm") ?? "");
+    if (next.length < 10) return setMsg({ ok: false, text: "كلمة المرور الجديدة يجب ألا تقل عن 10 أحرف." });
+    if (next !== confirm) return setMsg({ ok: false, text: "تأكيد كلمة المرور غير مطابق." });
+    if (next === current) return setMsg({ ok: false, text: "اختر كلمة مرور مختلفة عن الحالية." });
+    if (!email) return;
+    setBusy(true);
+    const { error } = await supabase.auth.updateUser({ password: next, current_password: current });
+    setBusy(false);
+    if (error && /current|invalid|credentials/i.test(`${error.code ?? ""} ${error.message}`)) return setMsg({ ok: false, text: "كلمة المرور الحالية غير صحيحة." });
+    if (error) return setMsg({ ok: false, text: "تعذّر تغيير كلمة المرور. جرّب كلمة أقوى." });
+    void logEvent({ data: { event: "password_change" } }).catch(() => null);
+    form.reset();
+    setMsg({ ok: true, text: "تم تغيير كلمة المرور. استخدم الجديدة في المرة القادمة." });
+  };
+  return (
+    <form onSubmit={submit} className={`${card} max-w-md space-y-4`}>
+      <p className="text-sm text-muted-foreground">غيّر كلمة المرور لحسابك <span dir="ltr">{email}</span>. لو دخلت بحساب Google فقط، فلا توجد كلمة مرور لتغييرها.</p>
+      <label className="flex flex-col gap-1.5 text-sm">كلمة المرور الحالية<input name="current" type="password" required autoComplete="current-password" dir="ltr" className={input} /></label>
+      <label className="flex flex-col gap-1.5 text-sm">كلمة المرور الجديدة (10 أحرف على الأقل)<input name="next" type="password" required minLength={10} autoComplete="new-password" dir="ltr" className={input} /></label>
+      <label className="flex flex-col gap-1.5 text-sm">تأكيد كلمة المرور الجديدة<input name="confirm" type="password" required minLength={10} autoComplete="new-password" dir="ltr" className={input} /></label>
+      <div className="flex flex-wrap items-center gap-3"><button disabled={busy} className={primary}>{busy ? "جارٍ الحفظ…" : "تغيير كلمة المرور"}</button>{msg && <span className={`text-sm ${msg.ok ? "text-muted-foreground" : "text-destructive"}`}>{msg.text}</span>}</div>
+    </form>
   );
 }
