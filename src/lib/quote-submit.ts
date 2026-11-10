@@ -30,11 +30,9 @@ export const quoteSchema = (v: QuoteMessages) =>
 
 export type QuoteInput = z.infer<ReturnType<typeof quoteSchema>>;
 
-/**
- * DEMO ONLY: nothing is sent anywhere. Replace the body with a real API call
- * (e.g. a server function or CRM endpoint) when the backend is connected.
- */
-export async function submitQuote(_data: QuoteInput, _file?: File | null): Promise<{ demo: true }> {
-  await new Promise((r) => setTimeout(r, 600));
-  return { demo: true };
+/** Sends the request to the server, which saves it and scores it with Lovable AI. */
+export async function submitQuote(data: QuoteInput, locale: "ar" | "en"): Promise<{ ok: true }> {
+  const { submitQuoteRequest } = await import("./requests.functions");
+  const { consent: _c, ...rest } = data;
+  return submitQuoteRequest({ data: { ...rest, locale } });
 }

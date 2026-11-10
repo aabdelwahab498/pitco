@@ -31,7 +31,7 @@ use the editor.
 
 ## PITCO site
 - All company, service, project and client content lives in typed files under `src/content/`; components never hardcode it (CMS-ready, easy to swap verified data).
-- Quote/contact forms are frontend demo only; `src/lib/quote-submit.ts` is the single integration point for a future backend.
+- The quote form submits through `src/lib/quote-submit.ts` → `submitQuoteRequest` server fn (saves + AI-scores); the contact form is still demo. Admin access is role-based via `public.user_roles` (owner/admin); the first account to sign up becomes owner.
 - Logo renders via the `Logo` component only, so an official SVG can replace the PNG in one place.
 - Logo intro (`LogoIntro`) is a mask reveal of the real raster logo plus a FLIP onto `[data-header-logo]`, gated by a pre-hydration sessionStorage script; no vector logo exists, so never fake SVG paths.
 - i18n: pages live under the optional `src/routes/{-$lang}/` segment (Arabic unprefixed, English `/en`); UI strings come from `src/i18n/messages/*` via `useT()`/`getT()` and bilingual content via `useContent()`, and internal links use `LLink` — one implementation per page, no duplicated routes.
