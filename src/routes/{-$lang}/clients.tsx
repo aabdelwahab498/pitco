@@ -3,7 +3,7 @@ import { clientGroups } from "@/content/clients";
 import { CtaBand, PageHero, Reveal } from "@/components/site/primitives";
 import { ClientLogoGrid } from "@/components/site/ClientLogoGrid";
 
-export const Route = createFileRoute("/clients")({
+export const Route = createFileRoute("/{-$lang}/clients")({
   head: () => ({
     meta: [
       { title: "عملاؤنا وجهات المشروعات — بيتكو PITCO" },

@@ -7,7 +7,7 @@ import { images } from "@/content/images";
 import { CtaBand, IllustrativeBadge, PageHero, Reveal, SectionHeading } from "@/components/site/primitives";
 import { ProjectRow } from "@/components/site/projects";
 
-export const Route = createFileRoute("/about")({
+export const Route = createFileRoute("/{-$lang}/about")({
   head: () => ({
     meta: [
       { title: "من نحن — بيتكو PITCO منذ 1997" },

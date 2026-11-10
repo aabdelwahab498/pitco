@@ -11,7 +11,7 @@ import { DesignShowcase } from "@/components/site/DesignShowcase";
 import { ProjectCard } from "@/components/site/projects";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/")({
+export const Route = createFileRoute("/{-$lang}/")({
   head: () => ({
     meta: [
       { title: "بيتكو PITCO — نُشيّد المساحات ونصنع الأثر منذ 1997" },

@@ -6,7 +6,7 @@ import { CtaBand, Label, btn } from "@/components/site/primitives";
 import { ProjectGrid, ProjectIndex } from "@/components/site/projects";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/projects/")({
+export const Route = createFileRoute("/{-$lang}/projects/")({
   head: () => ({
     meta: [
       { title: "سابقة أعمالنا — مشروعات بيتكو PITCO" },

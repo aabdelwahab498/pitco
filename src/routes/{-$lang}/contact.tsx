@@ -5,7 +5,7 @@ import { ArrowLeft, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { company } from "@/content/company";
 import { PageHero, btn } from "@/components/site/primitives";
 
-export const Route = createFileRoute("/contact")({
+export const Route = createFileRoute("/{-$lang}/contact")({
   head: () => ({
     meta: [
       { title: "تواصل معنا — بيتكو PITCO" },

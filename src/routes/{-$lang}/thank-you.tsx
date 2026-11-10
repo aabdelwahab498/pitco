@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { CheckCircle2 } from "lucide-react";
 import { Logo, WhatsAppLink, btn } from "@/components/site/primitives";
 
-export const Route = createFileRoute("/thank-you")({
+export const Route = createFileRoute("/{-$lang}/thank-you")({
   head: () => ({
     meta: [
       { title: "تم تسجيل النموذج — بيتكو PITCO" },

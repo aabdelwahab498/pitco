@@ -4,7 +4,7 @@ import { images } from "@/content/images";
 import { ArrowLink, Breadcrumbs, CtaBand, IllustrativeBadge, Label, WhatsAppLink, btn } from "@/components/site/primitives";
 import { ImageGallery, ProjectRow } from "@/components/site/projects";
 
-export const Route = createFileRoute("/projects/$slug")({
+export const Route = createFileRoute("/{-$lang}/projects/$slug")({
   loader: ({ params }) => {
     const project = getProject(params.slug);
     if (!project) throw notFound();
