@@ -1,4 +1,41 @@
-// "contact" page strings. Keep keys identical in ar and en.
-export const ar = {};
+export const ar = {
+  metaTitle: "تواصل معنا — بيتكو PITCO",
+  metaDescription: "تواصل مع بيتكو هاتفيًا أو عبر واتساب أو البريد الإلكتروني. التسعين الشمالي، التجمع الخامس، القاهرة الجديدة.",
+  label: "تواصل معنا",
+  heroTitle: "يسعدنا الاستماع إلى تفاصيل مشروعك",
+  heroIntro: "تواصل مع فريق بيتكو مباشرة عبر الهاتف أو واتساب، أو اطلب عرض سعر مفصلًا.",
+  phone: "الهاتف",
+  directMessage: "راسلنا مباشرة",
+  email: "البريد الإلكتروني",
+  address: "العنوان",
+  openMaps: "افتح في خرائط Google",
+  mapDisclosure: "رابط الخريطة يعتمد على العنوان العام لحين تحديد الموقع الدقيق.",
+  formTitle: "أرسل رسالة",
+  demoDisclosure: "نموذج تجريبي — لن يتم إرسال الرسالة إلى الشركة حاليًا.",
+  name: "الاسم",
+  phoneNumber: "رقم الهاتف",
+  message: "الرسالة",
+  submit: "إرسال (تجريبي)",
+  v: { name: "يرجى إدخال الاسم", nameMax: "الاسم طويل جدًا", phone: "يرجى إدخال رقم هاتف صحيح", message: "يرجى كتابة رسالتك", messageMax: "الرسالة طويلة جدًا" },
+};
 
-export const en: typeof ar = {};
+export const en: typeof ar = {
+  metaTitle: "Contact Us — PITCO",
+  metaDescription: "Contact PITCO by phone, WhatsApp or email. North 90th Street, Fifth Settlement, New Cairo.",
+  label: "Contact Us",
+  heroTitle: "We'd love to hear about your project",
+  heroIntro: "Speak directly with the PITCO team by phone or WhatsApp, or request a detailed quote.",
+  phone: "Phone",
+  directMessage: "Message us directly",
+  email: "Email",
+  address: "Address",
+  openMaps: "Open in Google Maps",
+  mapDisclosure: "The map link uses the general address until the exact location is confirmed.",
+  formTitle: "Send a Message",
+  demoDisclosure: "Preview form — your message will not be sent to PITCO.",
+  name: "Name",
+  phoneNumber: "Phone number",
+  message: "Message",
+  submit: "Send (Preview)",
+  v: { name: "Please enter your name", nameMax: "Your name is too long", phone: "Please enter a valid phone number", message: "Please enter your message", messageMax: "Your message is too long" },
+};

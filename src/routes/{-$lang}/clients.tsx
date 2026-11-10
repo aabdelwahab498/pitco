@@ -1,24 +1,23 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { clientGroups } from "@/content/clients";
+import { useContent } from "@/content";
+import { getT, seo, toLocale, useT } from "@/i18n";
 import { CtaBand, PageHero, Reveal } from "@/components/site/primitives";
 import { ClientLogoGrid } from "@/components/site/ClientLogoGrid";
 
 export const Route = createFileRoute("/{-$lang}/clients")({
-  head: () => ({
-    meta: [
-      { title: "عملاؤنا وجهات المشروعات — بيتكو PITCO" },
-      { name: "description", content: "جهات ومنشآت وردت ضمن سابقة أعمال بيتكو في الرياضة والصناعة والسياحة والتعليم." },
-      { property: "og:title", content: "عملاء وجهات مشروعات بيتكو" },
-      { property: "og:description", content: "أسماء ارتبطت بسابقة أعمال بيتكو منذ 1997." },
-    ],
-  }),
+  head: ({ params }) => {
+    const t = getT(toLocale(params.lang));
+    return seo({ lang: params.lang, path: "/clients", title: t.clients.metaTitle, description: t.clients.metaDescription });
+  },
   component: Clients,
 });
 
 function Clients() {
+  const t = useT();
+  const { clientGroups } = useContent();
   return (
     <>
-      <PageHero eyebrow="عملاؤنا" title="جهات ومنشآت في سابقة أعمالنا" intro="أسماء وردت ضمن مشروعات بيتكو كما في بيانات الشركة. يتم عرضها بالاسم لحين اعتماد الشعارات الرسمية، ولا يُقصد بها ادعاء شراكة أو تزكية." crumbs={[{ label: "عملاؤنا" }]} />
+      <PageHero eyebrow={t.clients.label} title={t.clients.heroTitle} intro={t.clients.heroIntro} crumbs={[{ label: t.clients.label }]} />
       <section className="py-24 md:py-32">
         <div className="container-site space-y-16">
           {clientGroups.map((g) => (

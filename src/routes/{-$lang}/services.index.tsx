@@ -1,32 +1,32 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
+import { useContent } from "@/content";
+import { getT, seo, toLocale, useT } from "@/i18n";
+import { LLink as Link } from "@/i18n/LLink";
 import { ArrowLeft } from "lucide-react";
-import { services } from "@/content/services";
 import { images } from "@/content/images";
 import { CtaBand, IllustrativeBadge, PageHero, Reveal } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/{-$lang}/services/")({
-  head: () => ({
-    meta: [
-      { title: "خدماتنا — مقاولات، حمامات سباحة، لاندسكيب وري | بيتكو" },
-      { name: "description", content: "خدمات بيتكو: المقاولات العامة والتشطيبات، حمامات السباحة، اللاندسكيب وشبكات الري، الزراعات والملاعب الرياضية." },
-      { property: "og:title", content: "خدمات بيتكو PITCO" },
-      { property: "og:description", content: "أربعة تخصصات هندسية متكاملة لمشروعات الأفراد والمؤسسات." },
-    ],
-  }),
+  head: ({ params }) => {
+    const t = getT(toLocale(params.lang));
+    return seo({ lang: params.lang, path: "/services", title: t.services.metaTitle, description: t.services.metaDescription });
+  },
   component: Services,
 });
 
 function Services() {
+  const t = useT();
+  const { services } = useContent();
   return (
     <>
-      <PageHero eyebrow="خدماتنا" title="حلول متكاملة من الأساس حتى آخر لمسة خضراء" intro="أربعة تخصصات رئيسية نقدمها للمطورين والمنشآت وأصحاب الفيلات." crumbs={[{ label: "خدماتنا" }]} />
+      <PageHero eyebrow={t.services.label} title={t.services.heroTitle} intro={t.services.heroIntro} crumbs={[{ label: t.services.label }]} />
       <section className="py-24 md:py-32">
         <div className="container-site space-y-24 md:space-y-32">
           {services.map((s, i) => (
             <Reveal key={s.slug} className="grid items-center gap-10 md:grid-cols-12">
               <div className={cn("relative aspect-[4/3] overflow-hidden rounded-sm md:col-span-7", i % 2 && "md:order-2")}>
-                <img src={images[s.image]} alt={`صورة توضيحية — ${s.title}`} loading="lazy" width={1280} height={960} className="size-full object-cover" />
+                <img src={images[s.image]} alt={`${t.common.illustrative} — ${s.title}`} loading="lazy" width={1280} height={960} className="size-full object-cover" />
                 <IllustrativeBadge />
               </div>
               <div className={cn("md:col-span-5", i % 2 ? "md:order-1" : "")}>
@@ -36,7 +36,7 @@ function Services() {
                 <ul className="mt-6 space-y-2 border-t pt-6">
                   {s.capabilities.map((c) => <li key={c} className="flex items-center gap-3 text-charcoal"><span className="h-px w-4 bg-leaf" />{c}</li>)}
                 </ul>
-                <Link to="/services/$slug" params={{ slug: s.slug }} className="mt-8 inline-flex items-center gap-2 font-semibold text-forest hover:underline">تفاصيل الخدمة <ArrowLeft className="size-4" aria-hidden /></Link>
+                <Link to="/services/$slug" params={{ slug: s.slug }} className="mt-8 inline-flex items-center gap-2 font-semibold text-forest hover:underline">{t.services.details} <ArrowLeft className="size-4 ltr:-scale-x-100" aria-hidden /></Link>
               </div>
             </Reveal>
           ))}
