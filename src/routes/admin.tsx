@@ -32,6 +32,7 @@ type Tab = (typeof tabs)[number]["id"];
 const statusLabel: Record<RequestStatus, string> = { new: "جديد", contacted: "تم التواصل", done: "منتهي" };
 const card = "rounded-xl border border-border bg-card p-5";
 const input = "w-full rounded-lg border border-input bg-background px-3 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-ring";
+const selectCls = "rounded-lg border border-input bg-background px-3 py-2.5 text-sm";
 const primary = "rounded-lg bg-primary px-4 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90";
 
 function DemoNote() {
@@ -112,7 +113,7 @@ function Requests() {
                 <h3 className="text-lg font-medium">{r.name}</h3>
                 <p className="text-sm text-muted-foreground">{r.service} · {r.location} · <span className="latin">{r.date}</span></p>
               </div>
-              <select value={r.status} onChange={(e) => setList((l) => l.map((x) => x.id === r.id ? { ...x, status: e.target.value as RequestStatus } : x))} className={`${input} w-auto`}>
+              <select value={r.status} onChange={(e) => setList((l) => l.map((x) => x.id === r.id ? { ...x, status: e.target.value as RequestStatus } : x))} className={selectCls}>
                 {(["new", "contacted", "done"] as const).map((s) => <option key={s} value={s}>{statusLabel[s]}</option>)}
               </select>
             </div>
@@ -197,7 +198,7 @@ function Users() {
     <section className="space-y-4">
       <form onSubmit={(e) => { e.preventDefault(); if (email.includes("@")) { setList((l) => [...l, { email, role }]); setEmail(""); } }} className={`${card} flex flex-wrap items-end gap-3`}>
         <label className="flex-1 space-y-1 text-sm">إيميل المشرف الجديد<input type="email" dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} className={input} /></label>
-        <select value={role} onChange={(e) => setRole(e.target.value as AdminRole)} className={`${input} w-auto`}><option value="admin">مشرف</option><option value="owner">صاحب المشروع</option></select>
+        <select value={role} onChange={(e) => setRole(e.target.value as AdminRole)} className={selectCls}><option value="admin">مشرف</option><option value="owner">صاحب المشروع</option></select>
         <button className={primary}>منح الصلاحية</button>
       </form>
       {list.map((a) => (
