@@ -1,16 +1,18 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import { Link } from "@tanstack/react-router";
 import { ArrowUpLeft, MessageCircle } from "lucide-react";
 import logoAsset from "@/assets/pitco-logo-transparent.png.asset.json";
-import { company } from "@/content/company";
+import { useContent } from "@/content";
+import { useT } from "@/i18n";
+import { LLink, type AppPath } from "@/i18n/LLink";
 import { cn } from "@/lib/utils";
 
 /** Swap `src` for an official transparent SVG later. Keep on light surfaces. */
 export function Logo({ className }: { className?: string }) {
+  const t = useT();
   return (
     <img
       src={logoAsset.url}
-      alt="شعار بيتكو PITCO"
+      alt={t.common.logoAlt}
       width={500}
       height={500}
       className={cn("aspect-square object-contain mix-blend-multiply", className)}
@@ -45,9 +47,10 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: { ch
 }
 
 export function IllustrativeBadge({ className }: { className?: string }) {
+  const t = useT();
   return (
-    <span className={cn("pointer-events-none absolute bottom-3 left-3 z-10 bg-background/85 px-2 py-0.5 text-[10px] tracking-wide text-charcoal/70", className)}>
-      صورة توضيحية
+    <span className={cn("pointer-events-none absolute bottom-3 end-3 z-10 bg-background/85 px-2 py-0.5 text-[10px] tracking-wide text-charcoal/70", className)}>
+      {t.common.illustrative}
     </span>
   );
 }
@@ -84,22 +87,24 @@ export function ArrowLink({ children, className, light }: { children: ReactNode;
   return (
     <span className={cn("group/al inline-flex items-center gap-3 transition-colors", light ? "text-on-image" : "text-charcoal", className)}>
       <span className="bg-[linear-gradient(currentColor,currentColor)] bg-[length:0%_1px] bg-right-bottom bg-no-repeat pb-1 transition-[background-size] duration-500 group-hover/al:bg-[length:100%_1px]">{children}</span>
-      <ArrowUpLeft className="size-[0.8em] transition-transform duration-500 group-hover/al:-translate-x-1 group-hover/al:-translate-y-1" aria-hidden />
+      <ArrowUpLeft className="size-[0.8em] transition-transform duration-500 group-hover/al:-translate-x-1 group-hover/al:-translate-y-1 ltr:-scale-x-100 ltr:group-hover/al:translate-x-1" aria-hidden />
     </span>
   );
 }
 
 export function WhatsAppLink({ className, children }: { className?: string; children?: ReactNode }) {
+  const t = useT();
+  const { company } = useContent();
   return (
     <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className={className}>
       <MessageCircle className="size-4" aria-hidden />
-      {children ?? "تواصل عبر واتساب"}
+      {children ?? t.common.whatsappCta}
     </a>
   );
 }
 
 /** Quiet page opening: small index line, light oversized title, optional framed image that wipes in. */
-export function PageHero({ eyebrow, label, title, intro, image, crumbs, aside }: { eyebrow: string; label?: string; title: ReactNode; intro?: ReactNode; image?: string; crumbs?: { label: string; to?: string }[]; aside?: ReactNode }) {
+export function PageHero({ eyebrow, label, title, intro, image, crumbs, aside }: { eyebrow: string; label?: string; title: ReactNode; intro?: ReactNode; image?: string; crumbs?: Crumb[]; aside?: ReactNode }) {
   return (
     <section className="pt-32 md:pt-40">
       <div className="container-site">
@@ -128,15 +133,18 @@ export function PageHero({ eyebrow, label, title, intro, image, crumbs, aside }:
   );
 }
 
-export function Breadcrumbs({ items, light }: { items: { label: string; to?: string }[]; light?: boolean }) {
+export type Crumb = { label: string; to?: AppPath };
+
+export function Breadcrumbs({ items, light }: { items: Crumb[]; light?: boolean }) {
+  const t = useT();
   return (
-    <nav aria-label="مسار التنقل" className={cn("text-sm", light ? "text-on-image/65" : "text-muted-foreground")}>
+    <nav aria-label={t.common.breadcrumbs} className={cn("text-sm", light ? "text-on-image/65" : "text-muted-foreground")}>
       <ol className="flex flex-wrap items-center gap-2">
-        <li><Link to="/" className="hover:underline">الرئيسية</Link></li>
+        <li><LLink to="/" className="hover:underline">{t.common.home}</LLink></li>
         {items.map((c) => (
           <li key={c.label} className="flex items-center gap-2">
             <span aria-hidden>/</span>
-            {c.to ? <a href={c.to} className="hover:underline">{c.label}</a> : <span aria-current="page">{c.label}</span>}
+            {c.to ? <LLink to={c.to} className="hover:underline">{c.label}</LLink> : <span aria-current="page">{c.label}</span>}
           </li>
         ))}
       </ol>
@@ -144,16 +152,18 @@ export function Breadcrumbs({ items, light }: { items: { label: string; to?: str
   );
 }
 
-export function CtaBand({ title = "لنصنع مشروعًا يستحق أن يُرى.", text = "شاركنا تفاصيل مشروعك، ودع فريق بيتكو يساعدك في تحديد الحلول المناسبة." }: { title?: string; text?: string }) {
+export function CtaBand({ title, text }: { title?: string; text?: string }) {
+  const t = useT();
+  const { company } = useContent();
   return (
     <section className="border-t border-charcoal/10">
       <div className="container-site grid gap-12 py-24 md:grid-cols-12 md:py-36">
-        <div className="md:col-span-3"><Label n="↗">Start a project</Label></div>
+        <div className="md:col-span-3"><Label n="↗">{t.common.startProjectLabel}</Label></div>
         <div className="md:col-span-9">
-          <Reveal><h2 className="display-md max-w-4xl text-charcoal">{title}</h2></Reveal>
-          <p className="mt-6 max-w-lg leading-8 text-muted-foreground">{text}</p>
+          <Reveal><h2 className="display-md max-w-4xl text-charcoal">{title ?? t.common.ctaTitle}</h2></Reveal>
+          <p className="mt-6 max-w-lg leading-8 text-muted-foreground">{text ?? t.common.ctaText}</p>
           <div className="mt-12 flex flex-wrap items-center gap-x-10 gap-y-5">
-            <Link to="/request-quote" className={btn.primary}>اطلب عرض سعر <ArrowUpLeft className="size-4" aria-hidden /></Link>
+            <LLink to="/request-quote" className={btn.primary}>{t.common.requestQuote} <ArrowUpLeft className="size-4 ltr:-scale-x-100" aria-hidden /></LLink>
             <WhatsAppLink className="inline-flex items-center gap-2 text-sm text-charcoal/80 hover:text-charcoal" />
             <a href={company.phoneHref} className="latin text-sm text-charcoal/80 hover:text-charcoal">{company.phone}</a>
           </div>

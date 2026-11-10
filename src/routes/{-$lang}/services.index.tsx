@@ -5,7 +5,7 @@ import { images } from "@/content/images";
 import { CtaBand, IllustrativeBadge, PageHero, Reveal } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/services/")({
+export const Route = createFileRoute("/{-$lang}/services/")({
   head: () => ({
     meta: [
       { title: "خدماتنا — مقاولات، حمامات سباحة، لاندسكيب وري | بيتكو" },

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { useT } from "@/i18n";
 import logoAsset from "@/assets/pitco-logo-transparent.png.asset.json";
 
 export const INTRO_KEY = "pitco-intro-seen";
@@ -14,6 +15,7 @@ const EASE = "cubic-bezier(0.65, 0, 0.2, 1)";
  */
 export function LogoIntro() {
   const [gone, setGone] = useState(false);
+  const t = useT();
   const stage = useRef<HTMLDivElement>(null);
   const logo = useRef<HTMLDivElement>(null);
   const sketch = useRef<HTMLImageElement>(null);
@@ -75,12 +77,12 @@ export function LogoIntro() {
       <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
         <div ref={logo} className="relative aspect-square w-[70vw] max-w-[420px] will-change-transform">
           <img ref={sketch} src={logoAsset.url} alt="" className="absolute inset-0 size-full object-contain" style={{ clipPath: "inset(0 0 100% 0)", filter: "grayscale(1) brightness(0.35) opacity(0.5)" }} />
-          <img ref={color} src={logoAsset.url} alt="شعار بيتكو PITCO" className="absolute inset-0 size-full object-contain" style={{ clipPath: "inset(0 0 100% 0)" }} />
+          <img ref={color} src={logoAsset.url} alt={t.common.logoAlt} className="absolute inset-0 size-full object-contain" style={{ clipPath: "inset(0 0 100% 0)" }} />
           <span ref={pen} className="absolute inset-x-[8%] h-px bg-forest/60" style={{ top: 0, opacity: 0 }} />
         </div>
       </div>
       <button type="button" onClick={finish} className="label-en absolute bottom-8 left-1/2 -translate-x-1/2 text-muted-foreground transition-colors hover:text-charcoal">
-        Skip intro
+        {t.common.intro.skip}
       </button>
     </div>
   );

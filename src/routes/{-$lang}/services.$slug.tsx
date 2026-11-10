@@ -6,7 +6,7 @@ import { images } from "@/content/images";
 import { CtaBand, PageHero, Reveal, SectionHeading, btn } from "@/components/site/primitives";
 import { ImageGallery, ProjectRow } from "@/components/site/projects";
 
-export const Route = createFileRoute("/services/$slug")({
+export const Route = createFileRoute("/{-$lang}/services/$slug")({
   loader: ({ params }) => {
     const service = getService(params.slug);
     if (!service) throw notFound();

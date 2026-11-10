@@ -1,41 +1,52 @@
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { categoryLabel, formatArea, getProject, projects, relatedProjects } from "@/content/projects";
+import { createFileRoute, notFound } from "@tanstack/react-router";
+import { getContent, useContent } from "@/content";
+import { getT, seo, toLocale, useT } from "@/i18n";
+import { LLink as Link } from "@/i18n/LLink";
 import { images } from "@/content/images";
 import { ArrowLink, Breadcrumbs, CtaBand, IllustrativeBadge, Label, WhatsAppLink, btn } from "@/components/site/primitives";
 import { ImageGallery, ProjectRow } from "@/components/site/projects";
 
-export const Route = createFileRoute("/projects/$slug")({
+export const Route = createFileRoute("/{-$lang}/projects/$slug")({
   loader: ({ params }) => {
-    const project = getProject(params.slug);
-    if (!project) throw notFound();
-    return { project };
+    if (!getContent("ar").getProject(params.slug)) throw notFound();
+    return { slug: params.slug };
   },
-  head: ({ loaderData }) => {
-    const p = loaderData?.project;
-    const title = p ? `${p.name} — سابقة أعمال بيتكو` : "المشروع غير موجود — بيتكو";
-    const desc = p ? `${p.name} ضمن مشروعات بيتكو في ${categoryLabel(p.category)}${p.location ? ` — ${p.location}` : ""}.` : "سابقة أعمال بيتكو";
-    return { meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }] };
+  head: ({ params }) => {
+    const locale = toLocale(params.lang);
+    const t = getT(locale);
+    const c = getContent(locale);
+    const p = c.getProject(params.slug);
+    return seo({
+      lang: params.lang,
+      path: `/projects/${params.slug}`,
+      title: p ? t.projects.detailTitle(p.name) : t.projects.notFoundTitle,
+      description: p ? t.projects.detailDescription(p.name, c.categoryLabel(p.category), p.location) : t.projects.metaDescription,
+      type: "article",
+    });
   },
   component: ProjectPage,
 });
 
 function ProjectPage() {
-  const { project: p } = Route.useLoaderData();
+  const t = useT();
+  const { slug } = Route.useLoaderData();
+  const { getProject, projects, categoryLabel, formatArea, relatedProjects } = useContent();
+  const p = getProject(slug)!;
   const index = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(index + 1) % projects.length]!;
   const prev = projects[(index - 1 + projects.length) % projects.length]!;
   const num = (i: number) => String(i + 1).padStart(2, "0");
   const specs = [
-    { ar: "التصنيف", v: categoryLabel(p.category) },
-    p.location && { ar: "الموقع", v: p.location },
-    p.areaM2 && { ar: "المساحة (وفق بيانات الشركة)", v: formatArea(p.areaM2) },
-    { ar: "رقم المشروع", v: <span className="latin">{num(index)} / {projects.length}</span> },
+    { ar: t.projects.category, v: categoryLabel(p.category) },
+    p.location && { ar: t.projects.location, v: p.location },
+    p.areaM2 && { ar: t.projects.area, v: formatArea(p.areaM2) },
+    { ar: t.projects.projectNumber, v: <span className="latin">{num(index)} / {projects.length}</span> },
   ].filter(Boolean) as { ar: string; v: React.ReactNode }[];
 
   return (
     <>
       <section className="container-site pt-28 md:pt-36">
-        <Breadcrumbs items={[{ label: "سابقة أعمالنا", to: "/projects" }, { label: p.name }]} />
+        <Breadcrumbs items={[{ label: t.projects.portfolio, to: "/projects" }, { label: p.name }]} />
       </section>
 
       <div className="container-site mt-10 grid gap-12 md:grid-cols-12 md:gap-10">
@@ -47,22 +58,22 @@ function ProjectPage() {
               {specs.map((s) => (
                 <div key={s.ar} className="flex justify-between gap-6 border-b border-charcoal/10 py-3.5 text-sm">
                   <dt className="text-muted-foreground">{s.ar}</dt>
-                  <dd className="text-left text-charcoal">{s.v}</dd>
+                  <dd className="text-end text-charcoal">{s.v}</dd>
                 </div>
               ))}
             </dl>
             <p className="mt-8 text-sm leading-7 text-muted-foreground">
-              تفاصيل نطاق الأعمال لهذا المشروع ستُضاف بعد اعتمادها من الشركة. الصور المعروضة توضيحية.
+              {t.projects.scopeNotice}
             </p>
             <div className="mt-10 flex flex-col items-start gap-4">
-              <Link to="/request-quote" className={btn.primary}>اطلب عرض سعر لمشروع مشابه</Link>
+              <Link to="/request-quote" className={btn.primary}>{t.projects.requestSimilar}</Link>
               <WhatsAppLink className="inline-flex items-center gap-2 text-sm text-charcoal/75 hover:text-charcoal" />
             </div>
           </div>
         </aside>
         <div className="md:col-span-8">
           <div className="animate-wipe relative aspect-[4/5] overflow-hidden bg-muted md:aspect-[4/3]">
-            <img src={images[p.image]} alt={`صورة توضيحية لمشروع ${p.name}`} width={1600} height={1200} className="animate-settle size-full object-cover" />
+            <img src={images[p.image]} alt={t.projects.projectImage(p.name)} width={1600} height={1200} className="animate-settle size-full object-cover" />
             <IllustrativeBadge />
           </div>
           <div className="mt-8">
@@ -71,14 +82,14 @@ function ProjectPage() {
         </div>
       </div>
 
-      <nav aria-label="التنقل بين المشروعات" className="container-site mt-28 grid grid-cols-2 border-y border-charcoal/10">
-        <Link to="/projects/$slug" params={{ slug: prev.slug }} className="group border-l border-charcoal/10 py-10 pl-6">
-          <p className="text-xs text-muted-foreground">المشروع السابق</p>
+      <nav aria-label={t.projects.projectNavigation} className="container-site mt-28 grid grid-cols-2 border-y border-charcoal/10">
+        <Link to="/projects/$slug" params={{ slug: prev.slug }} className="group border-e border-charcoal/10 py-10 pe-6">
+          <p className="text-xs text-muted-foreground">{t.projects.previousProject}</p>
           <p className="mt-3 text-lg font-light text-charcoal/70 transition-colors group-hover:text-charcoal md:text-2xl">{prev.name}</p>
         </Link>
-        <Link to="/projects/$slug" params={{ slug: next.slug }} className="group flex items-center justify-end gap-6 py-10 pr-6 text-left">
+        <Link to="/projects/$slug" params={{ slug: next.slug }} className="group flex items-center justify-end gap-6 py-10 ps-6 text-end">
           <div>
-            <p className="text-xs text-muted-foreground">المشروع التالي</p>
+            <p className="text-xs text-muted-foreground">{t.projects.nextProject}</p>
             <p className="mt-3 text-lg font-light text-charcoal/70 transition-colors group-hover:text-charcoal md:text-2xl"><ArrowLink>{next.name}</ArrowLink></p>
           </div>
           <img src={images[next.image]} alt="" aria-hidden className="hidden h-20 w-28 object-cover grayscale transition group-hover:grayscale-0 md:block" />
@@ -87,7 +98,7 @@ function ProjectPage() {
 
       <section className="container-site py-24 md:py-32">
         <Label n="—">Related</Label>
-        <h2 className="mt-5 mb-12 text-2xl font-light text-charcoal">مشروعات ذات صلة</h2>
+        <h2 className="mt-5 mb-12 text-2xl font-light text-charcoal">{t.projects.relatedProjects}</h2>
         <ProjectRow projects={relatedProjects(p)} />
       </section>
       <CtaBand />

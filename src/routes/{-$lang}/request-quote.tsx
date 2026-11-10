@@ -4,7 +4,7 @@ import { company } from "@/content/company";
 import { Breadcrumbs } from "@/components/site/primitives";
 import { QuoteForm } from "@/components/site/QuoteForm";
 
-export const Route = createFileRoute("/request-quote")({
+export const Route = createFileRoute("/{-$lang}/request-quote")({
   validateSearch: (s: Record<string, unknown>): { service?: string | undefined } => ({
     service: typeof s["service"] === "string" ? s["service"] : undefined,
   }),

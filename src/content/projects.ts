@@ -9,18 +9,18 @@ export type ProjectCategory =
   | "institutional"
   | "universities";
 
-export const categories: { id: ProjectCategory | "all"; label: string }[] = [
-  { id: "all", label: "جميع المشروعات" },
-  { id: "resorts", label: "القرى والمنتجعات السياحية" },
-  { id: "sports", label: "الملاعب والنوادي الرياضية" },
-  { id: "residential", label: "الفيلات والمشروعات السكنية" },
-  { id: "landscape", label: "الحدائق واللاندسكيب" },
-  { id: "industrial", label: "المصانع والشركات" },
-  { id: "institutional", label: "المنشآت والهيئات الحكومية" },
-  { id: "universities", label: "الجامعات والمنشآت التجارية" },
-];
+export type Text = { ar: string; en: string };
 
-export const categoryLabel = (id: ProjectCategory) => categories.find((c) => c.id === id)!.label;
+export const categories: { id: ProjectCategory | "all"; label: Text }[] = [
+  { id: "all", label: { ar: "جميع المشروعات", en: "All Projects" } },
+  { id: "resorts", label: { ar: "القرى والمنتجعات السياحية", en: "Resorts & Tourist Villages" } },
+  { id: "sports", label: { ar: "الملاعب والنوادي الرياضية", en: "Stadiums & Sports Clubs" } },
+  { id: "residential", label: { ar: "الفيلات والمشروعات السكنية", en: "Villas & Residential" } },
+  { id: "landscape", label: { ar: "الحدائق واللاندسكيب", en: "Parks & Landscape" } },
+  { id: "industrial", label: { ar: "المصانع والشركات", en: "Industry & Corporate" } },
+  { id: "institutional", label: { ar: "المنشآت والهيئات الحكومية", en: "Government & Institutional" } },
+  { id: "universities", label: { ar: "الجامعات والمنشآت التجارية", en: "Universities & Commercial" } },
+];
 
 /**
  * Names, locations and areas come from PITCO's existing project list.
@@ -28,54 +28,36 @@ export const categoryLabel = (id: ProjectCategory) => categories.find((c) => c.i
  */
 export type Project = {
   slug: string;
-  name: string;
+  name: Text;
   category: ProjectCategory;
-  location?: string;
+  location?: Text;
   areaM2?: number;
   image: ImageKey;
   gallery: ImageKey[];
   featured?: boolean;
 };
 
-export const projects: Project[] = [
-  { slug: "reef-oasis", name: "قرية ريف أويسيس", category: "resorts", location: "شرم الشيخ", areaM2: 80000, image: "aerial", gallery: ["aerial", "hero", "pools", "landscape", "material"], featured: true },
-  { slug: "golf-sinai", name: "قرية جولف سيناء", category: "resorts", location: "شرم الشيخ", areaM2: 252000, image: "landscape", gallery: ["landscape", "hero", "pools"], featured: true },
-  { slug: "panorama-beach", name: "قرية بانوراما بيتش", category: "resorts", areaM2: 70000, image: "pools", gallery: ["pools", "hero", "landscape"] },
-  { slug: "el-yasmeen", name: "قرية الياسمين", category: "resorts", location: "6 أكتوبر", areaM2: 65000, image: "villa", gallery: ["villa", "landscape", "pools"] },
-  { slug: "galala-resort", name: "منتجع الجلالة", category: "resorts", location: "العين السخنة", image: "hero", gallery: ["hero", "pools", "landscape"] },
-  { slug: "cairo-stadium", name: "استاد القاهرة", category: "sports", areaM2: 8000, image: "sports", gallery: ["sports", "landscape"], featured: true },
-  { slug: "alexandria-stadium", name: "استاد الإسكندرية", category: "sports", areaM2: 8000, image: "sports", gallery: ["sports", "landscape"] },
-  { slug: "zamalek-club", name: "نادي الزمالك", category: "sports", areaM2: 8000, image: "sports", gallery: ["sports", "landscape"] },
-  { slug: "smouha-hockey", name: "نادي سموحة – ملعب الهوكي", category: "sports", areaM2: 7000, image: "sports", gallery: ["sports", "landscape"] },
-  { slug: "coastal-road-garden", name: "حديقة الطريق الساحلي", category: "landscape", areaM2: 200000, image: "landscape", gallery: ["landscape", "hero"], featured: true },
-  { slug: "sunbul-arts-garden", name: "حديقة مدينة سنبل للفنون", category: "landscape", areaM2: 250000, image: "landscape", gallery: ["landscape", "villa"] },
-  { slug: "rehab-zone-2", name: "المنطقة الثانية – مدينة الرحاب", category: "landscape", areaM2: 40000, image: "villa", gallery: ["villa", "landscape"] },
-  { slug: "ezz-steel", name: "مصنع حديد العز", category: "industrial", location: "العين السخنة", areaM2: 12000, image: "industrial", gallery: ["industrial", "landscape"], featured: true },
-  { slug: "egyptian-fertilizers", name: "المصرية للأسمدة", category: "industrial", location: "العين السخنة", areaM2: 70000, image: "industrial", gallery: ["industrial", "landscape"] },
-  { slug: "nubaria-power", name: "محطة كهرباء النوبارية", category: "industrial", areaM2: 25000, image: "industrial", gallery: ["industrial", "landscape"] },
-  { slug: "cairo-airport", name: "مطار القاهرة الدولي", category: "institutional", image: "institutional", gallery: ["institutional", "landscape"] },
-  { slug: "foreign-affairs-maspero", name: "وزارة الخارجية – ماسبيرو", category: "institutional", areaM2: 5000, image: "institutional", gallery: ["institutional", "landscape"] },
-  { slug: "galala-university", name: "جامعة الجلالة", category: "universities", location: "العين السخنة", image: "institutional", gallery: ["institutional", "landscape"], featured: true },
-  { slug: "villas-new-cairo", name: "فيلات خاصة – القاهرة الجديدة", category: "residential", location: "القاهرة الجديدة", image: "villa", gallery: ["villa", "pools", "contracting"] },
-  { slug: "villas-north-coast", name: "فيلات خاصة – الساحل الشمالي", category: "residential", location: "الساحل الشمالي", image: "pools", gallery: ["pools", "villa", "contracting"] },
-  { slug: "hyde-park-villas", name: "مجموعة فيلات – هايد بارك، القاهرة الجديدة", category: "residential", location: "القاهرة الجديدة", image: "contracting", gallery: ["contracting", "villa", "landscape"] },
+export const projectRecords: Project[] = [
+  { slug: "reef-oasis", name: { ar: "قرية ريف أويسيس", en: "Reef Oasis Village" }, category: "resorts", location: { ar: "شرم الشيخ", en: "Sharm El Sheikh" }, areaM2: 80000, image: "aerial", gallery: ["aerial", "hero", "pools", "landscape", "material"], featured: true },
+  { slug: "golf-sinai", name: { ar: "قرية جولف سيناء", en: "Golf Sinai Village" }, category: "resorts", location: { ar: "شرم الشيخ", en: "Sharm El Sheikh" }, areaM2: 252000, image: "landscape", gallery: ["landscape", "hero", "pools"], featured: true },
+  { slug: "panorama-beach", name: { ar: "قرية بانوراما بيتش", en: "Panorama Beach Village" }, category: "resorts", areaM2: 70000, image: "pools", gallery: ["pools", "hero", "landscape"] },
+  { slug: "el-yasmeen", name: { ar: "قرية الياسمين", en: "El Yasmeen Village" }, category: "resorts", location: { ar: "6 أكتوبر", en: "6th of October" }, areaM2: 65000, image: "villa", gallery: ["villa", "landscape", "pools"] },
+  { slug: "galala-resort", name: { ar: "منتجع الجلالة", en: "Galala Resort" }, category: "resorts", location: { ar: "العين السخنة", en: "Ain Sokhna" }, image: "hero", gallery: ["hero", "pools", "landscape"] },
+  { slug: "cairo-stadium", name: { ar: "استاد القاهرة", en: "Cairo Stadium" }, category: "sports", areaM2: 8000, image: "sports", gallery: ["sports", "landscape"], featured: true },
+  { slug: "alexandria-stadium", name: { ar: "استاد الإسكندرية", en: "Alexandria Stadium" }, category: "sports", areaM2: 8000, image: "sports", gallery: ["sports", "landscape"] },
+  { slug: "zamalek-club", name: { ar: "نادي الزمالك", en: "Zamalek Sporting Club" }, category: "sports", areaM2: 8000, image: "sports", gallery: ["sports", "landscape"] },
+  { slug: "smouha-hockey", name: { ar: "نادي سموحة – ملعب الهوكي", en: "Smouha Club — Hockey Pitch" }, category: "sports", areaM2: 7000, image: "sports", gallery: ["sports", "landscape"] },
+  { slug: "coastal-road-garden", name: { ar: "حديقة الطريق الساحلي", en: "Coastal Road Garden" }, category: "landscape", areaM2: 200000, image: "landscape", gallery: ["landscape", "hero"], featured: true },
+  { slug: "sunbul-arts-garden", name: { ar: "حديقة مدينة سنبل للفنون", en: "Sunbul City Arts Garden" }, category: "landscape", areaM2: 250000, image: "landscape", gallery: ["landscape", "villa"] },
+  { slug: "rehab-zone-2", name: { ar: "المنطقة الثانية – مدينة الرحاب", en: "Al Rehab City — Zone 2" }, category: "landscape", areaM2: 40000, image: "villa", gallery: ["villa", "landscape"] },
+  { slug: "ezz-steel", name: { ar: "مصنع حديد العز", en: "Ezz Steel Plant" }, category: "industrial", location: { ar: "العين السخنة", en: "Ain Sokhna" }, areaM2: 12000, image: "industrial", gallery: ["industrial", "landscape"], featured: true },
+  { slug: "egyptian-fertilizers", name: { ar: "المصرية للأسمدة", en: "Egyptian Fertilizers" }, category: "industrial", location: { ar: "العين السخنة", en: "Ain Sokhna" }, areaM2: 70000, image: "industrial", gallery: ["industrial", "landscape"] },
+  { slug: "nubaria-power", name: { ar: "محطة كهرباء النوبارية", en: "Nubaria Power Station" }, category: "industrial", areaM2: 25000, image: "industrial", gallery: ["industrial", "landscape"] },
+  { slug: "cairo-airport", name: { ar: "مطار القاهرة الدولي", en: "Cairo International Airport" }, category: "institutional", image: "institutional", gallery: ["institutional", "landscape"] },
+  { slug: "foreign-affairs-maspero", name: { ar: "وزارة الخارجية – ماسبيرو", en: "Ministry of Foreign Affairs — Maspero" }, category: "institutional", areaM2: 5000, image: "institutional", gallery: ["institutional", "landscape"] },
+  { slug: "galala-university", name: { ar: "جامعة الجلالة", en: "Galala University" }, category: "universities", location: { ar: "العين السخنة", en: "Ain Sokhna" }, image: "institutional", gallery: ["institutional", "landscape"], featured: true },
+  { slug: "villas-new-cairo", name: { ar: "فيلات خاصة – القاهرة الجديدة", en: "Private Villas — New Cairo" }, category: "residential", location: { ar: "القاهرة الجديدة", en: "New Cairo" }, image: "villa", gallery: ["villa", "pools", "contracting"] },
+  { slug: "villas-north-coast", name: { ar: "فيلات خاصة – الساحل الشمالي", en: "Private Villas — North Coast" }, category: "residential", location: { ar: "الساحل الشمالي", en: "North Coast" }, image: "pools", gallery: ["pools", "villa", "contracting"] },
+  { slug: "hyde-park-villas", name: { ar: "مجموعة فيلات – هايد بارك، القاهرة الجديدة", en: "Villa Collection — Hyde Park, New Cairo" }, category: "residential", location: { ar: "القاهرة الجديدة", en: "New Cairo" }, image: "contracting", gallery: ["contracting", "villa", "landscape"] },
 ];
 
-export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
-
-export const formatArea = (m2: number) => `${m2.toLocaleString("en-US")} م²`;
-
-export function filterProjects(list: Project[], category: string, query: string) {
-  const q = query.trim();
-  return list.filter(
-    (p) =>
-      (category === "all" || p.category === category) &&
-      (!q || p.name.includes(q) || (p.location ?? "").includes(q)),
-  );
-}
-
-export function relatedProjects(p: Project, n = 3) {
-  const same = projects.filter((x) => x.slug !== p.slug && x.category === p.category);
-  const rest = projects.filter((x) => x.slug !== p.slug && x.category !== p.category);
-  return [...same, ...rest].slice(0, n);
-}
