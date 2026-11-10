@@ -14,16 +14,142 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      quote_requests: {
+        Row: {
+          ai_error: string | null
+          ai_reasons: string[] | null
+          ai_score: number | null
+          ai_summary: string | null
+          area: string | null
+          budget: string | null
+          client_type: string
+          company_name: string | null
+          created_at: string
+          description: string
+          email: string | null
+          full_name: string
+          id: string
+          locale: string
+          location: string
+          phone: string
+          property_type: string
+          service: string
+          status: string
+          worth_call: boolean | null
+        }
+        Insert: {
+          ai_error?: string | null
+          ai_reasons?: string[] | null
+          ai_score?: number | null
+          ai_summary?: string | null
+          area?: string | null
+          budget?: string | null
+          client_type: string
+          company_name?: string | null
+          created_at?: string
+          description: string
+          email?: string | null
+          full_name: string
+          id?: string
+          locale?: string
+          location: string
+          phone: string
+          property_type: string
+          service: string
+          status?: string
+          worth_call?: boolean | null
+        }
+        Update: {
+          ai_error?: string | null
+          ai_reasons?: string[] | null
+          ai_score?: number | null
+          ai_summary?: string | null
+          area?: string | null
+          budget?: string | null
+          client_type?: string
+          company_name?: string | null
+          created_at?: string
+          description?: string
+          email?: string | null
+          full_name?: string
+          id?: string
+          locale?: string
+          location?: string
+          phone?: string
+          property_type?: string
+          service?: string
+          status?: string
+          worth_call?: boolean | null
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          email: string | null
+          facebook: string | null
+          id: number
+          instagram: string | null
+          phone: string | null
+          updated_at: string
+          whatsapp: string | null
+        }
+        Insert: {
+          email?: string | null
+          facebook?: string | null
+          id?: number
+          instagram?: string | null
+          phone?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Update: {
+          email?: string | null
+          facebook?: string | null
+          id?: number
+          instagram?: string | null
+          phone?: string | null
+          updated_at?: string
+          whatsapp?: string | null
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
+      is_staff: { Args: { _user_id: string }; Returns: boolean }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "owner" | "admin"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +276,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["owner", "admin"],
+    },
   },
 } as const
