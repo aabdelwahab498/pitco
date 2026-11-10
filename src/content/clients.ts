@@ -1,9 +1,11 @@
 /** Organizations referenced on PITCO's existing website. Logos to be added once approved. */
-export type ClientGroup = { title: string; items: { name: string; latin?: string; logoUrl?: string }[] };
+import type { Text } from "./projects";
 
-export const clientGroups: ClientGroup[] = [
+export type ClientGroupRecord = { title: Text; items: { name: string; latin?: string; logoUrl?: string }[] };
+
+export const clientGroupRecords: ClientGroupRecord[] = [
   {
-    title: "الرياضة",
+    title: { ar: "الرياضة", en: "Sports" },
     items: [
       { name: "استاد القاهرة الدولي", latin: "Cairo International Stadium" },
       { name: "نادي الزمالك", latin: "Zamalek SC" },
@@ -12,7 +14,7 @@ export const clientGroups: ClientGroup[] = [
     ],
   },
   {
-    title: "الصناعة والطاقة",
+    title: { ar: "الصناعة والطاقة", en: "Industry & Energy" },
     items: [
       { name: "حديد العز", latin: "Ezz Steel" },
       { name: "المصرية للأسمدة", latin: "Egyptian Fertilizers" },
@@ -20,7 +22,7 @@ export const clientGroups: ClientGroup[] = [
     ],
   },
   {
-    title: "المنشآت والتعليم",
+    title: { ar: "المنشآت والتعليم", en: "Institutions & Education" },
     items: [
       { name: "مطار القاهرة الدولي", latin: "Cairo International Airport" },
       { name: "وزارة الخارجية", latin: "Ministry of Foreign Affairs" },
@@ -29,7 +31,7 @@ export const clientGroups: ClientGroup[] = [
     ],
   },
   {
-    title: "السياحة والتطوير",
+    title: { ar: "السياحة والتطوير", en: "Tourism & Development" },
     items: [
       { name: "ريف أويسيس", latin: "Reef Oasis" },
       { name: "جولف سيناء", latin: "Golf Sinai" },
