@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { writeAccessLog } from "./access-log.server";
 
 /** Staff record their own sign-in / password change. */
 export const logOwnAccessEvent = createServerFn({ method: "POST" })
@@ -10,6 +9,6 @@ export const logOwnAccessEvent = createServerFn({ method: "POST" })
   .handler(async ({ data, context }) => {
     const { data: staff } = await context.supabase.rpc("is_staff", { _user_id: context.userId });
     if (!staff) throw new Error("Forbidden");
-    await writeAccessLog({ actorId: context.userId, event: data.event });
+    await (await import("./access-log.server")).writeAccessLog({ actorId: context.userId, event: data.event });
     return { ok: true as const };
   });

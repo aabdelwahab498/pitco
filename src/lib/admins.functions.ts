@@ -1,7 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { writeAccessLog } from "./access-log.server";
 
 type Ctx = { supabase: { rpc: (fn: "has_role", args: { _user_id: string; _role: "owner" | "admin" }) => PromiseLike<{ data: boolean | null }> }; userId: string };
 async function assertOwner(context: Ctx) {
@@ -29,7 +28,7 @@ export const grantAdmin = createServerFn({ method: "POST" })
     const user = users?.users.find((u) => u.email?.toLowerCase() === data.email.toLowerCase());
     if (!user) return { ok: false as const, error: "no_account" };
     await supabaseAdmin.from("user_roles").upsert({ user_id: user.id, role: data.role }, { onConflict: "user_id,role" });
-    await writeAccessLog({ actorId: context.userId, event: "grant_role", targetEmail: user.email, role: data.role });
+    await (await import("./access-log.server")).writeAccessLog({ actorId: context.userId, event: "grant_role", targetEmail: user.email, role: data.role });
     return { ok: true as const };
   });
 
@@ -42,6 +41,6 @@ export const revokeAdmin = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     await supabaseAdmin.from("user_roles").delete().eq("user_id", data.userId).eq("role", data.role);
     const { data: target } = await supabaseAdmin.auth.admin.getUserById(data.userId);
-    await writeAccessLog({ actorId: context.userId, event: "revoke_role", targetEmail: target?.user?.email ?? null, role: data.role });
+    await (await import("./access-log.server")).writeAccessLog({ actorId: context.userId, event: "revoke_role", targetEmail: target?.user?.email ?? null, role: data.role });
     return { ok: true as const };
   });
