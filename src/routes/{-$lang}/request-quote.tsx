@@ -35,7 +35,7 @@ function RequestQuote() {
           </ul>
         </div>
         <div className="lg:col-span-8">
-          <QuoteForm key={t.heading} defaultService={service} />
+          <QuoteForm key={t.quote.heading} defaultService={service} />
         </div>
       </div>
     </section>

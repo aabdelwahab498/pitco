@@ -7,9 +7,10 @@ export type AppPath =
   | "/" | "/about" | "/services" | "/services/$slug" | "/projects" | "/projects/$slug"
   | "/clients" | "/contact" | "/request-quote" | "/thank-you";
 
-type Props = Omit<ComponentProps<typeof Link>, "to" | "params"> & {
+type Props = Omit<ComponentProps<typeof Link>, "to" | "params" | "search"> & {
   to: AppPath;
   params?: Record<string, string>;
+  search?: Record<string, unknown>;
 };
 
 /** The single place that maps app paths onto the optional `{-$lang}` route segment. */
