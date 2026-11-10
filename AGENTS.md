@@ -33,3 +33,4 @@ use the editor.
 - All company, service, project and client content lives in typed files under `src/content/`; components never hardcode it (CMS-ready, easy to swap verified data).
 - Quote/contact forms are frontend demo only; `src/lib/quote-submit.ts` is the single integration point for a future backend.
 - Logo renders via the `Logo` component only, so an official SVG can replace the PNG in one place.
+- Logo intro (`LogoIntro`) is a mask reveal of the real raster logo plus a FLIP onto `[data-header-logo]`, gated by a pre-hydration sessionStorage script; no vector logo exists, so never fake SVG paths.
