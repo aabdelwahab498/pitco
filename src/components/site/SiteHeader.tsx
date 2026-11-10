@@ -4,6 +4,7 @@ import { useContent } from "@/content";
 import { useT, stripLocale } from "@/i18n";
 import { LLink, type AppPath } from "@/i18n/LLink";
 import { LanguageSwitch } from "./LanguageSwitch";
+import { ThemeToggle } from "./ThemeToggle";
 import { Logo } from "./primitives";
 import { cn } from "@/lib/utils";
 
@@ -59,8 +60,9 @@ export function SiteHeader() {
               ))}
             </ul>
           </nav>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-6">
             <LanguageSwitch className="hidden lg:flex" />
+            <ThemeToggle />
             <LLink to="/request-quote" className="hidden text-[13px] text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal sm:inline">
               {t.common.requestQuote}
             </LLink>

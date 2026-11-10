@@ -1,3 +1,4 @@
+import { themeBootScript } from "@/components/site/ThemeToggle";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -88,6 +89,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
       </head>
       <body>
