@@ -11,7 +11,7 @@ export const en: typeof ar = {
   metaTitle: "Thank You — PITCO",
   metaDescription: "Confirmation that PITCO received your quote request.",
   heading: "Thank You for Your Interest in PITCO",
-  disclosure: "This is a website preview. Your request has not been sent to PITCO.",
+  disclosure: "Your request has reached the PITCO team, and we will contact you on the phone number you entered.",
   contact: "To reach us now, message us directly on WhatsApp.",
   home: "Back to Home",
   projects: "Explore Our Projects",
