@@ -9,6 +9,7 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
@@ -21,6 +22,11 @@ import { Route as Char123LangChar125ProjectsSlugRouteImport } from './routes/{-$
 import { Route as Char123LangChar125ServicesIndexRouteImport } from './routes/{-$lang}/services.index'
 import { Route as Char123LangChar125ServicesSlugRouteImport } from './routes/{-$lang}/services.$slug'
 
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char123LangChar125RouteRoute = Char123LangChar125RouteRouteImport.update({
   id: '/{-$lang}',
   path: '/{-$lang}',
@@ -87,6 +93,7 @@ const Char123LangChar125ServicesSlugRoute =
 
 export interface FileRoutesByFullPath {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
+  '/admin': typeof AdminRoute
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -99,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/services/': typeof Char123LangChar125ServicesIndexRoute
 }
 export interface FileRoutesByTo {
+  '/admin': typeof AdminRoute
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -113,6 +121,7 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
+  '/admin': typeof AdminRoute
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -128,6 +137,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/{-$lang}'
+    | '/admin'
     | '/{-$lang}/about'
     | '/{-$lang}/clients'
     | '/{-$lang}/contact'
@@ -140,6 +150,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
+    | '/admin'
     | '/{-$lang}/about'
     | '/{-$lang}/clients'
     | '/{-$lang}/contact'
@@ -153,6 +164,7 @@ export interface FileRouteTypes {
   id:
     | '__root__'
     | '/{-$lang}'
+    | '/admin'
     | '/{-$lang}/about'
     | '/{-$lang}/clients'
     | '/{-$lang}/contact'
@@ -167,10 +179,18 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   Char123LangChar125RouteRoute: typeof Char123LangChar125RouteRouteWithChildren
+  AdminRoute: typeof AdminRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$lang}': {
       id: '/{-$lang}'
       path: '/{-$lang}'
@@ -285,6 +305,7 @@ const Char123LangChar125RouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   Char123LangChar125RouteRoute: Char123LangChar125RouteRouteWithChildren,
+  AdminRoute: AdminRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
