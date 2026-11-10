@@ -49,7 +49,8 @@ export function QuoteForm({ defaultService }: { defaultService?: string | undefi
     if (ok) setStep((s) => s + 1);
   };
   const onSubmit = async (data: QuoteInput) => {
-    await submitQuote(data, file);
+    try { await submitQuote(data, locale === "en" ? "en" : "ar"); }
+    catch { alert(locale === "en" ? "Sorry, the request could not be sent. Please try again or call us." : "عذرًا، تعذّر إرسال الطلب. حاول مرة أخرى أو اتصل بنا."); return; }
     void navigate({ to: "/{-$lang}/thank-you", params: { lang: langParam(locale) } });
   };
 
