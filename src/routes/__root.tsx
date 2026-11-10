@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
+  useRouterState,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -16,18 +16,22 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppCTA } from "@/components/site/WhatsAppCTA";
 import { btn } from "@/components/site/primitives";
+import { LLink } from "@/i18n/LLink";
+import { dirOf, LOCALE_KEY, localeFromPath, stripLocale, useT, withLocale } from "@/i18n";
+import { useNavigate } from "@tanstack/react-router";
 import { LogoIntro, introBootScript } from "@/components/site/LogoIntro";
 
 function NotFoundComponent() {
+  const t = useT();
   return (
     <section className="flex min-h-[80vh] items-center bg-sage pt-24">
       <div className="container-site">
         <p className="latin text-8xl font-bold text-forest/20 md:text-[10rem]">404</p>
-        <h1 className="mt-2 text-3xl font-bold text-forest md:text-5xl">الصفحة غير موجودة</h1>
-        <p className="mt-4 max-w-lg text-lg text-muted-foreground">ربما تم نقل الصفحة أو أن الرابط غير صحيح. يمكنك العودة للرئيسية أو تصفح سابقة أعمالنا.</p>
+        <h1 className="mt-2 text-3xl font-bold text-forest md:text-5xl">{t.common.notFound.title}</h1>
+        <p className="mt-4 max-w-lg text-lg text-muted-foreground">{t.common.notFound.text}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/" className={btn.primary}>العودة للرئيسية</Link>
-          <Link to="/projects" className={btn.outline}>سابقة أعمالنا</Link>
+          <LLink to="/" className={btn.primary}>{t.common.notFound.home}</LLink>
+          <LLink to="/projects" className={btn.outline}>{t.common.notFound.projects}</LLink>
         </div>
       </div>
     </section>
@@ -37,6 +41,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
+  const t = useT();
   useEffect(() => {
     reportLovableError(error, { boundary: "tanstack_root_error_component" });
   }, [error]);
@@ -44,11 +49,11 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
-        <h1 className="text-xl font-semibold text-foreground">تعذّر تحميل الصفحة</h1>
-        <p className="mt-2 text-sm text-muted-foreground">حدث خطأ غير متوقع. حاول مرة أخرى أو عد إلى الرئيسية.</p>
+        <h1 className="text-xl font-semibold text-foreground">{t.common.error.title}</h1>
+        <p className="mt-2 text-sm text-muted-foreground">{t.common.error.text}</p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
-          <button onClick={() => { router.invalidate(); reset(); }} className={btn.primary}>حاول مرة أخرى</button>
-          <a href="/" className={btn.outline}>الرئيسية</a>
+          <button onClick={() => { router.invalidate(); reset(); }} className={btn.primary}>{t.common.error.retry}</button>
+          <LLink to="/" className={btn.outline}>{t.common.error.home}</LLink>
         </div>
       </div>
     </div>
@@ -84,8 +89,9 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  const locale = useRouterState({ select: (s) => localeFromPath(s.location.pathname) });
   return (
-    <html lang="ar" dir="rtl" suppressHydrationWarning>
+    <html lang={locale} dir={dirOf(locale)} suppressHydrationWarning>
       <head>
         <HeadContent />
         <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
@@ -100,9 +106,11 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const t = useT();
+  useRememberedLocale();
   return (
     <QueryClientProvider client={queryClient}>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[60] focus:bg-forest focus:p-3 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:bg-forest focus:p-3 focus:text-primary-foreground">{t.common.skipToContent}</a>
       <LogoIntro />
       <SiteHeader />
       <main id="main" className="animate-pagein pb-16 md:pb-0">
@@ -112,4 +120,21 @@ function RootComponent() {
       <WhatsAppCTA />
     </QueryClientProvider>
   );
+}
+
+/** First load of a session: send a returning English visitor from an Arabic URL to the English equivalent. */
+function useRememberedLocale() {
+  const navigate = useNavigate();
+  const loc = useRouterState({ select: (s) => s.location });
+  useEffect(() => {
+    try {
+      if (sessionStorage.getItem("pitco-locale-checked")) return;
+      sessionStorage.setItem("pitco-locale-checked", "1");
+      const current = localeFromPath(loc.pathname);
+      if (current === "ar") {
+        if (localStorage.getItem(LOCALE_KEY) === "en") void navigate({ href: withLocale("en", stripLocale(loc.pathname)) + loc.searchStr, replace: true });
+      } else localStorage.setItem(LOCALE_KEY, current);
+    } catch { /* storage unavailable */ }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 }
