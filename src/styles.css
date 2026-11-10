@@ -75,10 +75,30 @@
   --ring: var(--leaf);
 }
 
+.dark {
+  color-scheme: dark;
+  --forest: oklch(0.74 0.075 150);
+  --leaf: oklch(0.7 0.06 148);
+  --deep: oklch(0.13 0.02 155);
+  --deep-foreground: oklch(0.95 0.01 120);
+  --sage: oklch(0.22 0.018 152);
+  --stone: oklch(0.34 0.02 140);
+  --charcoal: oklch(0.94 0.008 100);
+  --background: oklch(0.175 0.014 155);
+  --card: oklch(0.205 0.016 155);
+  --popover: oklch(0.205 0.016 155);
+  --primary-foreground: oklch(0.16 0.02 155);
+  --muted: oklch(0.235 0.016 152);
+  --muted-foreground: oklch(0.72 0.015 140);
+  --border: oklch(0.32 0.015 150);
+  --input: oklch(0.34 0.015 150);
+}
+
 @layer base {
   * { border-color: var(--color-border); }
   html { scroll-behavior: smooth; }
   body {
+    transition: background-color .3s, color .3s;
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
