@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
 import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
 import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
 import { Route as Char123LangChar125ClientsRouteImport } from './routes/{-$lang}/clients'
@@ -30,6 +31,11 @@ const AdminRoute = AdminRouteImport.update({
 const Char123LangChar125RouteRoute = Char123LangChar125RouteRouteImport.update({
   id: '/{-$lang}',
   path: '/{-$lang}',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
@@ -94,6 +100,7 @@ const Char123LangChar125ServicesSlugRoute =
 export interface FileRoutesByFullPath {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
   '/admin': typeof AdminRoute
+  '/api/chat': typeof ApiChatRoute
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -107,6 +114,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
+  '/api/chat': typeof ApiChatRoute
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -122,6 +130,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
   '/admin': typeof AdminRoute
+  '/api/chat': typeof ApiChatRoute
   '/{-$lang}/about': typeof Char123LangChar125AboutRoute
   '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
   '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
@@ -138,6 +147,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/{-$lang}'
     | '/admin'
+    | '/api/chat'
     | '/{-$lang}/about'
     | '/{-$lang}/clients'
     | '/{-$lang}/contact'
@@ -151,6 +161,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/admin'
+    | '/api/chat'
     | '/{-$lang}/about'
     | '/{-$lang}/clients'
     | '/{-$lang}/contact'
@@ -165,6 +176,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/{-$lang}'
     | '/admin'
+    | '/api/chat'
     | '/{-$lang}/about'
     | '/{-$lang}/clients'
     | '/{-$lang}/contact'
@@ -180,6 +192,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   Char123LangChar125RouteRoute: typeof Char123LangChar125RouteRouteWithChildren
   AdminRoute: typeof AdminRoute
+  ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -196,6 +209,13 @@ declare module '@tanstack/react-router' {
       path: '/{-$lang}'
       fullPath: '/{-$lang}'
       preLoaderRoute: typeof Char123LangChar125RouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/{-$lang}/': {
@@ -306,6 +326,7 @@ const Char123LangChar125RouteRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   Char123LangChar125RouteRoute: Char123LangChar125RouteRouteWithChildren,
   AdminRoute: AdminRoute,
+  ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -63,7 +63,7 @@ export function AssistantChat() {
               const body = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
               return m.role === "user"
                 ? <div key={m.id} className="ms-auto w-fit max-w-[85%] rounded-2xl bg-primary px-3 py-2 text-primary-foreground">{body}</div>
-                : <div key={m.id} className="prose prose-sm max-w-none leading-relaxed text-foreground dark:prose-invert [&_a]:text-primary"><ReactMarkdown>{body}</ReactMarkdown></div>;
+                : <div key={m.id} className="space-y-2 leading-relaxed text-foreground [&_a]:text-primary [&_a]:underline [&_ul]:list-disc [&_ul]:ps-5 [&_ol]:list-decimal [&_ol]:ps-5 [&_strong]:font-semibold"><ReactMarkdown>{body}</ReactMarkdown></div>;
             })}
             {status === "submitted" && <p className="animate-pulse text-muted-foreground">…</p>}
             {error && <p className="text-destructive">{error}</p>}
