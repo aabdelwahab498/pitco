@@ -1,7 +1,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpLeft, MessageCircle } from "lucide-react";
-import logoAsset from "@/assets/pitco-logo.png.asset.json";
+import logoAsset from "@/assets/pitco-logo-transparent.png.asset.json";
 import { company } from "@/content/company";
 import { cn } from "@/lib/utils";
 

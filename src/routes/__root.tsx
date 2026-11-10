@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppCTA } from "@/components/site/WhatsAppCTA";
 import { btn } from "@/components/site/primitives";
+import { LogoIntro, introBootScript } from "@/components/site/LogoIntro";
 
 function NotFoundComponent() {
   return (
@@ -84,9 +85,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="ar" dir="rtl">
+    <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: introBootScript }} />
       </head>
       <body>
         {children}
@@ -101,6 +103,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:right-2 focus:z-[60] focus:bg-forest focus:p-3 focus:text-primary-foreground">تخطَّ إلى المحتوى</a>
+      <LogoIntro />
       <SiteHeader />
       <main id="main" className="animate-pagein pb-16 md:pb-0">
         <Outlet />

@@ -192,3 +192,8 @@
   [data-visible="true"] &, &[data-visible="true"] { clip-path: inset(0 0 0 0); }
 }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
+
+/* Logo intro */
+@utility bg-intro { background-color: #F7F8F4; }
+.intro-done .logo-intro { display: none; }
+.intro-playing [data-header-logo] { opacity: 0; }
