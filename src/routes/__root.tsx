@@ -65,14 +65,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "بيتكو PITCO — مقاولات وتشطيبات ولاندسكيب منذ 1997" },
-      { name: "description", content: "بيتكو — الشركة الهندسية للمقاولات والري والزراعات المتطورة منذ 1997." },
+      { title: "PITCO" },
       { name: "author", content: "PITCO" },
-      { property: "og:title", content: "بيتكو PITCO" },
-      { property: "og:description", content: "مقاولات وتشطيبات ولاندسكيب وري وحمامات سباحة منذ 1997." },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "ar_EG" },
-      { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
