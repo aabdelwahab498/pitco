@@ -8,6 +8,9 @@ export const companyRecord = {
   phone: "011-4911-4444",
   phoneHref: "tel:+201149114444",
   whatsapp: "https://wa.me/201149114444",
+  /** TODO: replace with PITCO's official pages once provided. */
+  facebook: "https://www.facebook.com/",
+  instagram: "https://www.instagram.com/",
   email: "Pitco2004@gmail.com",
   address: { ar: "التسعين الشمالي – التجمع الخامس، القاهرة الجديدة، مصر", en: "North 90th Street, Fifth Settlement, New Cairo, Egypt" },
   mapUrl:
