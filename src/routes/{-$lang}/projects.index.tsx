@@ -6,6 +6,7 @@ import { getT, seo, toLocale, useT } from "@/i18n";
 import { CtaBand, Label, btn } from "@/components/site/primitives";
 import { ProjectGrid, ProjectIndex } from "@/components/site/projects";
 import { cn } from "@/lib/utils";
+import { ReferenceList } from "@/components/site/ReferenceList";
 
 export const Route = createFileRoute("/{-$lang}/projects/")({
   head: ({ params }) => {
@@ -87,6 +88,7 @@ function Portfolio() {
           )}
         </div>
       </section>
+      <ReferenceList />
       <CtaBand title={t.projects.similarProject} />
     </>
   );
