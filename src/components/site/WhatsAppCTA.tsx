@@ -1,11 +1,11 @@
 import { Facebook, Instagram, MessageCircle, Phone } from "lucide-react";
-import { useContent } from "@/content";
+import { useContactLinks } from "@/hooks/use-site-settings";
 import { useT } from "@/i18n";
 import { LLink } from "@/i18n/LLink";
 
 export function WhatsAppCTA() {
   const t = useT();
-  const { company } = useContent();
+  const company = useContactLinks();
   return (
     <>
       <div className="fixed bottom-6 end-6 z-40 hidden flex-col items-center gap-3 md:flex">
