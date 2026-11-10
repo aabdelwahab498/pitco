@@ -1,4 +1,31 @@
-// "projects" page strings. Keep keys identical in ar and en.
-export const ar = {};
+export const ar = {
+  metaTitle: "سابقة أعمالنا — مشروعات بيتكو PITCO",
+  metaDescription: "تصفح مشروعات بيتكو في القرى السياحية والملاعب والمصانع والحدائق والمنشآت الحكومية والفيلات.",
+  portfolio: "سابقة أعمالنا",
+  projectImage: (name: string) => `صورة توضيحية لمشروع ${name}`,
+  enlargeImage: (n: number) => `عرض الصورة ${n} بحجم أكبر`,
+  galleryImage: (n: number, title: string) => `صورة توضيحية ${n} — ${title}`,
+  lightboxImage: (title: string) => `صورة توضيحية — ${title}`,
+  previousImage: "الصورة السابقة",
+  nextImage: "الصورة التالية",
+  close: "إغلاق",
+  detailTitle: (name: string) => `${name} — سابقة أعمال بيتكو`,
+  detailDescription: (name: string, category: string, location?: string) => `${name} ضمن مشروعات بيتكو في ${category}${location ? ` — ${location}` : ""}.`,
+  notFoundTitle: "المشروع غير موجود — بيتكو",
+};
 
-export const en: typeof ar = {};
+export const en: typeof ar = {
+  metaTitle: "Our Projects — PITCO",
+  metaDescription: "Explore PITCO projects across resorts, sports facilities, factories, gardens, government facilities and villas.",
+  portfolio: "Our Projects",
+  projectImage: (name: string) => `Illustrative image of ${name}`,
+  enlargeImage: (n: number) => `Enlarge image ${n}`,
+  galleryImage: (n: number, title: string) => `Illustrative image ${n} — ${title}`,
+  lightboxImage: (title: string) => `Illustrative image — ${title}`,
+  previousImage: "Previous image",
+  nextImage: "Next image",
+  close: "Close",
+  detailTitle: (name: string) => `${name} — PITCO Projects`,
+  detailDescription: (name: string, category: string, location?: string) => `${name}, a PITCO project in ${category}${location ? ` — ${location}` : ""}.`,
+  notFoundTitle: "Project Not Found — PITCO",
+};
