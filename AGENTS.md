@@ -37,3 +37,5 @@ use the editor.
 - i18n: pages live under the optional `src/routes/{-$lang}/` segment (Arabic unprefixed, English `/en`); UI strings come from `src/i18n/messages/*` via `useT()`/`getT()` and bilingual content via `useContent()`, and internal links use `LLink` — one implementation per page, no duplicated routes.
 - AI calls run only in server-only `src/lib/ai/*.server.ts` modules behind `createServerFn` wrappers; shared scoring settings live in `src/lib/lead-scoring.ts` — keeps the AI key off the browser.
 - Admin access log (`public.admin_access_log`) is append-only, owner-readable, written only server-side via `src/lib/access-log.server.ts` (dynamically imported inside handlers) — so admins can't forge or erase entries.
+- Visitor AI assistant streams via the `/api/chat` server route → `src/lib/ai/assistant.server.ts`; its facts are built only from `src/content/*` so it can't contradict or invent company data. No chat history is stored.
+- Hidden admin entry is the Ctrl/⌘+Shift+A shortcut in `__root.tsx`; there is intentionally no visible admin link on public pages.
