@@ -34,3 +34,4 @@ use the editor.
 - Quote/contact forms are frontend demo only; `src/lib/quote-submit.ts` is the single integration point for a future backend.
 - Logo renders via the `Logo` component only, so an official SVG can replace the PNG in one place.
 - Logo intro (`LogoIntro`) is a mask reveal of the real raster logo plus a FLIP onto `[data-header-logo]`, gated by a pre-hydration sessionStorage script; no vector logo exists, so never fake SVG paths.
+- i18n: pages live under the optional `src/routes/{-$lang}/` segment (Arabic unprefixed, English `/en`); UI strings come from `src/i18n/messages/*` via `useT()`/`getT()` and bilingual content via `useContent()`, and internal links use `LLink` — one implementation per page, no duplicated routes.
