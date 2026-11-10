@@ -4,8 +4,8 @@ import { useT } from "@/i18n";
 import { cn } from "@/lib/utils";
 
 export const THEME_KEY = "pitco-theme";
-/** Runs before paint: light is the default; dark only when the visitor chose it. */
-export const themeBootScript = `try{if(localStorage.getItem("${THEME_KEY}")==="dark")document.documentElement.classList.add("dark")}catch(e){}`;
+/** Runs before paint: dark is the default; light only when the visitor chose it. */
+export const themeBootScript = `try{if(localStorage.getItem("${THEME_KEY}")!=="light")document.documentElement.classList.add("dark")}catch(e){document.documentElement.classList.add("dark")}`;
 
 export function ThemeToggle({ className }: { className?: string }) {
   const t = useT();
