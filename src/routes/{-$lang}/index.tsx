@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/site/CountUp";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -116,7 +117,7 @@ function Statement() {
           {stats.map((s) => (
             <div key={s.label} className="border-s border-charcoal/10 ps-5">
               <dt className="text-xs text-muted-foreground">{s.label}</dt>
-              <dd className="latin mt-3 text-4xl font-light text-charcoal">{s.value}</dd>
+              <dd className="latin mt-3 text-4xl font-light text-charcoal"><CountUp value={s.value} /></dd>
             </div>
           ))}
         </dl>
