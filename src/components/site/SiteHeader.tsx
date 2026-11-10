@@ -36,7 +36,7 @@ export function SiteHeader() {
   return (
     <>
       <header className={cn("fixed inset-x-0 top-0 z-50 bg-background/92 backdrop-blur-sm transition-transform duration-500", hidden && !open && "-translate-y-full")}>
-        <div className="container-site flex h-20 items-center justify-between gap-6">
+        <div className="container-site flex h-24 items-center justify-between gap-6">
           <LLink to="/" className="flex items-center gap-3" aria-label={t.common.homeAria}>
             <span data-header-logo className="block size-20 transition-opacity duration-200"><Logo className="size-20" /></span>
           </LLink>
