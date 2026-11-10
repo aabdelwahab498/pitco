@@ -9,243 +9,282 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as AboutRouteImport } from './routes/about'
-import { Route as ClientsRouteImport } from './routes/clients'
-import { Route as ContactRouteImport } from './routes/contact'
-import { Route as RequestQuoteRouteImport } from './routes/request-quote'
-import { Route as ThankYouRouteImport } from './routes/thank-you'
-import { Route as ProjectsIndexRouteImport } from './routes/projects.index'
-import { Route as ProjectsSlugRouteImport } from './routes/projects.$slug'
-import { Route as ServicesIndexRouteImport } from './routes/services.index'
-import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
+import { Route as Char123LangChar125RouteRouteImport } from './routes/{-$lang}/route'
+import { Route as Char123LangChar125IndexRouteImport } from './routes/{-$lang}/index'
+import { Route as Char123LangChar125AboutRouteImport } from './routes/{-$lang}/about'
+import { Route as Char123LangChar125ClientsRouteImport } from './routes/{-$lang}/clients'
+import { Route as Char123LangChar125ContactRouteImport } from './routes/{-$lang}/contact'
+import { Route as Char123LangChar125RequestQuoteRouteImport } from './routes/{-$lang}/request-quote'
+import { Route as Char123LangChar125ThankYouRouteImport } from './routes/{-$lang}/thank-you'
+import { Route as Char123LangChar125ProjectsIndexRouteImport } from './routes/{-$lang}/projects.index'
+import { Route as Char123LangChar125ProjectsSlugRouteImport } from './routes/{-$lang}/projects.$slug'
+import { Route as Char123LangChar125ServicesIndexRouteImport } from './routes/{-$lang}/services.index'
+import { Route as Char123LangChar125ServicesSlugRouteImport } from './routes/{-$lang}/services.$slug'
 
-const IndexRoute = IndexRouteImport.update({
+const Char123LangChar125RouteRoute = Char123LangChar125RouteRouteImport.update({
+  id: '/{-$lang}',
+  path: '/{-$lang}',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Char123LangChar125IndexRoute = Char123LangChar125IndexRouteImport.update({
   id: '/',
   path: '/',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
-const AboutRoute = AboutRouteImport.update({
+const Char123LangChar125AboutRoute = Char123LangChar125AboutRouteImport.update({
   id: '/about',
   path: '/about',
-  getParentRoute: () => rootRouteImport,
+  getParentRoute: () => Char123LangChar125RouteRoute,
 } as any)
-const ClientsRoute = ClientsRouteImport.update({
-  id: '/clients',
-  path: '/clients',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactRoute = ContactRouteImport.update({
-  id: '/contact',
-  path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const RequestQuoteRoute = RequestQuoteRouteImport.update({
-  id: '/request-quote',
-  path: '/request-quote',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ThankYouRoute = ThankYouRouteImport.update({
-  id: '/thank-you',
-  path: '/thank-you',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsIndexRoute = ProjectsIndexRouteImport.update({
-  id: '/projects/',
-  path: '/projects/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ProjectsSlugRoute = ProjectsSlugRouteImport.update({
-  id: '/projects/$slug',
-  path: '/projects/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesIndexRoute = ServicesIndexRouteImport.update({
-  id: '/services/',
-  path: '/services/',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ServicesSlugRoute = ServicesSlugRouteImport.update({
-  id: '/services/$slug',
-  path: '/services/$slug',
-  getParentRoute: () => rootRouteImport,
-} as any)
+const Char123LangChar125ClientsRoute =
+  Char123LangChar125ClientsRouteImport.update({
+    id: '/clients',
+    path: '/clients',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ContactRoute =
+  Char123LangChar125ContactRouteImport.update({
+    id: '/contact',
+    path: '/contact',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125RequestQuoteRoute =
+  Char123LangChar125RequestQuoteRouteImport.update({
+    id: '/request-quote',
+    path: '/request-quote',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ThankYouRoute =
+  Char123LangChar125ThankYouRouteImport.update({
+    id: '/thank-you',
+    path: '/thank-you',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ProjectsIndexRoute =
+  Char123LangChar125ProjectsIndexRouteImport.update({
+    id: '/projects/',
+    path: '/projects/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ProjectsSlugRoute =
+  Char123LangChar125ProjectsSlugRouteImport.update({
+    id: '/projects/$slug',
+    path: '/projects/$slug',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ServicesIndexRoute =
+  Char123LangChar125ServicesIndexRouteImport.update({
+    id: '/services/',
+    path: '/services/',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
+const Char123LangChar125ServicesSlugRoute =
+  Char123LangChar125ServicesSlugRouteImport.update({
+    id: '/services/$slug',
+    path: '/services/$slug',
+    getParentRoute: () => Char123LangChar125RouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/clients': typeof ClientsRoute
-  '/contact': typeof ContactRoute
-  '/request-quote': typeof RequestQuoteRoute
-  '/thank-you': typeof ThankYouRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/projects/': typeof ProjectsIndexRoute
-  '/services/': typeof ServicesIndexRoute
+  '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
+  '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
+  '/{-$lang}/request-quote': typeof Char123LangChar125RequestQuoteRoute
+  '/{-$lang}/thank-you': typeof Char123LangChar125ThankYouRoute
+  '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}/services/$slug': typeof Char123LangChar125ServicesSlugRoute
+  '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
+  '/{-$lang}/services/': typeof Char123LangChar125ServicesIndexRoute
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/clients': typeof ClientsRoute
-  '/contact': typeof ContactRoute
-  '/request-quote': typeof RequestQuoteRoute
-  '/thank-you': typeof ThankYouRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/projects': typeof ProjectsIndexRoute
-  '/services': typeof ServicesIndexRoute
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
+  '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
+  '/{-$lang}/request-quote': typeof Char123LangChar125RequestQuoteRoute
+  '/{-$lang}/thank-you': typeof Char123LangChar125ThankYouRoute
+  '/{-$lang}': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}/services/$slug': typeof Char123LangChar125ServicesSlugRoute
+  '/{-$lang}/projects': typeof Char123LangChar125ProjectsIndexRoute
+  '/{-$lang}/services': typeof Char123LangChar125ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/about': typeof AboutRoute
-  '/clients': typeof ClientsRoute
-  '/contact': typeof ContactRoute
-  '/request-quote': typeof RequestQuoteRoute
-  '/thank-you': typeof ThankYouRoute
-  '/projects/$slug': typeof ProjectsSlugRoute
-  '/services/$slug': typeof ServicesSlugRoute
-  '/projects/': typeof ProjectsIndexRoute
-  '/services/': typeof ServicesIndexRoute
+  '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
+  '/{-$lang}/about': typeof Char123LangChar125AboutRoute
+  '/{-$lang}/clients': typeof Char123LangChar125ClientsRoute
+  '/{-$lang}/contact': typeof Char123LangChar125ContactRoute
+  '/{-$lang}/request-quote': typeof Char123LangChar125RequestQuoteRoute
+  '/{-$lang}/thank-you': typeof Char123LangChar125ThankYouRoute
+  '/{-$lang}/': typeof Char123LangChar125IndexRoute
+  '/{-$lang}/projects/$slug': typeof Char123LangChar125ProjectsSlugRoute
+  '/{-$lang}/services/$slug': typeof Char123LangChar125ServicesSlugRoute
+  '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
+  '/{-$lang}/services/': typeof Char123LangChar125ServicesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    | '/'
-    | '/about'
-    | '/clients'
-    | '/contact'
-    | '/request-quote'
-    | '/thank-you'
-    | '/projects/$slug'
-    | '/services/$slug'
-    | '/projects/'
-    | '/services/'
+    | '/{-$lang}'
+    | '/{-$lang}/about'
+    | '/{-$lang}/clients'
+    | '/{-$lang}/contact'
+    | '/{-$lang}/request-quote'
+    | '/{-$lang}/thank-you'
+    | '/{-$lang}/'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/services/$slug'
+    | '/{-$lang}/projects/'
+    | '/{-$lang}/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/'
-    | '/about'
-    | '/clients'
-    | '/contact'
-    | '/request-quote'
-    | '/thank-you'
-    | '/projects/$slug'
-    | '/services/$slug'
-    | '/projects'
-    | '/services'
+    | '/{-$lang}/about'
+    | '/{-$lang}/clients'
+    | '/{-$lang}/contact'
+    | '/{-$lang}/request-quote'
+    | '/{-$lang}/thank-you'
+    | '/{-$lang}'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/services/$slug'
+    | '/{-$lang}/projects'
+    | '/{-$lang}/services'
   id:
     | '__root__'
-    | '/'
-    | '/about'
-    | '/clients'
-    | '/contact'
-    | '/request-quote'
-    | '/thank-you'
-    | '/projects/$slug'
-    | '/services/$slug'
-    | '/projects/'
-    | '/services/'
+    | '/{-$lang}'
+    | '/{-$lang}/about'
+    | '/{-$lang}/clients'
+    | '/{-$lang}/contact'
+    | '/{-$lang}/request-quote'
+    | '/{-$lang}/thank-you'
+    | '/{-$lang}/'
+    | '/{-$lang}/projects/$slug'
+    | '/{-$lang}/services/$slug'
+    | '/{-$lang}/projects/'
+    | '/{-$lang}/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  AboutRoute: typeof AboutRoute
-  ClientsRoute: typeof ClientsRoute
-  ContactRoute: typeof ContactRoute
-  RequestQuoteRoute: typeof RequestQuoteRoute
-  ThankYouRoute: typeof ThankYouRoute
-  ProjectsSlugRoute: typeof ProjectsSlugRoute
-  ServicesSlugRoute: typeof ServicesSlugRoute
-  ProjectsIndexRoute: typeof ProjectsIndexRoute
-  ServicesIndexRoute: typeof ServicesIndexRoute
+  Char123LangChar125RouteRoute: typeof Char123LangChar125RouteRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
+    '/{-$lang}': {
+      id: '/{-$lang}'
+      path: '/{-$lang}'
+      fullPath: '/{-$lang}'
+      preLoaderRoute: typeof Char123LangChar125RouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/{-$lang}/': {
+      id: '/{-$lang}/'
       path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/'
+      preLoaderRoute: typeof Char123LangChar125IndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/about': {
-      id: '/about'
+    '/{-$lang}/about': {
+      id: '/{-$lang}/about'
       path: '/about'
-      fullPath: '/about'
-      preLoaderRoute: typeof AboutRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/about'
+      preLoaderRoute: typeof Char123LangChar125AboutRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/clients': {
-      id: '/clients'
+    '/{-$lang}/clients': {
+      id: '/{-$lang}/clients'
       path: '/clients'
-      fullPath: '/clients'
-      preLoaderRoute: typeof ClientsRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/clients'
+      preLoaderRoute: typeof Char123LangChar125ClientsRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/contact': {
-      id: '/contact'
+    '/{-$lang}/contact': {
+      id: '/{-$lang}/contact'
       path: '/contact'
-      fullPath: '/contact'
-      preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/contact'
+      preLoaderRoute: typeof Char123LangChar125ContactRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/request-quote': {
-      id: '/request-quote'
+    '/{-$lang}/request-quote': {
+      id: '/{-$lang}/request-quote'
       path: '/request-quote'
-      fullPath: '/request-quote'
-      preLoaderRoute: typeof RequestQuoteRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/request-quote'
+      preLoaderRoute: typeof Char123LangChar125RequestQuoteRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/thank-you': {
-      id: '/thank-you'
+    '/{-$lang}/thank-you': {
+      id: '/{-$lang}/thank-you'
       path: '/thank-you'
-      fullPath: '/thank-you'
-      preLoaderRoute: typeof ThankYouRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/thank-you'
+      preLoaderRoute: typeof Char123LangChar125ThankYouRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/projects/': {
-      id: '/projects/'
+    '/{-$lang}/projects/': {
+      id: '/{-$lang}/projects/'
       path: '/projects'
-      fullPath: '/projects/'
-      preLoaderRoute: typeof ProjectsIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/projects/'
+      preLoaderRoute: typeof Char123LangChar125ProjectsIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/projects/$slug': {
-      id: '/projects/$slug'
+    '/{-$lang}/projects/$slug': {
+      id: '/{-$lang}/projects/$slug'
       path: '/projects/$slug'
-      fullPath: '/projects/$slug'
-      preLoaderRoute: typeof ProjectsSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/projects/$slug'
+      preLoaderRoute: typeof Char123LangChar125ProjectsSlugRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/services/': {
-      id: '/services/'
+    '/{-$lang}/services/': {
+      id: '/{-$lang}/services/'
       path: '/services'
-      fullPath: '/services/'
-      preLoaderRoute: typeof ServicesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/services/'
+      preLoaderRoute: typeof Char123LangChar125ServicesIndexRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
-    '/services/$slug': {
-      id: '/services/$slug'
+    '/{-$lang}/services/$slug': {
+      id: '/{-$lang}/services/$slug'
       path: '/services/$slug'
-      fullPath: '/services/$slug'
-      preLoaderRoute: typeof ServicesSlugRouteImport
-      parentRoute: typeof rootRouteImport
+      fullPath: '/{-$lang}/services/$slug'
+      preLoaderRoute: typeof Char123LangChar125ServicesSlugRouteImport
+      parentRoute: typeof Char123LangChar125RouteRoute
     }
   }
 }
 
+interface Char123LangChar125RouteRouteChildren {
+  Char123LangChar125AboutRoute: typeof Char123LangChar125AboutRoute
+  Char123LangChar125ClientsRoute: typeof Char123LangChar125ClientsRoute
+  Char123LangChar125ContactRoute: typeof Char123LangChar125ContactRoute
+  Char123LangChar125RequestQuoteRoute: typeof Char123LangChar125RequestQuoteRoute
+  Char123LangChar125ThankYouRoute: typeof Char123LangChar125ThankYouRoute
+  Char123LangChar125IndexRoute: typeof Char123LangChar125IndexRoute
+  Char123LangChar125ProjectsSlugRoute: typeof Char123LangChar125ProjectsSlugRoute
+  Char123LangChar125ServicesSlugRoute: typeof Char123LangChar125ServicesSlugRoute
+  Char123LangChar125ProjectsIndexRoute: typeof Char123LangChar125ProjectsIndexRoute
+  Char123LangChar125ServicesIndexRoute: typeof Char123LangChar125ServicesIndexRoute
+}
+
+const Char123LangChar125RouteRouteChildren: Char123LangChar125RouteRouteChildren =
+  {
+    Char123LangChar125AboutRoute: Char123LangChar125AboutRoute,
+    Char123LangChar125ClientsRoute: Char123LangChar125ClientsRoute,
+    Char123LangChar125ContactRoute: Char123LangChar125ContactRoute,
+    Char123LangChar125RequestQuoteRoute: Char123LangChar125RequestQuoteRoute,
+    Char123LangChar125ThankYouRoute: Char123LangChar125ThankYouRoute,
+    Char123LangChar125IndexRoute: Char123LangChar125IndexRoute,
+    Char123LangChar125ProjectsSlugRoute: Char123LangChar125ProjectsSlugRoute,
+    Char123LangChar125ServicesSlugRoute: Char123LangChar125ServicesSlugRoute,
+    Char123LangChar125ProjectsIndexRoute: Char123LangChar125ProjectsIndexRoute,
+    Char123LangChar125ServicesIndexRoute: Char123LangChar125ServicesIndexRoute,
+  }
+
+const Char123LangChar125RouteRouteWithChildren =
+  Char123LangChar125RouteRoute._addFileChildren(
+    Char123LangChar125RouteRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
-  IndexRoute: IndexRoute,
-  AboutRoute: AboutRoute,
-  ClientsRoute: ClientsRoute,
-  ContactRoute: ContactRoute,
-  RequestQuoteRoute: RequestQuoteRoute,
-  ThankYouRoute: ThankYouRoute,
-  ProjectsSlugRoute: ProjectsSlugRoute,
-  ServicesSlugRoute: ServicesSlugRoute,
-  ProjectsIndexRoute: ProjectsIndexRoute,
-  ServicesIndexRoute: ServicesIndexRoute,
+  Char123LangChar125RouteRoute: Char123LangChar125RouteRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
