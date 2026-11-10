@@ -28,7 +28,7 @@ export const grantAdmin = createServerFn({ method: "POST" })
     const user = users?.users.find((u) => u.email?.toLowerCase() === data.email.toLowerCase());
     if (!user) return { ok: false as const, error: "no_account" };
     await supabaseAdmin.from("user_roles").upsert({ user_id: user.id, role: data.role }, { onConflict: "user_id,role" });
-    await (await import("./access-log.server")).writeAccessLog({ actorId: context.userId, event: "grant_role", targetEmail: user.email, role: data.role });
+    await (await import("./access-log.server")).writeAccessLog({ actorId: context.userId, event: "grant_role", targetEmail: user.email ?? null, role: data.role });
     return { ok: true as const };
   });
 
