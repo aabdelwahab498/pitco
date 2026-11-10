@@ -7,7 +7,7 @@ const input = z.object({
 });
 
 export const scoreLead = createServerFn({ method: "POST" })
-  .inputValidator((d: unknown) => input.parse(d))
+  .validator((d: unknown) => input.parse(d))
   .handler(async ({ data }) => {
     const { scoreLeadWithAI } = await import("./ai/lead-score.server");
     try { return { ok: true as const, result: await scoreLeadWithAI(data) }; }
