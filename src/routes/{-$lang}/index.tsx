@@ -1,10 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { company, stats } from "@/content/company";
-import { services } from "@/content/services";
-import { clientGroups } from "@/content/clients";
-import { categoryLabel, getProject, projects, type Project } from "@/content/projects";
+import { useContent, type Project } from "@/content";
+import { getT, seo, toLocale, useT } from "@/i18n";
+import { LLink as Link } from "@/i18n/LLink";
 import { images } from "@/content/images";
 import { ArrowLink, CtaBand, IllustrativeBadge, Label, Reveal } from "@/components/site/primitives";
 import { DesignShowcase } from "@/components/site/DesignShowcase";
@@ -12,24 +11,19 @@ import { ProjectCard } from "@/components/site/projects";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/{-$lang}/")({
-  head: () => ({
-    meta: [
-      { title: "بيتكو PITCO — نُشيّد المساحات ونصنع الأثر منذ 1997" },
-      { name: "description", content: "بيتكو شركة هندسية مصرية منذ 1997 متخصصة في المقاولات والتشطيبات واللاندسكيب وشبكات الري وحمامات السباحة والملاعب." },
-      { property: "og:title", content: "بيتكو PITCO — نُشيّد المساحات. ونصنع الأثر." },
-      { property: "og:description", content: "أكثر من 150 مشروعًا منذ 1997 في المقاولات والتشطيبات واللاندسكيب والري." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: ({ params }) => {
+    const t = getT(toLocale(params.lang));
+    return seo({ lang: params.lang, path: "/", title: t.home.metaTitle, description: t.home.metaDescription });
+  },
   component: Home,
 });
 
-const pick = (slugs: string[]) => slugs.map((s) => getProject(s)).filter((p): p is Project => Boolean(p));
 const pad = (n: number) => String(n).padStart(2, "0");
 const SLIDE_MS = 6500;
 
 function Home() {
+  const { getProject } = useContent();
+  const pick = (slugs: string[]) => slugs.map((x) => getProject(x)).filter((p): p is Project => Boolean(p));
   const slides = pick(["reef-oasis", "golf-sinai", "cairo-stadium", "ezz-steel", "coastal-road-garden"]);
   return (
     <>
@@ -46,6 +40,8 @@ function Home() {
 
 /** Framed slideshow: each project wipes in horizontally over the last; no doors. */
 function Exhibition({ slides }: { slides: Project[] }) {
+  const t = useT();
+  const { categoryLabel } = useContent();
   const [i, setI] = useState(0);
   const [prev, setPrev] = useState<number | null>(null);
   const [paused, setPaused] = useState(false);
@@ -64,14 +60,14 @@ function Exhibition({ slides }: { slides: Project[] }) {
   const cur = slides[i]!;
 
   return (
-    <section className="pt-20" aria-roledescription="carousel" aria-label="مختارات من أعمال بيتكو">
+    <section className="pt-20" aria-roledescription={t.home.carouselRole} aria-label={t.home.carousel}>
       <div className="px-3 md:px-5" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
         <div className="relative h-[calc(100svh-9rem)] min-h-[440px] overflow-hidden bg-muted">
           {prev !== null && (
             <img key={"p" + prev} src={images[slides[prev]!.image]} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />
           )}
-          <Link key={cur.slug} to="/projects/$slug" params={{ slug: cur.slug }} className="animate-wipe absolute inset-0 block" aria-label={`عرض مشروع ${cur.name}`}>
-            <img src={images[cur.image]} alt={`صورة توضيحية لمشروع ${cur.name}`} width={1920} height={1080} className="animate-settle size-full object-cover" />
+          <Link key={cur.slug} to="/projects/$slug" params={{ slug: cur.slug }} className="animate-wipe absolute inset-0 block" aria-label={t.home.viewProject(cur.name)}>
+            <img src={images[cur.image]} alt={`${t.common.illustrative} — ${cur.name}`} width={1920} height={1080} className="animate-settle size-full object-cover" />
           </Link>
           <IllustrativeBadge className="top-4 bottom-auto left-4" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--overlay)_55%,transparent),transparent)]" />
@@ -85,7 +81,7 @@ function Exhibition({ slides }: { slides: Project[] }) {
         </div>
         <div className="mt-3 grid grid-cols-5 gap-2 md:gap-3">
           {slides.map((s, j) => (
-            <button key={s.slug} type="button" onClick={() => go(j)} className="group text-right" aria-label={`الانتقال إلى ${s.name}`} aria-current={j === i}>
+            <button key={s.slug} type="button" onClick={() => go(j)} className="group text-start" aria-label={t.home.goToProject(s.name)} aria-current={j === i}>
               <span className="relative block h-px w-full overflow-hidden bg-charcoal/15">
                 {j === i && <span key={i + String(paused)} className="animate-progress absolute inset-0 bg-charcoal" style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />}
                 {j < i && <span className="absolute inset-0 bg-charcoal/50" />}
@@ -100,31 +96,33 @@ function Exhibition({ slides }: { slides: Project[] }) {
 }
 
 function Statement() {
+  const t = useT();
+  const { stats } = useContent();
   return (
     <section className="container-site grid gap-10 py-28 md:grid-cols-12 md:py-44">
       <div className="md:col-span-3"><Label n="01">PITCO · Est. 1997</Label></div>
       <div className="md:col-span-9">
         <Reveal>
           <h1 className="text-[clamp(2.1rem,5vw,4.6rem)] leading-[1.3] font-extralight text-charcoal">
-            نُشيّد المساحات. <span className="text-leaf">ونصنع الأثر.</span>
+            {t.home.headline} <span className="text-leaf">{t.home.headlineAccent}</span>
           </h1>
         </Reveal>
         <Reveal delay={120}>
           <p className="mt-10 max-w-2xl text-lg leading-9 text-charcoal/75">
-            منذ عام <span className="latin">{company.founded}</span>، تعمل بيتكو حيث تلتقي الهندسة بالأرض: مقاولات وتشطيبات، لاندسكيب وشبكات ري، حمامات سباحة، وملاعب ومنشآت زراعية ورياضية.
+            {t.home.supporting}
           </p>
         </Reveal>
         <dl className="mt-16 grid grid-cols-2 gap-y-10 md:grid-cols-4">
           {stats.map((s) => (
-            <div key={s.label} className="border-r border-charcoal/10 pr-5">
+            <div key={s.label} className="border-s border-charcoal/10 ps-5">
               <dt className="text-xs text-muted-foreground">{s.label}</dt>
               <dd className="latin mt-3 text-4xl font-light text-charcoal">{s.value}</dd>
             </div>
           ))}
         </dl>
         <div className="mt-14 flex flex-wrap gap-x-10 gap-y-4 text-base">
-          <Link to="/about"><ArrowLink>عن بيتكو</ArrowLink></Link>
-          <Link to="/projects"><ArrowLink>استكشف أعمالنا</ArrowLink></Link>
+          <Link to="/about"><ArrowLink>{t.home.about}</ArrowLink></Link>
+          <Link to="/projects"><ArrowLink>{t.home.exploreProjects}</ArrowLink></Link>
         </div>
       </div>
     </section>
@@ -133,19 +131,26 @@ function Statement() {
 
 /** Horizontal exhibition corridor — native scroll-snap, arrow buttons for mouse users. */
 function Selected() {
+  const t = useT();
+  const { projects } = useContent();
   const ref = useRef<HTMLDivElement>(null);
   const list = projects.slice(0, 10);
-  const scroll = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.6, behavior: "smooth" });
+  const scroll = (d: number) => {
+    const el = ref.current;
+    if (!el) return;
+    const dir = document.documentElement.dir === "rtl" ? 1 : -1;
+    el.scrollBy({ left: d * dir * el.clientWidth * 0.6, behavior: "smooth" });
+  };
   return (
     <section className="border-t border-charcoal/10 py-24 md:py-32">
       <div className="container-site flex items-end justify-between gap-6">
         <div>
           <Label n="02">Selected works</Label>
-          <h2 className="display-md mt-5 text-charcoal">مختارات من الأعمال</h2>
+          <h2 className="display-md mt-5 text-charcoal">{t.home.selectedWorks}</h2>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => scroll(1)} className="border border-charcoal/20 p-3 hover:border-charcoal" aria-label="السابق"><ChevronRight className="size-4" /></button>
-          <button type="button" onClick={() => scroll(-1)} className="border border-charcoal/20 p-3 hover:border-charcoal" aria-label="التالي"><ChevronLeft className="size-4" /></button>
+          <button type="button" onClick={() => scroll(1)} className="border border-charcoal/20 p-3 hover:border-charcoal" aria-label={t.home.previous}><ChevronRight className="size-4 ltr:-scale-x-100" /></button>
+          <button type="button" onClick={() => scroll(-1)} className="border border-charcoal/20 p-3 hover:border-charcoal" aria-label={t.home.next}><ChevronLeft className="size-4 ltr:-scale-x-100" /></button>
         </div>
       </div>
       <div ref={ref} className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 md:gap-10 md:px-10">
@@ -153,7 +158,7 @@ function Selected() {
           <ProjectCard key={p.slug} project={p} n={j + 1} className="w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[31vw]" aspect={j % 2 ? "aspect-[4/5]" : "aspect-[4/5] md:aspect-[5/6]"} />
         ))}
         <Link to="/projects" className="flex w-[60vw] shrink-0 snap-start items-center justify-center border border-charcoal/10 sm:w-[30vw] lg:w-[20vw]">
-          <ArrowLink className="text-lg">جميع المشروعات <span className="latin">({projects.length})</span></ArrowLink>
+          <ArrowLink className="text-lg">{t.home.allProjects} <span className="latin">({projects.length})</span></ArrowLink>
         </Link>
       </div>
     </section>
@@ -161,6 +166,8 @@ function Selected() {
 }
 
 function Expertise() {
+  const t = useT();
+  const { services } = useContent();
   const [h, setH] = useState(0);
   const cur = services[h]!;
   return (
@@ -184,7 +191,7 @@ function Expertise() {
         </div>
         <div className="hidden md:col-span-4 md:block">
           <div key={cur.slug} className="animate-wipe relative aspect-[3/4] overflow-hidden bg-muted">
-            <img src={images[cur.image]} alt={`صورة توضيحية — ${cur.title}`} className="animate-settle size-full object-cover" />
+            <img src={images[cur.image]} alt={t.home.illustrativeImage(cur.title)} className="animate-settle size-full object-cover" />
             <IllustrativeBadge />
           </div>
         </div>
@@ -194,6 +201,8 @@ function Expertise() {
 }
 
 function ClientsLine() {
+  const t = useT();
+  const { clientGroups } = useContent();
   const names = clientGroups.flatMap((g) => g.items.map((c) => c.name)).slice(0, 14);
   return (
     <section className="container-site grid gap-10 py-24 md:grid-cols-12 md:py-32">
@@ -202,7 +211,7 @@ function ClientsLine() {
         <p className="text-xl leading-[2.2] font-light text-charcoal/80 md:text-2xl md:leading-[2.2]">
           {names.map((n, j) => <span key={n}>{n}{j < names.length - 1 && <span className="mx-3 text-leaf">/</span>}</span>)}
         </p>
-        <Link to="/clients" className="mt-10 inline-block"><ArrowLink>جميع العملاء</ArrowLink></Link>
+        <Link to="/clients" className="mt-10 inline-block"><ArrowLink>{t.home.allClients}</ArrowLink></Link>
       </div>
     </section>
   );

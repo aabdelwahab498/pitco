@@ -16,7 +16,7 @@ export const ar = {
   allProjects: "جميع المشروعات",
   allClients: "جميع العملاء",
   illustrativeImage: (title: string) => `صورة توضيحية — ${title}`,
-  showcase: { label: "DESIGN STUDIO" },
+  agencies: "وكالات عالمية معتمدة للشركة",
 };
 
 export const en: typeof ar = {
@@ -37,5 +37,5 @@ export const en: typeof ar = {
   allProjects: "All Projects",
   allClients: "All Clients",
   illustrativeImage: (title: string) => `Illustrative image — ${title}`,
-  showcase: { label: "DESIGN STUDIO" },
+  agencies: "Our Accredited International Agencies",
 };

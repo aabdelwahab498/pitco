@@ -1,8 +1,11 @@
 import { useState } from "react";
-import { agencies, showcase } from "@/content/showcase";
+import { useContent } from "@/content";
+import { useT } from "@/i18n";
 import { IllustrativeBadge, Label } from "./primitives";
 
 export function DesignShowcase() {
+  const t = useT();
+  const { agencies, showcase } = useContent();
   const [active, setActive] = useState(0);
   const group = showcase[active]!;
   const [first, ...rest] = group.items;
@@ -61,7 +64,7 @@ export function DesignShowcase() {
         <div className="mt-24 grid items-center gap-10 border-t border-foreground/15 pt-10 md:grid-cols-12">
           <div className="md:col-span-4">
             <Label>CERTIFIED AGENCIES</Label>
-            <p className="mt-4 text-2xl font-bold">وكالات عالمية معتمدة للشركة</p>
+            <p className="mt-4 text-2xl font-bold">{t.home.agencies}</p>
           </div>
           <ul className="grid grid-cols-3 gap-6 md:col-span-8 md:grid-cols-5">
             {agencies.map((a) => (
