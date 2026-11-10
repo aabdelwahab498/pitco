@@ -18,7 +18,7 @@ export function WhatsAppCTA() {
         <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1 py-2.5 text-xs text-[#25D366]"><MessageCircle className="size-5" aria-hidden />{t.common.whatsapp}</a>
         <a href={company.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" className="flex items-center px-3 text-[#1877F2]"><Facebook className="size-5" /></a>
         <a href={company.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="flex items-center px-3 text-[#E4405F]"><Instagram className="size-5" /></a>
-        <LLink to="/request-quote" className="flex items-center justify-center bg-charcoal text-sm font-semibold text-on-image">{t.common.quoteShort}</LLink>
+        <LLink to="/request-quote" className="flex items-center justify-center bg-primary text-sm font-semibold text-primary-foreground">{t.common.quoteShort}</LLink>
       </div>
     </>
   );
