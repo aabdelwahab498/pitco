@@ -32,7 +32,7 @@ export function SiteHeader() {
       <header className={cn("fixed inset-x-0 top-0 z-50 bg-background/92 backdrop-blur-sm transition-transform duration-500", hidden && !open && "-translate-y-full")}>
         <div className="container-site flex h-20 items-center justify-between gap-6">
           <Link to="/" className="flex items-center gap-3" aria-label="بيتكو — الصفحة الرئيسية">
-            <Logo className="size-12" />
+            <span data-header-logo className="block size-12 transition-opacity duration-200"><Logo className="size-12" /></span>
             <span className="hidden leading-tight sm:block">
               <span className="block text-sm text-charcoal">بيتكو</span>
               <span className="label-en block text-[9px] text-muted-foreground">PITCO · 1997</span>
