@@ -15,7 +15,7 @@ export function Logo({ className }: { className?: string }) {
       alt={t.common.logoAlt}
       width={500}
       height={500}
-      className={cn("aspect-square object-contain mix-blend-multiply dark:mix-blend-normal dark:brightness-0 dark:invert", className)}
+      className={cn("aspect-square object-contain mix-blend-multiply dark:mix-blend-normal", className)}
     />
   );
 }
