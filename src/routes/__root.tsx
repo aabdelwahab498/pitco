@@ -104,6 +104,8 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const t = useT();
   useRememberedLocale();
+  const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
+  if (isAdmin) return <QueryClientProvider client={queryClient}><Outlet /></QueryClientProvider>;
   return (
     <QueryClientProvider client={queryClient}>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:bg-forest focus:p-3 focus:text-primary-foreground">{t.common.skipToContent}</a>
