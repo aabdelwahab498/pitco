@@ -77,7 +77,7 @@ export function SectionHeading({ eyebrow, label, n, title, intro, className, lig
 
 const btnBase = "group inline-flex items-center justify-center gap-3 px-6 py-3.5 text-sm transition-colors duration-300";
 export const btn = {
-  primary: cn(btnBase, "bg-forest text-on-image hover:bg-deep"),
+  primary: cn(btnBase, "bg-forest text-primary-foreground hover:bg-deep hover:text-on-image"),
   light: cn(btnBase, "bg-on-image text-deep hover:bg-stone dark:hover:bg-on-image/85"),
   outline: cn(btnBase, "border border-charcoal/20 text-charcoal hover:border-charcoal"),
   ghostLight: cn(btnBase, "border border-on-image/35 text-on-image hover:bg-on-image hover:text-deep"),
