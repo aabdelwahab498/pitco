@@ -142,8 +142,8 @@ function Login() {
           Continue with Google
         </button>
         <div className="text-center text-xs text-muted-foreground">أو بالبريد الإلكتروني</div>
-        <label className="block space-y-1 text-sm">البريد الإلكتروني<input type="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} /></label>
-        <label className="block space-y-1 text-sm">كلمة المرور<input type="password" dir="ltr" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={input} /></label>
+        <label className="flex flex-col gap-1.5 text-sm">البريد الإلكتروني<input type="email" dir="ltr" required value={email} onChange={(e) => setEmail(e.target.value)} className={input} /></label>
+        <label className="flex flex-col gap-1.5 text-sm">كلمة المرور<input type="password" dir="ltr" required minLength={8} value={password} onChange={(e) => setPassword(e.target.value)} className={input} /></label>
         <button disabled={busy} className={`${primary} w-full disabled:opacity-60`}>{mode === "in" ? "دخول" : "إنشاء الحساب"}</button>
         {msg && <p className="text-center text-sm text-muted-foreground">{msg}</p>}
         <button type="button" onClick={() => { setMode(mode === "in" ? "up" : "in"); setMsg(null); }} className="w-full text-center text-sm text-primary hover:underline">
@@ -259,7 +259,7 @@ function ContactSettings() {
     <form onSubmit={save} className={`${card} space-y-4`}>
       <div className="grid gap-4 md:grid-cols-2">
         {fields.map(({ k, label, icon }) => (
-          <label key={k} className="block space-y-1 text-sm"><span className="flex items-center gap-2">{icon}{label}</span><input name={k} dir="ltr" defaultValue={q.data?.[k] ?? ""} className={input} /></label>
+          <label key={k} className="flex flex-col gap-1.5 text-sm"><span className="flex items-center gap-2">{icon}{label}</span><input name={k} dir="ltr" defaultValue={q.data?.[k] ?? ""} className={input} /></label>
         ))}
       </div>
       <div className="flex items-center gap-3"><button className={primary}>حفظ</button>{msg && <span className="text-sm text-muted-foreground">{msg}</span>}</div>
@@ -314,7 +314,7 @@ function Users({ selfId }: { selfId: string }) {
   return (
     <section className="space-y-4">
       <form onSubmit={add} className={`${card} flex flex-wrap items-end gap-3`}>
-        <label className="flex-1 space-y-1 text-sm">إيميل المشرف الجديد<input type="email" required dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} className={input} /></label>
+        <label className="flex flex-1 flex-col gap-1.5 text-sm">إيميل المشرف الجديد<input type="email" required dir="ltr" value={email} onChange={(e) => setEmail(e.target.value)} className={input} /></label>
         <select value={role} onChange={(e) => setRole(e.target.value as AdminRole)} className={selectCls}><option value="admin">مشرف</option><option value="owner">صاحب المشروع</option></select>
         <button className={primary}>منح الصلاحية</button>
       </form>
