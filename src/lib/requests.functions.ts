@@ -18,6 +18,7 @@ const quoteInput = z.object({
   description: z.string().trim().min(15).max(2000),
 });
 
+type AiPatch = { ai_score?: number; ai_summary?: string; ai_reasons?: string[]; worth_call?: boolean; ai_error: string | null };
 type Row = { full_name: string; client_type: string; company_name: string | null; service: string; location: string; property_type: string; area: string | null; budget: string | null; description: string; email: string | null; phone: string };
 const toLead = (r: Row): LeadInput => ({
   name: r.company_name ? `${r.full_name} (${r.company_name})` : r.full_name,
@@ -28,7 +29,7 @@ const toLead = (r: Row): LeadInput => ({
   phone: r.phone,
 });
 
-async function scoreAndSave(id: string, row: Row, update: (patch: Record<string, unknown>) => Promise<unknown>) {
+async function scoreAndSave(id: string, row: Row, update: (patch: AiPatch) => PromiseLike<unknown>) {
   const { scoreLeadWithAI } = await import("./ai/lead-score.server");
   try {
     const s = await scoreLeadWithAI(toLead(row));
