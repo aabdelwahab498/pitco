@@ -1,52 +1,44 @@
 import { Link } from "@tanstack/react-router";
-import { Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { company, navLinks } from "@/content/company";
 import { services } from "@/content/services";
-import { Logo } from "./primitives";
+import { Logo, WhatsAppLink } from "./primitives";
 
 export function SiteFooter() {
   return (
-    <footer className="bg-charcoal text-deep-foreground">
-      <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr]">
-        <div>
-          <Logo className="size-20" />
-          <p className="display-md mt-10 text-on-image">نُشيّد المساحات.<br /><span className="text-on-image/40">ونصنع الأثر.</span></p>
-          <p className="mt-6 max-w-sm leading-7 text-deep-foreground/70">
-            {company.nameAr}. منذ عام {company.founded} نقدم حلولًا متكاملة في المقاولات والتشطيبات واللاندسكيب وشبكات الري وحمامات السباحة.
+    <footer className="border-t border-charcoal/10 bg-sage/60">
+      <div className="container-site grid gap-12 py-20 md:grid-cols-12">
+        <div className="md:col-span-4">
+          <Logo className="size-16" />
+          <p className="mt-8 max-w-xs text-sm leading-7 text-muted-foreground">
+            {company.nameAr}. منذ عام {company.founded}.
           </p>
         </div>
-        <FooterCol title="الموقع">
-          {navLinks.map((l) => (
-            <li key={l.to}><Link to={l.to} className="hover:text-on-image">{l.label}</Link></li>
-          ))}
-        </FooterCol>
-        <FooterCol title="خدماتنا">
-          {services.map((s) => (
-            <li key={s.slug}><Link to="/services/$slug" params={{ slug: s.slug }} className="hover:text-on-image">{s.title}</Link></li>
-          ))}
-        </FooterCol>
-        <FooterCol title="تواصل معنا">
-          <li><a href={company.phoneHref} className="flex items-center gap-2 hover:text-on-image"><Phone className="size-4" aria-hidden /><span className="latin">{company.phone}</span></a></li>
-          <li><a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-on-image"><MessageCircle className="size-4" aria-hidden />واتساب</a></li>
-          <li><a href={`mailto:${company.email}`} className="flex items-center gap-2 hover:text-on-image"><Mail className="size-4" aria-hidden /><span className="latin">{company.email}</span></a></li>
-          <li className="flex items-start gap-2"><MapPin className="mt-1 size-4 shrink-0" aria-hidden />{company.address}</li>
-        </FooterCol>
+        <Col title="الموقع" className="md:col-span-2">
+          {navLinks.map((l) => <li key={l.to}><Link to={l.to} className="hover:text-charcoal">{l.label}</Link></li>)}
+        </Col>
+        <Col title="الخدمات" className="md:col-span-3">
+          {services.map((s) => <li key={s.slug}><Link to="/services/$slug" params={{ slug: s.slug }} className="hover:text-charcoal">{s.title}</Link></li>)}
+        </Col>
+        <Col title="تواصل" className="md:col-span-3">
+          <li><a href={company.phoneHref} className="latin hover:text-charcoal">{company.phone}</a></li>
+          <li><a href={`mailto:${company.email}`} className="latin hover:text-charcoal">{company.email}</a></li>
+          <li><WhatsAppLink className="inline-flex items-center gap-2 hover:text-charcoal" /></li>
+          <li><a href={company.mapUrl} target="_blank" rel="noopener noreferrer" className="hover:text-charcoal">{company.address}</a></li>
+        </Col>
       </div>
-      <div className="border-t border-on-image/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-sm text-deep-foreground/55 md:flex-row md:justify-between">
-          <p>© {new Date().getFullYear()} بيتكو PITCO. جميع الحقوق محفوظة.</p>
-          <p className="latin">{company.tagline}</p>
-        </div>
+      <div className="container-site flex flex-col gap-2 border-t border-charcoal/10 py-6 text-xs text-muted-foreground sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} {company.shortName} — جميع الحقوق محفوظة.</p>
+        <p className="label-en text-[9px]">Construction · Landscape · Irrigation</p>
       </div>
     </footer>
   );
 }
 
-function FooterCol({ title, children }: { title: string; children: React.ReactNode }) {
+function Col({ title, children, className }: { title: string; children: React.ReactNode; className?: string }) {
   return (
-    <div>
-      <h3 className="label-en text-on-image/45">{title}</h3>
-      <ul className="mt-5 space-y-3 text-deep-foreground/75">{children}</ul>
+    <div className={className}>
+      <p className="text-xs text-leaf">{title}</p>
+      <ul className="mt-5 space-y-3 text-sm text-charcoal/70">{children}</ul>
     </div>
   );
 }

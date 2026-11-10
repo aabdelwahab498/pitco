@@ -1,11 +1,15 @@
+import { useCallback, useEffect, useRef, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import { company, stats } from "@/content/company";
 import { services } from "@/content/services";
-import { categoryLabel, formatArea, getProject, projects } from "@/content/projects";
+import { clientGroups } from "@/content/clients";
+import { categoryLabel, getProject, projects, type Project } from "@/content/projects";
 import { images } from "@/content/images";
 import { ArrowLink, CtaBand, IllustrativeBadge, Label, Reveal } from "@/components/site/primitives";
 import { DesignShowcase } from "@/components/site/DesignShowcase";
-import { ProjectCard, ProjectFeature } from "@/components/site/projects";
+import { ProjectCard } from "@/components/site/projects";
+import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -14,198 +18,192 @@ export const Route = createFileRoute("/")({
       { name: "description", content: "بيتكو شركة هندسية مصرية منذ 1997 متخصصة في المقاولات والتشطيبات واللاندسكيب وشبكات الري وحمامات السباحة والملاعب." },
       { property: "og:title", content: "بيتكو PITCO — نُشيّد المساحات. ونصنع الأثر." },
       { property: "og:description", content: "أكثر من 150 مشروعًا منذ 1997 في المقاولات والتشطيبات واللاندسكيب والري." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
 });
 
-const pick = (slugs: string[]) => slugs.map((s) => getProject(s)!).filter(Boolean);
+const pick = (slugs: string[]) => slugs.map((s) => getProject(s)).filter((p): p is Project => Boolean(p));
+const pad = (n: number) => String(n).padStart(2, "0");
+const SLIDE_MS = 6500;
 
 function Home() {
-  const [p1, p2, p3, p4, p5] = pick(["reef-oasis", "golf-sinai", "cairo-stadium", "ezz-steel", "coastal-road-garden"]) as [
-    (typeof projects)[number], (typeof projects)[number], (typeof projects)[number], (typeof projects)[number], (typeof projects)[number],
-  ];
+  const slides = pick(["reef-oasis", "golf-sinai", "cairo-stadium", "ezz-steel", "coastal-road-garden"]);
   return (
     <>
-      {/* HERO */}
-      <section className="relative h-[100svh] min-h-[640px] overflow-hidden bg-charcoal text-on-image">
-        <img src={images.aerial} alt="صورة توضيحية لمخطط منتجع ساحلي بحدائق وحمامات سباحة" width={1920} height={1088} className="animate-heroimg absolute inset-0 size-full object-cover" fetchPriority="high" />
-        <div className="hero-overlay absolute inset-0" />
-        <IllustrativeBadge className="top-28 bottom-auto left-5" />
+      <Exhibition slides={slides} />
+      <Statement />
+      <Selected />
+      <Expertise />
+      <DesignShowcase />
+      <ClientsLine />
+      <CtaBand />
+    </>
+  );
+}
 
-        <div className="container-site relative flex h-full flex-col justify-end pb-24 md:pb-14">
-          <div className="hidden justify-between md:flex">
-            <p className="label-en text-on-image/60">THE BUILT LANDSCAPE</p>
-            <p className="label-en text-on-image/60">CONSTRUCTION · LANDSCAPE · IRRIGATION</p>
-          </div>
-          <h1 className="mt-6 font-bold tracking-[-0.03em]" style={{ fontSize: "clamp(2.9rem, 11.5vw, 11.5rem)", lineHeight: 1.1 }}>
-            <span className="block overflow-hidden pb-[0.12em]"><span className="animate-lineup block">نُشيّد المساحات.</span></span>
-            <span className="block overflow-hidden pb-[0.12em]"><span className="animate-lineup block text-on-image/55 [animation-delay:180ms]">ونصنع الأثر.</span></span>
-          </h1>
-          <div className="mt-10 grid gap-8 border-t border-on-image/20 pt-8 md:grid-cols-12 md:items-end">
-            <p className="animate-rise max-w-md text-lg leading-8 text-on-image/80 [animation-delay:500ms] md:col-span-5">
-              منذ عام 1997، تواصل بيتكو تنفيذ مشروعات متكاملة في المقاولات واللاندسكيب والري والتشطيبات.
-            </p>
-            <div className="animate-rise flex flex-wrap items-center gap-8 [animation-delay:650ms] md:col-span-5 md:col-start-8 md:justify-end">
-              <Link to="/projects"><ArrowLink light className="text-xl">استكشف أعمالنا</ArrowLink></Link>
-              <Link to="/contact" className="text-on-image/70 transition-colors hover:text-on-image">تواصل معنا</Link>
-            </div>
-          </div>
-          <a href="#intro" className="label-en absolute top-1/2 left-5 hidden -translate-y-1/2 flex-col items-center gap-3 text-on-image/60 md:flex" aria-label="انتقل للأسفل">
-            SCROLL
-            <span className="relative h-12 w-px overflow-hidden bg-on-image/20"><span className="animate-scrollcue absolute inset-x-0 top-0 h-5 bg-on-image" /></span>
-          </a>
-        </div>
-      </section>
+/** Framed slideshow: each project wipes in horizontally over the last; no doors. */
+function Exhibition({ slides }: { slides: Project[] }) {
+  const [i, setI] = useState(0);
+  const [prev, setPrev] = useState<number | null>(null);
+  const [paused, setPaused] = useState(false);
+  const go = useCallback((n: number) => {
+    setI((cur) => {
+      const nx = (n + slides.length) % slides.length;
+      if (nx !== cur) setPrev(cur);
+      return nx;
+    });
+  }, [slides.length]);
+  useEffect(() => {
+    if (paused) return;
+    const t = setTimeout(() => go(i + 1), SLIDE_MS);
+    return () => clearTimeout(t);
+  }, [i, paused, go]);
+  const cur = slides[i]!;
 
-      {/* INTRO */}
-      <section id="intro" className="relative overflow-hidden py-28 md:py-44">
-        <div className="container-site">
-          <Label n="01">ABOUT PITCO</Label>
-          <div className="mt-14 grid gap-14 md:grid-cols-12">
-            <Reveal className="md:col-span-9">
-              <h2 className="display-md text-charcoal">
-                نعمل حيث تلتقي الهندسة بالأرض؛ <span className="text-muted-foreground">من الأساسات الإنشائية إلى آخر مسطح أخضر.</span>
-              </h2>
-            </Reveal>
-          </div>
-          <div className="mt-20 grid gap-12 md:grid-cols-12 md:items-end">
-            <Reveal className="relative md:col-span-5">
-              <div className="img-reveal relative aspect-[4/5]">
-                <img src={images.material} alt="صورة توضيحية لتفاصيل حجر ونجيل وشبكة ري" loading="lazy" width={1280} height={1600} className="size-full object-cover" />
-                <IllustrativeBadge />
-              </div>
-            </Reveal>
-            <Reveal className="md:col-span-6 md:col-start-7" delay={120}>
-              <p className="latin text-right font-bold leading-none text-forest/90" style={{ fontSize: "clamp(6rem, 18vw, 16rem)" }}>1997</p>
-              <p className="mt-8 max-w-md text-lg leading-9 text-muted-foreground">
-                {company.nameAr}. شركة مصرية تعمل في المقاولات والتشطيبات واللاندسكيب وشبكات الري وحمامات السباحة والزراعات والملاعب الرياضية، لعملاء من الأفراد والمطورين والمنشآت الكبرى.
-              </p>
-              <Link to="/about" className="mt-10 inline-block"><ArrowLink className="text-lg">تعرّف على بيتكو</ArrowLink></Link>
-            </Reveal>
-          </div>
-        </div>
-        <div className="container-site mt-28">
-          <dl className="grid grid-cols-2 border-y border-charcoal/15 md:grid-cols-4">
-            {stats.map((s, i) => (
-              <Reveal key={s.label} delay={i * 80} className="border-charcoal/15 py-10 md:border-l md:px-8 md:last:border-l-0 [&:nth-child(odd)]:border-l md:[&:nth-child(odd)]:border-l md:first:pr-0">
-                <dt className="sr-only">{s.label}</dt>
-                <dd className="latin text-right text-6xl font-light tracking-tight text-charcoal md:text-7xl">{s.value}</dd>
-                <p className="mt-3 text-sm text-muted-foreground">{s.label}</p>
-              </Reveal>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      {/* SELECTED WORKS */}
-      <section className="pb-28 md:pb-44">
-        <div className="container-site">
-          <div className="flex items-end justify-between gap-6 border-b border-charcoal/15 pb-6">
-            <div>
-              <Label n="02">SELECTED WORKS</Label>
-              <h2 className="display-md mt-6 text-charcoal">مشروعات مختارة</h2>
-            </div>
-            <p className="latin hidden text-7xl font-light text-charcoal/15 md:block">{String(projects.length).padStart(2, "0")}</p>
-          </div>
-        </div>
-
-        <div className="mt-16 md:container-site">
-          <ProjectFeature project={p1} n={1} />
-        </div>
-
-        <div className="container-site mt-24 grid gap-12 md:mt-36 md:grid-cols-12 md:items-center">
-          <Reveal className="md:col-span-7">
-            <Link to="/projects/$slug" params={{ slug: p2.slug }} className="group block">
-              <div className="img-reveal hover-crop relative aspect-[4/5] md:aspect-[6/5]">
-                <img src={images[p2.image]} alt={`صورة توضيحية لمشروع ${p2.name}`} loading="lazy" width={1280} height={960} className="size-full object-cover" />
-                <IllustrativeBadge />
-              </div>
-            </Link>
-          </Reveal>
-          <Reveal className="md:col-span-4 md:col-start-9" delay={120}>
-            <p className="label-en text-muted-foreground">02 / {categoryLabel(p2.category)}</p>
-            <h3 className="mt-6 text-4xl font-bold text-charcoal md:text-5xl md:leading-[1.15]">{p2.name}</h3>
-            <dl className="mt-10 divide-y divide-charcoal/15 border-y border-charcoal/15 text-sm">
-              {p2.location && <div className="flex justify-between py-4"><dt className="text-muted-foreground">الموقع</dt><dd>{p2.location}</dd></div>}
-              {p2.areaM2 && <div className="flex justify-between py-4"><dt className="text-muted-foreground">المساحة المدرجة</dt><dd>{formatArea(p2.areaM2)}</dd></div>}
-            </dl>
-            <Link to="/projects/$slug" params={{ slug: p2.slug }} className="mt-10 inline-block"><ArrowLink>عرض المشروع</ArrowLink></Link>
-          </Reveal>
-        </div>
-
-        <div className="container-site mt-24 grid gap-16 md:mt-36 md:grid-cols-12 md:gap-10">
-          <ProjectCard project={p3} n={3} className="md:col-span-5" aspect="aspect-[3/4]" large />
-          <ProjectCard project={p4} n={4} className="md:col-span-6 md:col-start-7 md:mt-48" aspect="aspect-[4/3]" large />
-        </div>
-
-        <div className="mt-24 md:container-site md:mt-36">
-          <ProjectFeature project={p5} n={5} />
-        </div>
-
-        <div className="container-site mt-20 md:mt-28">
-          <Link to="/projects" className="group flex items-center justify-between border-y border-charcoal/15 py-10 transition-colors hover:bg-charcoal hover:px-8 hover:text-on-image md:py-14">
-            <span className="display-md">جميع المشروعات</span>
-            <span className="label-en">VIEW ALL {projects.length} ↗</span>
+  return (
+    <section className="pt-20" aria-roledescription="carousel" aria-label="مختارات من أعمال بيتكو">
+      <div className="px-3 md:px-5" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
+        <div className="relative h-[calc(100svh-9rem)] min-h-[440px] overflow-hidden bg-muted">
+          {prev !== null && (
+            <img key={"p" + prev} src={images[slides[prev]!.image]} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />
+          )}
+          <Link key={cur.slug} to="/projects/$slug" params={{ slug: cur.slug }} className="animate-wipe absolute inset-0 block" aria-label={`عرض مشروع ${cur.name}`}>
+            <img src={images[cur.image]} alt={`صورة توضيحية لمشروع ${cur.name}`} width={1920} height={1080} className="animate-settle size-full object-cover" />
           </Link>
+          <IllustrativeBadge className="top-4 bottom-auto left-4" />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--overlay)_55%,transparent),transparent)]" />
+          <div key={"c" + cur.slug} className="animate-fadeup pointer-events-none absolute right-5 bottom-6 left-5 flex items-end justify-between gap-6 text-on-image md:right-8 md:bottom-8 md:left-8">
+            <div>
+              <p className="label-en text-on-image/70">{pad(i + 1)} / {pad(slides.length)}</p>
+              <p className="mt-2 text-2xl font-light md:text-4xl">{cur.name}</p>
+              <p className="mt-1 text-sm text-on-image/75">{categoryLabel(cur.category)}{cur.location ? ` · ${cur.location}` : ""}</p>
+            </div>
+          </div>
         </div>
-      </section>
+        <div className="mt-3 grid grid-cols-5 gap-2 md:gap-3">
+          {slides.map((s, j) => (
+            <button key={s.slug} type="button" onClick={() => go(j)} className="group text-right" aria-label={`الانتقال إلى ${s.name}`} aria-current={j === i}>
+              <span className="relative block h-px w-full overflow-hidden bg-charcoal/15">
+                {j === i && <span key={i + String(paused)} className="animate-progress absolute inset-0 bg-charcoal" style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />}
+                {j < i && <span className="absolute inset-0 bg-charcoal/50" />}
+              </span>
+              <span className={cn("mt-2 hidden truncate text-xs transition-colors md:block", j === i ? "text-charcoal" : "text-muted-foreground group-hover:text-charcoal")}>{s.name}</span>
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
 
-      {/* EXPERTISE */}
-      <section className="bg-sage py-28 md:py-44">
-        <div className="container-site">
-          <Label n="03">OUR EXPERTISE</Label>
-          <h2 className="display-md mt-6 max-w-4xl text-charcoal">أربعة تخصصات. رؤية تنفيذ واحدة.</h2>
-          <ul className="mt-20 border-t border-charcoal/20">
-            {services.map((s, i) => (
-              <Reveal as="li" key={s.slug} delay={i * 60} className="border-b border-charcoal/20">
-                <Link to="/services/$slug" params={{ slug: s.slug }} className="group grid items-center gap-6 py-10 md:grid-cols-12 md:py-12">
-                  <span className="latin text-5xl font-light text-charcoal/30 transition-colors group-hover:text-forest md:col-span-1 md:text-6xl">0{i + 1}</span>
-                  <h3 className="text-3xl font-bold text-charcoal md:col-span-5 md:text-5xl">{s.title}</h3>
-                  <p className="leading-7 text-muted-foreground md:col-span-3">{s.short}</p>
-                  <div className="hover-crop relative hidden aspect-[4/3] overflow-hidden md:col-span-3 md:block">
-                    <img src={images[s.image]} alt={`صورة توضيحية — ${s.title}`} loading="lazy" width={1280} height={960} className="size-full object-cover grayscale transition-[filter] duration-700 group-hover:grayscale-0" />
-                    <IllustrativeBadge />
-                  </div>
+function Statement() {
+  return (
+    <section className="container-site grid gap-10 py-28 md:grid-cols-12 md:py-44">
+      <div className="md:col-span-3"><Label n="01">PITCO · Est. 1997</Label></div>
+      <div className="md:col-span-9">
+        <Reveal>
+          <h1 className="text-[clamp(2.1rem,5vw,4.6rem)] leading-[1.3] font-extralight text-charcoal">
+            نُشيّد المساحات. <span className="text-leaf">ونصنع الأثر.</span>
+          </h1>
+        </Reveal>
+        <Reveal delay={120}>
+          <p className="mt-10 max-w-2xl text-lg leading-9 text-charcoal/75">
+            منذ عام <span className="latin">{company.founded}</span>، تعمل بيتكو حيث تلتقي الهندسة بالأرض: مقاولات وتشطيبات، لاندسكيب وشبكات ري، حمامات سباحة، وملاعب ومنشآت زراعية ورياضية.
+          </p>
+        </Reveal>
+        <dl className="mt-16 grid grid-cols-2 gap-y-10 md:grid-cols-4">
+          {stats.map((s) => (
+            <div key={s.label} className="border-r border-charcoal/10 pr-5">
+              <dt className="text-xs text-muted-foreground">{s.label}</dt>
+              <dd className="latin mt-3 text-4xl font-light text-charcoal">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+        <div className="mt-14 flex flex-wrap gap-x-10 gap-y-4 text-base">
+          <Link to="/about"><ArrowLink>عن بيتكو</ArrowLink></Link>
+          <Link to="/projects"><ArrowLink>استكشف أعمالنا</ArrowLink></Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/** Horizontal exhibition corridor — native scroll-snap, arrow buttons for mouse users. */
+function Selected() {
+  const ref = useRef<HTMLDivElement>(null);
+  const list = projects.slice(0, 10);
+  const scroll = (d: number) => ref.current?.scrollBy({ left: d * ref.current.clientWidth * 0.6, behavior: "smooth" });
+  return (
+    <section className="border-t border-charcoal/10 py-24 md:py-32">
+      <div className="container-site flex items-end justify-between gap-6">
+        <div>
+          <Label n="02">Selected works</Label>
+          <h2 className="display-md mt-5 text-charcoal">مختارات من الأعمال</h2>
+        </div>
+        <div className="flex items-center gap-2">
+          <button type="button" onClick={() => scroll(1)} className="border border-charcoal/20 p-3 hover:border-charcoal" aria-label="السابق"><ChevronRight className="size-4" /></button>
+          <button type="button" onClick={() => scroll(-1)} className="border border-charcoal/20 p-3 hover:border-charcoal" aria-label="التالي"><ChevronLeft className="size-4" /></button>
+        </div>
+      </div>
+      <div ref={ref} className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 md:gap-10 md:px-10">
+        {list.map((p, j) => (
+          <ProjectCard key={p.slug} project={p} n={j + 1} className="w-[78vw] shrink-0 snap-start sm:w-[46vw] lg:w-[31vw]" aspect={j % 2 ? "aspect-[4/5]" : "aspect-[4/5] md:aspect-[5/6]"} />
+        ))}
+        <Link to="/projects" className="flex w-[60vw] shrink-0 snap-start items-center justify-center border border-charcoal/10 sm:w-[30vw] lg:w-[20vw]">
+          <ArrowLink className="text-lg">جميع المشروعات <span className="latin">({projects.length})</span></ArrowLink>
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function Expertise() {
+  const [h, setH] = useState(0);
+  const cur = services[h]!;
+  return (
+    <section className="bg-sage/60 py-24 md:py-36">
+      <div className="container-site grid gap-12 md:grid-cols-12">
+        <div className="md:col-span-3"><Label n="03">Expertise</Label></div>
+        <div className="md:col-span-5">
+          <ul>
+            {services.map((s, j) => (
+              <li key={s.slug} onMouseEnter={() => setH(j)} onFocus={() => setH(j)}>
+                <Link to="/services/$slug" params={{ slug: s.slug }} className="flex items-baseline gap-5 border-b border-charcoal/10 py-7">
+                  <span className="label-en text-muted-foreground">{pad(j + 1)}</span>
+                  <span>
+                    <span className={cn("block text-2xl font-light transition-colors md:text-3xl", h === j ? "text-charcoal" : "text-charcoal/45")}>{s.title}</span>
+                    <span className={cn("mt-2 block max-w-md text-sm leading-7 text-muted-foreground transition-all duration-500", h === j ? "max-h-24 opacity-100" : "max-h-0 overflow-hidden opacity-0")}>{s.short}</span>
+                  </span>
                 </Link>
-              </Reveal>
+              </li>
             ))}
           </ul>
         </div>
-      </section>
-
-      <DesignShowcase />
-
-      {/* CREDIBILITY */}
-      <section className="relative overflow-hidden bg-deep py-28 text-on-image md:py-44">
-        <div className="container-site">
-          <div className="flex items-center justify-between border-b border-on-image/15 pb-5">
-            <Label light n="05">TRACK RECORD</Label>
-            <p className="label-en text-on-image/50">SINCE 1997</p>
-          </div>
-          <div className="mt-16 grid gap-16 md:grid-cols-12">
-            <Reveal className="md:col-span-7">
-              <h2 className="display-md">من القرى السياحية في شرم الشيخ إلى استاد القاهرة ومطار القاهرة الدولي.</h2>
-            </Reveal>
-            <Reveal className="md:col-span-4 md:col-start-9" delay={120}>
-              <p className="text-lg leading-9 text-on-image/70">
-                تمتد سابقة أعمال بيتكو — بحسب بيانات الشركة — لأكثر من 150 مشروعًا في القرى والمنتجعات، والملاعب والأندية، والمصانع، والمنشآت الحكومية، والجامعات، والفيلات الخاصة.
-              </p>
-              <ul className="mt-10 space-y-3 border-t border-on-image/15 pt-8 text-on-image/85">
-                {["خبرة ممتدة منذ 1997", "تنوع مجالات التنفيذ", "حلول متكاملة تحت إدارة واحدة", "الاهتمام بتفاصيل التنفيذ"].map((t, i) => (
-                  <li key={t} className="flex gap-4"><span className="label-en pt-1.5 text-on-image/40">0{i + 1}</span>{t}</li>
-                ))}
-              </ul>
-            </Reveal>
-          </div>
-          <div className="mt-24 flex flex-wrap gap-x-10 gap-y-4 border-t border-on-image/15 pt-10 text-2xl text-on-image/40 md:text-3xl">
-            {["استاد القاهرة", "نادي الزمالك", "حديد العز", "مطار القاهرة الدولي", "جامعة الجلالة", "جولف سيناء"].map((n) => <span key={n}>{n}</span>)}
-            <Link to="/clients" className="text-on-image hover:underline">والمزيد ↖</Link>
+        <div className="hidden md:col-span-4 md:block">
+          <div key={cur.slug} className="animate-wipe relative aspect-[3/4] overflow-hidden bg-muted">
+            <img src={images[cur.image]} alt={`صورة توضيحية — ${cur.title}`} className="animate-settle size-full object-cover" />
+            <IllustrativeBadge />
           </div>
         </div>
-      </section>
+      </div>
+    </section>
+  );
+}
 
-      <CtaBand />
-    </>
+function ClientsLine() {
+  const names = clientGroups.flatMap((g) => g.items.map((c) => c.name)).slice(0, 14);
+  return (
+    <section className="container-site grid gap-10 py-24 md:grid-cols-12 md:py-32">
+      <div className="md:col-span-3"><Label n="04">Clients</Label></div>
+      <div className="md:col-span-9">
+        <p className="text-xl leading-[2.2] font-light text-charcoal/80 md:text-2xl md:leading-[2.2]">
+          {names.map((n, j) => <span key={n}>{n}{j < names.length - 1 && <span className="mx-3 text-leaf">/</span>}</span>)}
+        </p>
+        <Link to="/clients" className="mt-10 inline-block"><ArrowLink>جميع العملاء</ArrowLink></Link>
+      </div>
+    </section>
   );
 }

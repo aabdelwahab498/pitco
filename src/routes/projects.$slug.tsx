@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { categoryLabel, formatArea, getProject, projects, relatedProjects } from "@/content/projects";
 import { images } from "@/content/images";
-import { ArrowLink, Breadcrumbs, CtaBand, IllustrativeBadge, Label, Reveal, WhatsAppLink, btn } from "@/components/site/primitives";
+import { ArrowLink, Breadcrumbs, CtaBand, IllustrativeBadge, Label, WhatsAppLink, btn } from "@/components/site/primitives";
 import { ImageGallery, ProjectRow } from "@/components/site/projects";
 
 export const Route = createFileRoute("/projects/$slug")({
@@ -14,7 +14,7 @@ export const Route = createFileRoute("/projects/$slug")({
     const p = loaderData?.project;
     const title = p ? `${p.name} — سابقة أعمال بيتكو` : "المشروع غير موجود — بيتكو";
     const desc = p ? `${p.name} ضمن مشروعات بيتكو في ${categoryLabel(p.category)}${p.location ? ` — ${p.location}` : ""}.` : "سابقة أعمال بيتكو";
-    return { meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }, { property: "og:type", content: "article" }] };
+    return { meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }] };
   },
   component: ProjectPage,
 });
@@ -23,90 +23,72 @@ function ProjectPage() {
   const { project: p } = Route.useLoaderData();
   const index = projects.findIndex((x) => x.slug === p.slug);
   const next = projects[(index + 1) % projects.length]!;
+  const prev = projects[(index - 1 + projects.length) % projects.length]!;
   const num = (i: number) => String(i + 1).padStart(2, "0");
   const specs = [
-    { k: "CATEGORY", ar: "التصنيف", v: categoryLabel(p.category) },
-    p.location && { k: "LOCATION", ar: "الموقع", v: p.location },
-    p.areaM2 && { k: "AREA", ar: "المساحة (وفق بيانات الشركة)", v: formatArea(p.areaM2) },
-    { k: "INDEX", ar: "رقم المشروع", v: <span className="latin">{num(index)} / {projects.length}</span> },
-  ].filter(Boolean) as { k: string; ar: string; v: React.ReactNode }[];
+    { ar: "التصنيف", v: categoryLabel(p.category) },
+    p.location && { ar: "الموقع", v: p.location },
+    p.areaM2 && { ar: "المساحة (وفق بيانات الشركة)", v: formatArea(p.areaM2) },
+    { ar: "رقم المشروع", v: <span className="latin">{num(index)} / {projects.length}</span> },
+  ].filter(Boolean) as { ar: string; v: React.ReactNode }[];
 
   return (
     <>
-      <section className="relative flex h-[100svh] min-h-[620px] items-end overflow-hidden bg-charcoal text-on-image">
-        <img src={images[p.image]} alt={`صورة توضيحية لمشروع ${p.name}`} width={1920} height={1080} className="animate-heroimg absolute inset-0 size-full object-cover" />
-        <div className="hero-overlay absolute inset-0" />
-        <IllustrativeBadge className="top-28 bottom-auto left-5" />
-        <div className="container-site relative pb-12 md:pb-16">
-          <Breadcrumbs light items={[{ label: "سابقة أعمالنا", to: "/projects" }, { label: p.name }]} />
-          <p className="label-en mt-10 text-on-image/60">PROJECT {num(index)} — {categoryLabel(p.category)}</p>
-          <h1 className="display mt-6 max-w-6xl overflow-hidden pb-[0.12em]"><span className="animate-lineup block">{p.name}</span></h1>
-        </div>
+      <section className="container-site pt-28 md:pt-36">
+        <Breadcrumbs items={[{ label: "سابقة أعمالنا", to: "/projects" }, { label: p.name }]} />
       </section>
 
-      <section className="border-b border-charcoal/15">
-        <dl className="container-site grid grid-cols-2 md:grid-cols-4">
-          {specs.map((s) => (
-            <div key={s.k} className="border-charcoal/15 py-8 md:border-l md:px-6 md:first:pr-0 md:last:border-l-0">
-              <dt className="label-en text-muted-foreground">{s.k}</dt>
-              <p className="mt-1 text-xs text-muted-foreground">{s.ar}</p>
-              <dd className="mt-3 text-xl font-semibold text-charcoal">{s.v}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <section className="py-24 md:py-36">
-        <div className="container-site grid gap-14 md:grid-cols-12">
-          <div className="md:col-span-3"><Label n="01">OVERVIEW</Label></div>
-          <Reveal className="md:col-span-8 md:col-start-5">
-            <p className="text-2xl leading-[1.8] text-charcoal md:text-3xl md:leading-[1.7]">
-              يرد مشروع «{p.name}» ضمن سابقة أعمال بيتكو في فئة {categoryLabel(p.category)}
-              {p.location ? `، ويقع في ${p.location}` : ""}.
-              {p.areaM2 ? <span className="text-muted-foreground"> المساحة المدرجة في قائمة مشروعات الشركة هي {formatArea(p.areaM2)}، وهي بحاجة إلى تأكيد نطاق أعمال بيتكو الدقيق.</span> : null}
+      <div className="container-site mt-10 grid gap-12 md:grid-cols-12 md:gap-10">
+        <aside className="md:col-span-4">
+          <div className="md:sticky md:top-28">
+            <Label n={num(index)}>Project</Label>
+            <h1 className="mt-5 overflow-hidden pb-[0.12em] text-[clamp(2rem,3.6vw,3.4rem)] leading-[1.3] font-extralight text-charcoal"><span className="animate-lineup block">{p.name}</span></h1>
+            <dl className="mt-10 border-t border-charcoal/10">
+              {specs.map((s) => (
+                <div key={s.ar} className="flex justify-between gap-6 border-b border-charcoal/10 py-3.5 text-sm">
+                  <dt className="text-muted-foreground">{s.ar}</dt>
+                  <dd className="text-left text-charcoal">{s.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="mt-8 text-sm leading-7 text-muted-foreground">
+              تفاصيل نطاق الأعمال لهذا المشروع ستُضاف بعد اعتمادها من الشركة. الصور المعروضة توضيحية.
             </p>
-            <div className="mt-14 border-t border-dashed border-charcoal/25 pt-8">
-              <p className="label-en text-muted-foreground">SCOPE OF WORK</p>
-              <p className="mt-3 text-muted-foreground">سيتم إضافة تفاصيل نطاق الأعمال المؤكدة لهذا المشروع قريبًا.</p>
+            <div className="mt-10 flex flex-col items-start gap-4">
+              <Link to="/request-quote" className={btn.primary}>اطلب عرض سعر لمشروع مشابه</Link>
+              <WhatsAppLink className="inline-flex items-center gap-2 text-sm text-charcoal/75 hover:text-charcoal" />
             </div>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className="pb-24 md:pb-36">
-        <div className="container-site">
-          <div className="mb-10 flex items-end justify-between border-b border-charcoal/15 pb-5">
-            <Label n="02">GALLERY</Label>
-            <p className="text-sm text-muted-foreground">جميع الصور توضيحية — اضغط للتكبير</p>
           </div>
-          <ImageGallery items={p.gallery} title={p.name} />
-        </div>
-      </section>
-
-      <section className="bg-sage py-20">
-        <div className="container-site grid gap-8 md:grid-cols-12 md:items-end">
-          <h2 className="display-md text-charcoal md:col-span-7">تخطط لمشروع مشابه؟</h2>
-          <div className="flex flex-wrap items-center gap-6 md:col-span-5 md:justify-end">
-            <Link to="/request-quote" className={btn.primary}>اطلب استشارة لمشروع مشابه</Link>
-            <WhatsAppLink className="inline-flex items-center gap-2 text-charcoal hover:underline" />
+        </aside>
+        <div className="md:col-span-8">
+          <div className="animate-wipe relative aspect-[4/5] overflow-hidden bg-muted md:aspect-[4/3]">
+            <img src={images[p.image]} alt={`صورة توضيحية لمشروع ${p.name}`} width={1600} height={1200} className="animate-settle size-full object-cover" />
+            <IllustrativeBadge />
+          </div>
+          <div className="mt-8">
+            <ImageGallery items={p.gallery} title={p.name} />
           </div>
         </div>
-      </section>
+      </div>
 
-      <Link to="/projects/$slug" params={{ slug: next.slug }} className="group relative block overflow-hidden bg-charcoal text-on-image">
-        <img src={images[next.image]} alt="" loading="lazy" width={1920} height={1080} className="absolute inset-0 size-full object-cover opacity-35 transition-all duration-[1200ms] group-hover:scale-105 group-hover:opacity-55" />
-        <div className="container-site relative py-24 md:py-36">
-          <p className="label-en text-on-image/60">NEXT PROJECT — {num((index + 1) % projects.length)}</p>
-          <p className="display mt-6">{next.name}</p>
-          <div className="mt-10"><ArrowLink light className="text-xl">المشروع التالي</ArrowLink></div>
-        </div>
-      </Link>
+      <nav aria-label="التنقل بين المشروعات" className="container-site mt-28 grid grid-cols-2 border-y border-charcoal/10">
+        <Link to="/projects/$slug" params={{ slug: prev.slug }} className="group border-l border-charcoal/10 py-10 pl-6">
+          <p className="text-xs text-muted-foreground">المشروع السابق</p>
+          <p className="mt-3 text-lg font-light text-charcoal/70 transition-colors group-hover:text-charcoal md:text-2xl">{prev.name}</p>
+        </Link>
+        <Link to="/projects/$slug" params={{ slug: next.slug }} className="group flex items-center justify-end gap-6 py-10 pr-6 text-left">
+          <div>
+            <p className="text-xs text-muted-foreground">المشروع التالي</p>
+            <p className="mt-3 text-lg font-light text-charcoal/70 transition-colors group-hover:text-charcoal md:text-2xl"><ArrowLink>{next.name}</ArrowLink></p>
+          </div>
+          <img src={images[next.image]} alt="" aria-hidden className="hidden h-20 w-28 object-cover grayscale transition group-hover:grayscale-0 md:block" />
+        </Link>
+      </nav>
 
-      <section className="py-24 md:py-36">
-        <div className="container-site">
-          <div className="mb-14 border-b border-charcoal/15 pb-5"><Label n="03">RELATED WORKS</Label></div>
-          <ProjectRow projects={relatedProjects(p)} />
-        </div>
+      <section className="container-site py-24 md:py-32">
+        <Label n="—">Related</Label>
+        <h2 className="mt-5 mb-12 text-2xl font-light text-charcoal">مشروعات ذات صلة</h2>
+        <ProjectRow projects={relatedProjects(p)} />
       </section>
       <CtaBand />
     </>
