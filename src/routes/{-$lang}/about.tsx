@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/site/CountUp";
 import { createFileRoute } from "@tanstack/react-router";
 import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
@@ -39,7 +40,7 @@ function About() {
         <div className="container-site grid grid-cols-2 lg:grid-cols-4">
           {stats.map((s) => (
             <div key={s.label} className="border-e py-12 ps-6 last:border-e-0">
-              <p className="latin text-start text-5xl font-semibold text-forest">{s.value}</p>
+              <p className="latin text-start text-5xl font-semibold text-forest"><CountUp value={s.value} /></p>
               <p className="mt-3 text-muted-foreground">{s.label}</p>
             </div>
           ))}
