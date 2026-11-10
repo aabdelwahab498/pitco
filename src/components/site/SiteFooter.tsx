@@ -10,7 +10,7 @@ export function SiteFooter() {
     <footer className="border-t border-charcoal/10 bg-sage/60">
       <div className="container-site grid gap-12 py-20 md:grid-cols-12">
         <div className="md:col-span-4">
-          <Logo className="size-16" />
+          <Logo className="size-24" />
           <p className="mt-8 max-w-xs text-sm leading-7 text-muted-foreground">
             {company.name}. {t.common.footer.since(company.founded)}
           </p>
