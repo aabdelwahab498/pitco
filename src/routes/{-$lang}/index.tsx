@@ -69,7 +69,7 @@ function Exhibition({ slides }: { slides: Project[] }) {
           <Link key={cur.slug} to="/projects/$slug" params={{ slug: cur.slug }} className="animate-wipe absolute inset-0 block" aria-label={t.home.viewProject(cur.name)}>
             <img src={images[cur.image]} alt={`${t.common.illustrative} — ${cur.name}`} width={1920} height={1080} className="animate-settle size-full object-cover" />
           </Link>
-          <IllustrativeBadge className="top-4 bottom-auto left-4" />
+          <IllustrativeBadge className="top-4 bottom-auto end-4" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--overlay)_55%,transparent),transparent)]" />
           <div key={"c" + cur.slug} className="animate-fadeup pointer-events-none absolute right-5 bottom-6 left-5 flex items-end justify-between gap-6 text-on-image md:right-8 md:bottom-8 md:left-8">
             <div>

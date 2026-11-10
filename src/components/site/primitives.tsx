@@ -49,7 +49,7 @@ export function Reveal({ children, className, delay = 0, as: Tag = "div" }: { ch
 export function IllustrativeBadge({ className }: { className?: string }) {
   const t = useT();
   return (
-    <span className={cn("pointer-events-none absolute bottom-3 left-3 z-10 bg-background/85 px-2 py-0.5 text-[10px] tracking-wide text-charcoal/70", className)}>
+    <span className={cn("pointer-events-none absolute bottom-3 end-3 z-10 bg-background/85 px-2 py-0.5 text-[10px] tracking-wide text-charcoal/70", className)}>
       {t.common.illustrative}
     </span>
   );
