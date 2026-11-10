@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useState, type ReactNode } from "react";
-import { Facebook, Instagram, LogOut, Mail, MessageCircle, Phone, Trash2 } from "lucide-react";
+import { Sparkles, PhoneCall, Facebook, Instagram, LogOut, Mail, MessageCircle, Phone, Trash2 } from "lucide-react";
 import { getContent } from "@/content";
+import { useServerFn } from "@tanstack/react-start";
+import { scoreLead } from "@/lib/lead-score.functions";
+import { CALL_THRESHOLD, type LeadScore } from "@/lib/lead-scoring";
 import { Logo } from "@/components/site/primitives";
 import { demoAdmins, demoRequests, type AdminRole, type DemoRequest, type RequestStatus } from "@/components/admin/demo-data";
 
@@ -90,6 +93,14 @@ function Login({ onLogin }: { onLogin: (e: string) => void }) {
 function Requests() {
   const [list, setList] = useState<DemoRequest[]>(demoRequests);
   const [filter, setFilter] = useState<RequestStatus | "all">("all");
+  const score = useServerFn(scoreLead);
+  const [scores, setScores] = useState<Record<string, LeadScore | { error: string } | "loading">>({});
+  const run = async (r: DemoRequest) => {
+    setScores((m) => ({ ...m, [r.id]: "loading" }));
+    const res = await score({ data: { name: r.name, service: r.service, location: r.location, message: r.message, email: r.email, phone: r.phone } }).catch(() => ({ ok: false as const, error: "تعذّر التقييم." }));
+    setScores((m) => ({ ...m, [r.id]: res.ok ? res.result : { error: res.error } }));
+  };
+  const runAll = () => list.forEach((r) => { if (!scores[r.id]) void run(r); });
   const shown = list.filter((r) => filter === "all" || r.status === filter);
   const count = (s: RequestStatus) => list.filter((r) => r.status === s).length;
   return (
@@ -98,6 +109,10 @@ function Requests() {
         {(["new", "contacted", "done"] as const).map((s) => (
           <div key={s} className={card}><p className="text-sm text-muted-foreground">{statusLabel[s]}</p><p className="mt-1 text-3xl font-light">{count(s)}</p></div>
         ))}
+      </div>
+      <div className={`${card} flex flex-wrap items-center justify-between gap-3`}>
+        <p className="text-sm text-muted-foreground">تقييم Lovable AI لكل طلب مقابل العميل المثالي، مع ملخص قصير. الطلبات من {CALL_THRESHOLD}/100 فأكثر تُعلَّم "تستحق مكالمة".</p>
+        <button onClick={runAll} className={`${primary} flex items-center gap-2`}><Sparkles className="size-4" />قيّم كل الطلبات</button>
       </div>
       <div className="flex flex-wrap gap-2">
         {(["all", "new", "contacted", "done"] as const).map((s) => (
@@ -118,6 +133,7 @@ function Requests() {
               </select>
             </div>
             <p className="mt-3 text-sm">{r.message}</p>
+            <AiScore value={scores[r.id]} onRun={() => run(r)} />
             <div className="mt-4 flex flex-wrap gap-2">
               <a href={`tel:${r.phone}`} className="flex items-center gap-2 rounded-lg border border-border px-4 py-2 text-sm hover:bg-muted"><Phone className="size-4" />اتصال</a>
               <a href={wa} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 rounded-lg bg-[#25D366] px-4 py-2 text-sm text-white"><MessageCircle className="size-4" />واتساب</a>
@@ -208,5 +224,23 @@ function Users() {
         </div>
       ))}
     </section>
+  );
+}
+
+function AiScore({ value, onRun }: { value: LeadScore | { error: string } | "loading" | undefined; onRun: () => void }) {
+  if (!value) return <button onClick={onRun} className="mt-3 flex items-center gap-2 text-sm text-primary hover:underline"><Sparkles className="size-4" />تقييم بالذكاء الاصطناعي</button>;
+  if (value === "loading") return <p className="mt-3 text-sm text-muted-foreground">جارٍ التقييم…</p>;
+  if ("error" in value) return <p className="mt-3 text-sm text-destructive">{value.error}</p>;
+  return (
+    <div className="mt-3 rounded-lg border border-border bg-muted p-4 text-sm">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="latin text-2xl font-light">{value.score}<span className="text-sm text-muted-foreground">/100</span></span>
+        {value.worthCall
+          ? <span className="flex items-center gap-1 rounded-full bg-primary px-3 py-1 text-xs font-medium text-primary-foreground"><PhoneCall className="size-3.5" />تستحق مكالمة</span>
+          : <span className="rounded-full border border-border px-3 py-1 text-xs text-muted-foreground">أولوية أقل</span>}
+      </div>
+      <p className="mt-2">{value.summary}</p>
+      {value.reasons.length > 0 && <ul className="mt-2 list-disc space-y-0.5 ps-5 text-muted-foreground">{value.reasons.map((x) => <li key={x}>{x}</li>)}</ul>}
+    </div>
   );
 }
