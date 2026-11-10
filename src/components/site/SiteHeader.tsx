@@ -39,10 +39,6 @@ export function SiteHeader() {
         <div className="container-site flex h-20 items-center justify-between gap-6">
           <LLink to="/" className="flex items-center gap-3" aria-label={t.common.homeAria}>
             <span data-header-logo className="block size-12 transition-opacity duration-200"><Logo className="size-12" /></span>
-            <span className="hidden leading-tight sm:block">
-              <span className="block text-sm text-charcoal">{t.common.brand}</span>
-              <span className="label-en block text-[9px] text-muted-foreground">PITCO · 1997</span>
-            </span>
           </LLink>
           <nav aria-label={t.common.mainNav} className="hidden lg:block">
             <ul className="flex items-center gap-8">
