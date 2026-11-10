@@ -16,6 +16,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/site/SiteHeader";
 import { SiteFooter } from "@/components/site/SiteFooter";
 import { WhatsAppCTA } from "@/components/site/WhatsAppCTA";
+import { AssistantChat } from "@/components/site/AssistantChat";
 import { btn } from "@/components/site/primitives";
 import { LLink } from "@/i18n/LLink";
 import { dirOf, LOCALE_KEY, localeFromPath, stripLocale, useT, withLocale } from "@/i18n";
@@ -104,6 +105,7 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const t = useT();
   useRememberedLocale();
+  useAdminShortcut();
   const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
   if (isAdmin) return <QueryClientProvider client={queryClient}><Outlet /></QueryClientProvider>;
   return (
@@ -116,8 +118,21 @@ function RootComponent() {
       </main>
       <SiteFooter />
       <WhatsAppCTA />
+      <AssistantChat />
     </QueryClientProvider>
   );
+}
+
+/** Hidden admin entry: Ctrl+Shift+A (⌘+Shift+A on Mac) opens /admin. */
+function useAdminShortcut() {
+  const navigate = useNavigate();
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") { e.preventDefault(); void navigate({ to: "/admin" }); }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [navigate]);
 }
 
 /** First load of a session: send a returning English visitor from an Arabic URL to the English equivalent. */
