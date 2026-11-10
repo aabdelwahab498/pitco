@@ -406,10 +406,9 @@ function ChangePassword({ email }: { email: string | null }) {
     if (next === current) return setMsg({ ok: false, text: "اختر كلمة مرور مختلفة عن الحالية." });
     if (!email) return;
     setBusy(true);
-    const check = await supabase.auth.signInWithPassword({ email, password: current });
-    if (check.error) { setBusy(false); return setMsg({ ok: false, text: "كلمة المرور الحالية غير صحيحة." }); }
-    const { error } = await supabase.auth.updateUser({ password: next });
+    const { error } = await supabase.auth.updateUser({ password: next, current_password: current });
     setBusy(false);
+    if (error && /current|invalid|credentials/i.test(`${error.code ?? ""} ${error.message}`)) return setMsg({ ok: false, text: "كلمة المرور الحالية غير صحيحة." });
     if (error) return setMsg({ ok: false, text: "تعذّر تغيير كلمة المرور. جرّب كلمة أقوى." });
     void logEvent({ data: { event: "password_change" } }).catch(() => null);
     form.reset();
