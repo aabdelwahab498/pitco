@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { workStages } from '@/content/photography';
+import { workStages, workPhotography } from '@/content/photography';
 import { useContent } from '@/content';
 import { useT } from '@/i18n';
 import { Button } from '@/components/ui/button';
-import { Label } from './primitives';
+import { Label, Logo } from './primitives';
 import { cn } from '@/lib/utils';
 import { StageComparison } from './StageComparison';
 import { LLink } from '@/i18n/LLink';
@@ -12,7 +12,7 @@ import { ArrowLink } from './primitives';
 
 export function WorkStages({ opening = false }: { opening?: boolean }) {
   const t = useT();
-  const { locale, company } = useContent();
+  const { locale } = useContent();
   const [active, setActive] = useState(0);
   const [photoIndex, setPhotoIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -53,13 +53,21 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
   const before = active === 2 ? workStages[0].photos[0] : photo;
   const after = active === 2 ? photo : nextStage.photos[0];
   return (
-    <section ref={section} id="work-stages" className={cn('border-y border-border scroll-mt-24', opening ? 'pt-28 pb-12 md:pt-32 md:pb-16' : 'py-16 md:py-24')}>
-      <div className="container-site">
-        {opening && <h1 className="latin mb-5 text-3xl font-light md:text-4xl">{company.brand}</h1>}
+    <section ref={section} id="work-stages" className={cn('border-y border-border scroll-mt-24', opening ? 'pt-20 pb-12 md:pb-16' : 'py-16 md:py-24')}>
+      {opening && <div className="relative isolate overflow-hidden bg-muted">
+        <img src={workPhotography.kitchen.large} srcSet={workPhotography.kitchen.srcSet} sizes="100vw" width={workPhotography.kitchen.width} height={workPhotography.kitchen.height} alt={workPhotography.kitchen.alt[locale]} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
+        <div className="hero-overlay absolute inset-0" />
+        <div className="container-site relative py-9 text-on-image md:py-12">
+          <div className="dark mb-5 w-fit"><Logo className="size-24 md:size-28" /></div>
+          <h1 className="max-w-3xl text-3xl font-light leading-[1.6] md:text-4xl">{t.home.identityTitle}</h1>
+          <p className="mt-4 max-w-xl text-sm leading-8 text-on-image/85">{t.home.identityIntro}</p>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm"><LLink to="/request-quote"><ArrowLink light>{t.common.requestQuote}</ArrowLink></LLink><LLink to="/projects"><ArrowLink light>{t.home.exploreProjects}</ArrowLink></LLink></div>
+        </div>
+      </div>}
+      <div className={cn('container-site', opening && 'pt-9 md:pt-12')}>
         <Label n="02">{t.home.stagesLabel}</Label>
         <h2 className="mt-5 max-w-3xl text-3xl leading-[1.6] font-light md:text-4xl">{t.home.stagesTitle}</h2>
         <p className="mt-4 text-xs leading-7 text-muted-foreground">{t.home.stagesNote}</p>
-        {opening && <div className="mt-5 flex flex-wrap gap-x-8 gap-y-3 text-sm"><LLink to="/request-quote"><ArrowLink>{t.common.requestQuote}</ArrowLink></LLink><LLink to="/projects"><ArrowLink>{t.home.exploreProjects}</ArrowLink></LLink></div>}
         <div role="tablist" aria-label={t.home.stagesLabel} className="mt-9 grid grid-cols-3 border-b border-border">
           {workStages.map((item, index) => (
             <Button key={item.id} id={`stage-tab-${item.id}`} variant="ghost" role="tab" aria-selected={active === index} aria-controls="stage-panel" onClick={() => { selectStage(index); setPlaying(false); }} className={cn('h-auto min-h-24 flex-col items-start justify-start gap-3 whitespace-normal border-b-2 px-2 py-4 text-start md:px-5', active === index ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground')}>

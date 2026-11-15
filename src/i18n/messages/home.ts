@@ -35,6 +35,8 @@ export const ar = {
   playStages: "تشغيل العرض التلقائي",
   stagePhoto: (n: number) => `الصورة ${n}`,
   compareStages: "مقارنة مراحل الأعمال",
+  identityTitle: "بيتكو للمقاولات والتشطيبات",
+  identityIntro: "أعمال التنفيذ، التشطيبات الداخلية والواجهات — من الموقع إلى تفاصيل المساحة.",
 };
 
 export const en: typeof ar = {
@@ -74,4 +76,6 @@ export const en: typeof ar = {
   playStages: "Play slideshow",
   stagePhoto: (n: number) => `Photo ${n}`,
   compareStages: "Compare work stages",
+  identityTitle: "PITCO Contracting & Finishing",
+  identityIntro: "Construction, interior finishes and facades — from the site to every detail of the space.",
 };
