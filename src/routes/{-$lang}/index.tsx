@@ -51,8 +51,8 @@ function PhotographyHero() {
       <div className="photo-home-hero relative isolate overflow-hidden bg-muted">
         <WorkImage photo={workPhotography.hero} hero className="animate-settle absolute inset-0 object-[50%_44%]" />
         <div className="photo-home-shade absolute inset-0" />
-        <div className="container-site relative flex h-full flex-col justify-end pb-10 text-on-image md:pb-14">
-          <p className="latin mb-4 text-2xl font-light">{company.brand}</p>
+        <div className="container-site relative flex h-full flex-col justify-end pb-20 text-on-image md:pb-14">
+          <p className="latin mb-4 w-fit self-start text-2xl font-light">{company.brand}</p>
           <p className="mb-5 text-xs text-on-image/80">{t.home.contractingLabel}</p>
           <h1 className="max-w-3xl text-3xl leading-[1.5] font-extralight sm:text-4xl lg:text-5xl">{t.home.headline} <span className="block">{t.home.headlineAccent}</span></h1>
           <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4 text-sm">
