@@ -7,3 +7,7 @@
 # Work stages presentation
 - [x] Present original photos as initial site, work in progress, and final finishes with horizontal transitions.
 - [x] Check stage controls, playback, and mobile/desktop Arabic/English layouts.
+
+# Animated comparison
+- [ ] Add automatic image reveal and draggable comparison line without inventing a same-project transformation.
+- [ ] Verify automatic motion and manual comparison on desktop and mobile.
