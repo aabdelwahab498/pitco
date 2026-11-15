@@ -5,5 +5,5 @@
 - [x] Verify photography, mobile/desktop cropping, logo intro, and existing portfolio navigation.
 
 # Work stages presentation
-- [ ] Present original photos as initial site, work in progress, and final finishes with horizontal transitions.
-- [ ] Check stage controls, playback, and mobile/desktop Arabic/English layouts.
+- [x] Present original photos as initial site, work in progress, and final finishes with horizontal transitions.
+- [x] Check stage controls, playback, and mobile/desktop Arabic/English layouts.
