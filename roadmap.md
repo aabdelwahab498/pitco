@@ -15,3 +15,7 @@
 # Homepage ordering
 - [x] Replace the static opening image with the animated stages and place the existing project exhibition immediately below.
 - [x] Verify the opening comparison and project navigation on mobile and desktop.
+
+# Finishing identity
+- [x] Add a real work-photo opening with the original logo and bilingual contracting/finishing identity.
+- [x] Verify identity readability, image loading, and quote navigation on phone, tablet, and desktop.
