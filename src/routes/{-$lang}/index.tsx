@@ -11,6 +11,7 @@ import { workPhotography, type WorkPhoto } from "@/content/photography";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/site/projects";
 import { cn } from "@/lib/utils";
+import { WorkStages } from "@/components/site/WorkStages";
 
 export const Route = createFileRoute("/{-$lang}/")({
   head: ({ params }) => {
@@ -28,8 +29,8 @@ function Home() {
     <>
       <PhotographyHero />
       <Statement />
+      <WorkStages />
       <FinishingShowcase />
-      <ExecutionShowcase />
       <Expertise />
       <Selected />
       <ClientsLine />
@@ -87,22 +88,6 @@ function FinishingShowcase() {
       <PhotoFigure photo={workPhotography.stone} aspect="aspect-[3/4]" className="md:col-span-4 md:mt-20" />
     </div>
     <Link to="/services/$slug" params={{ slug: "contracting-finishing" }} className="mt-12 inline-flex text-sm"><ArrowLink>{t.home.contractingService}</ArrowLink></Link>
-  </section>;
-}
-
-function ExecutionShowcase() {
-  const t = useT();
-  return <section className="border-y border-border py-20 md:py-28">
-    <div className="container-site">
-      <div className="mb-12 grid gap-6 md:grid-cols-12">
-        <div className="md:col-span-3"><Label n="03">{t.home.executionLabel}</Label></div>
-        <div className="md:col-span-9"><h2 className="text-3xl font-light md:text-4xl">{t.home.executionTitle}</h2><p className="mt-5 max-w-xl text-sm leading-8 text-muted-foreground">{t.home.executionIntro}</p></div>
-      </div>
-      <div className="grid gap-10 md:grid-cols-12">
-        <PhotoFigure photo={workPhotography.facade} aspect="aspect-[4/3]" className="md:col-span-7" />
-        <PhotoFigure photo={workPhotography.structure} aspect="aspect-[4/3]" className="md:col-span-5 md:mt-24" />
-      </div>
-    </div>
   </section>;
 }
 

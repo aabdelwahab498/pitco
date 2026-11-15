@@ -26,6 +26,14 @@ export const ar = {
   executionTitle: "من داخل الموقع.",
   executionIntro: "أعمال الواجهات وهياكل السلالم أثناء التنفيذ، من صور مواقع العمل المقدمة من الشركة.",
   expertiseLabel: "تخصصاتنا",
+  stagesLabel: "مراحل الأعمال",
+  stagesTitle: "من البداية إلى اللمسة الأخيرة.",
+  stagesNote: "صور من مواقع أعمال مختلفة توضح مراحل التنفيذ والتشطيب.",
+  stageNames: ["استلام الموقع", "الأعمال والتشطيب", "التشطيب النهائي"],
+  stageDetails: ["الموقع قبل بدء التشطيبات", "الهياكل والواجهات أثناء التنفيذ", "التفاصيل الداخلية بعد التشطيب"],
+  pauseStages: "إيقاف العرض التلقائي",
+  playStages: "تشغيل العرض التلقائي",
+  stagePhoto: (n: number) => `الصورة ${n}`,
 };
 
 export const en: typeof ar = {
@@ -56,4 +64,12 @@ export const en: typeof ar = {
   executionTitle: "From the Site.",
   executionIntro: "Facade finishes and staircase structures in progress, photographed on site and supplied by the company.",
   expertiseLabel: "Our Expertise",
+  stagesLabel: "Work Stages",
+  stagesTitle: "From the Beginning to the Final Touch.",
+  stagesNote: "Photos from different work sites illustrating construction and finishing stages.",
+  stageNames: ["Site Handover", "Work in Progress", "Final Finishes"],
+  stageDetails: ["The site before finishing begins", "Structures and facades during execution", "Interior details after finishing"],
+  pauseStages: "Pause slideshow",
+  playStages: "Play slideshow",
+  stagePhoto: (n: number) => `Photo ${n}`,
 };
