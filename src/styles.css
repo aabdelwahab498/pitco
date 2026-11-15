@@ -217,3 +217,8 @@
 @utility bg-intro { background-color: #F7F8F4; }
 .intro-done .logo-intro { display: none; }
 .intro-playing [data-header-logo] { opacity: 0; }
+
+/* Photography-led homepage: natural image framing with a quiet text scrim. */
+.photo-home-hero { height: calc(100svh - 12rem); min-height: 440px; max-height: 900px; }
+.photo-home-shade { background: linear-gradient(to top, color-mix(in oklab, var(--overlay) 82%, transparent), transparent 75%); }
+@media (min-width: 768px) { .photo-home-hero { height: calc(100svh - 8rem); min-height: 420px; } }
