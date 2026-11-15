@@ -11,3 +11,7 @@
 # Animated comparison
 - [x] Add automatic image reveal and draggable comparison line without inventing a same-project transformation.
 - [x] Verify automatic motion and manual comparison on desktop and mobile.
+
+# Homepage ordering
+- [ ] Replace the static opening image with the animated stages and place the existing project exhibition immediately below.
+- [ ] Verify the opening comparison and project navigation on mobile and desktop.

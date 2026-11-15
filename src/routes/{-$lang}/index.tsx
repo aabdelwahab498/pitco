@@ -27,12 +27,11 @@ const pad = (n: number) => String(n).padStart(2, "0");
 function Home() {
   return (
     <>
-      <PhotographyHero />
+      <WorkStages opening />
+      <Selected />
       <Statement />
-      <WorkStages />
       <FinishingShowcase />
       <Expertise />
-      <Selected />
       <ClientsLine />
       <CtaBand />
     </>
@@ -42,28 +41,6 @@ function Home() {
 function WorkImage({ photo, className, hero = false }: { photo: WorkPhoto; className?: string; hero?: boolean }) {
   const { locale } = useContent();
   return <img src={photo.large} srcSet={photo.srcSet} sizes={hero ? "100vw" : "(min-width: 1024px) 60vw, 100vw"} width={photo.width} height={photo.height} alt={photo.alt[locale]} loading={hero ? "eager" : "lazy"} fetchPriority={hero ? "high" : "auto"} className={cn("size-full object-cover", className)} />;
-}
-
-function PhotographyHero() {
-  const t = useT();
-  const { company } = useContent();
-  return (
-    <section className="pt-20">
-      <div className="photo-home-hero relative isolate overflow-hidden bg-muted">
-        <WorkImage photo={workPhotography.hero} hero className="animate-settle absolute inset-0 object-[50%_44%]" />
-        <div className="photo-home-shade absolute inset-0" />
-        <div className="container-site relative flex h-full flex-col justify-end pb-20 text-on-image md:pb-14">
-          <p className="latin mb-4 w-fit self-start text-2xl font-light">{company.brand}</p>
-          <p className="mb-5 text-xs text-on-image/80">{t.home.contractingLabel}</p>
-          <h1 className="max-w-3xl text-3xl leading-[1.5] font-extralight sm:text-4xl lg:text-5xl">{t.home.headline} <span className="block">{t.home.headlineAccent}</span></h1>
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4 text-sm">
-            <Link to="/request-quote"><ArrowLink light>{t.common.requestQuote}</ArrowLink></Link>
-            <a href="#finishing"><ArrowLink light>{t.home.exploreFinishing}</ArrowLink></a>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 }
 
 function PhotoFigure({ photo, className, aspect }: { photo: WorkPhoto; className?: string; aspect: string }) {
