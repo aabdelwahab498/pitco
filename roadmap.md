@@ -19,3 +19,7 @@
 # Finishing identity
 - [x] Add a real work-photo opening with the original logo and bilingual contracting/finishing identity.
 - [x] Verify identity readability, image loading, and quote navigation on phone, tablet, and desktop.
+
+# Three-panel opening
+- [ ] Replace the single opening photo with three adjacent portrait photo panels and factual work labels.
+- [ ] Verify Arabic/English layouts and original photo loading across screen sizes.
