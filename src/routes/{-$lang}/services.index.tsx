@@ -2,9 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, MessageCircle } from "lucide-react";
 import { images } from "@/content/images";
-import { CtaBand, IllustrativeBadge, PageHero, Reveal } from "@/components/site/primitives";
+import { btn, CtaBand, IllustrativeBadge, PageHero, Reveal } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/{-$lang}/services/")({
@@ -20,7 +20,22 @@ function Services() {
   const { services } = useContent();
   return (
     <>
-      <PageHero eyebrow={t.services.label} title={t.services.heroTitle} intro={t.services.heroIntro} crumbs={[{ label: t.services.label }]} />
+      <PageHero
+        eyebrow={t.services.label}
+        title={t.services.heroTitle}
+        intro={t.services.heroIntro}
+        crumbs={[{ label: t.services.label }]}
+        aside={
+          <div className="mt-10 border-t border-charcoal/15 pt-8">
+            <h2 className="max-w-2xl text-xl font-medium leading-relaxed text-charcoal md:text-2xl">{t.services.estimateTitle}</h2>
+            <p className="mt-3 max-w-xl leading-8 text-muted-foreground">{t.services.estimateIntro}</p>
+            <Link to="/request-quote" className={cn(btn.primary, "mt-6 max-w-full")}>
+              <MessageCircle className="size-4 shrink-0" aria-hidden />
+              {t.services.estimateCta}
+            </Link>
+          </div>
+        }
+      />
       <section className="py-24 md:py-32">
         <div className="container-site space-y-24 md:space-y-32">
           {services.map((s, i) => (
@@ -42,7 +57,7 @@ function Services() {
           ))}
         </div>
       </section>
-      <CtaBand />
+      <CtaBand title={t.services.estimateTitle} text={t.services.estimateIntro} />
     </>
   );
 }
