@@ -39,3 +39,4 @@ use the editor.
 - Admin access log (`public.admin_access_log`) is append-only, owner-readable, written only server-side via `src/lib/access-log.server.ts` (dynamically imported inside handlers) — so admins can't forge or erase entries.
 - Visitor AI assistant streams via the `/api/chat` server route → `src/lib/ai/assistant.server.ts`; its facts are built only from `src/content/*` so it can't contradict or invent company data. No chat history is stored.
 - Hidden admin entry is the Ctrl/⌘+Shift+A shortcut in `__root.tsx`; there is intentionally no visible admin link on public pages.
+- Homepage work photography is curated separately in `src/content/photography.ts` with responsive asset pointers and bilingual factual captions; unverified images never acquire project names or project-detail links.
