@@ -34,6 +34,7 @@ export const ar = {
   pauseStages: "إيقاف العرض التلقائي",
   playStages: "تشغيل العرض التلقائي",
   stagePhoto: (n: number) => `الصورة ${n}`,
+  compareStages: "مقارنة مراحل الأعمال",
 };
 
 export const en: typeof ar = {
@@ -72,4 +73,5 @@ export const en: typeof ar = {
   pauseStages: "Pause slideshow",
   playStages: "Play slideshow",
   stagePhoto: (n: number) => `Photo ${n}`,
+  compareStages: "Compare work stages",
 };

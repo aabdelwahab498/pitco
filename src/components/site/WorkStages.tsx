@@ -6,6 +6,7 @@ import { useT } from '@/i18n';
 import { Button } from '@/components/ui/button';
 import { Label } from './primitives';
 import { cn } from '@/lib/utils';
+import { StageComparison } from './StageComparison';
 
 export function WorkStages() {
   const t = useT();
@@ -15,7 +16,6 @@ export function WorkStages() {
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
   const section = useRef<HTMLElement>(null);
-  const touchStart = useRef<number | null>(null);
   const stage = workStages[active];
   const photo = stage?.photos[photoIndex];
   const selectStage = (index: number) => { setActive(index); setPhotoIndex(0); };
@@ -47,6 +47,9 @@ export function WorkStages() {
     return () => window.clearTimeout(timer);
   }, [playing, visible, active, photoIndex, stage]);
   if (!stage || !photo) return null;
+  const nextStage = workStages[active === 0 ? 1 : 2];
+  const before = active === 2 ? workStages[0].photos[0] : photo;
+  const after = active === 2 ? photo : nextStage.photos[0];
   return (
     <section ref={section} id="work-stages" className="border-y border-border py-16 scroll-mt-24 md:py-24">
       <div className="container-site">
@@ -62,17 +65,7 @@ export function WorkStages() {
           ))}
         </div>
         <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${stage.id}`} className="mt-7">
-          <div className="relative isolate aspect-[3/4] overflow-hidden bg-muted sm:aspect-[4/3] md:aspect-[16/10]" onTouchStart={(event) => { touchStart.current = event.touches[0]?.clientX ?? null; }} onTouchEnd={(event) => {
-            const end = event.changedTouches[0]?.clientX;
-            if (touchStart.current === null || end === undefined) return;
-            const delta = end - touchStart.current;
-            if (Math.abs(delta) > 45) { setPlaying(false); move((delta < 0 ? 1 : -1) * (locale === 'ar' ? -1 : 1)); }
-            touchStart.current = null;
-          }}>
-            <div key={photo.id} className="animate-wipe absolute inset-0">
-              <img src={photo.large} srcSet={photo.srcSet} sizes="(min-width: 1320px) 1240px, 100vw" width={photo.width} height={photo.height} alt={photo.alt[locale]} loading="lazy" className="size-full object-contain" />
-            </div>
-          </div>
+          <StageComparison key={`${active}-${photo.id}`} before={before} after={after} beforeLabel={t.home.stageNames[active === 2 ? 0 : active] ?? ''} afterLabel={t.home.stageNames[active === 0 ? 1 : 2] ?? ''} playing={playing} visible={visible} onManual={() => setPlaying(false)} />
           <div className="mt-5 flex flex-wrap items-start justify-between gap-5">
             <div className="min-w-0 max-w-xl"><h3 className="text-lg leading-8">{t.home.stageDetails[active]}</h3><p className="mt-2 text-xs leading-7 text-muted-foreground">{photo.caption[locale]}</p></div>
             <div className="flex shrink-0 gap-2">
