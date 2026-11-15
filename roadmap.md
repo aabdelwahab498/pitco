@@ -13,5 +13,5 @@
 - [x] Verify automatic motion and manual comparison on desktop and mobile.
 
 # Homepage ordering
-- [ ] Replace the static opening image with the animated stages and place the existing project exhibition immediately below.
-- [ ] Verify the opening comparison and project navigation on mobile and desktop.
+- [x] Replace the static opening image with the animated stages and place the existing project exhibition immediately below.
+- [x] Verify the opening comparison and project navigation on mobile and desktop.
