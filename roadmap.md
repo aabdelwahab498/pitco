@@ -3,3 +3,7 @@
 - [x] Review all 209 photographs and shortlist actual site photography.
 - [x] Optimize selected originals and recompose the bilingual homepage.
 - [x] Verify photography, mobile/desktop cropping, logo intro, and existing portfolio navigation.
+
+# Work stages presentation
+- [x] Present original photos as initial site, work in progress, and final finishes with horizontal transitions.
+- [x] Check stage controls, playback, and mobile/desktop Arabic/English layouts.

@@ -12,6 +12,8 @@ import structureSmall from '@/assets/photography/staircase-structure-640.webp.as
 import structureLarge from '@/assets/photography/staircase-structure-1600.webp.asset.json';
 import stoneSmall from '@/assets/photography/stone-finishing-640.webp.asset.json';
 import stoneLarge from '@/assets/photography/stone-finishing-1600.webp.asset.json';
+import initialSmall from '@/assets/photography/initial-site-640.webp.asset.json';
+import initialLarge from '@/assets/photography/initial-site-1600.webp.asset.json';
 
 type Bilingual = { ar: string; en: string };
 type PhotoAsset = { url: string };
@@ -25,6 +27,9 @@ function photo(id: string, source: string, category: WorkPhoto['category'], smal
 }
 /** Actual client-supplied site photos, not attributed to any unverified project. */
 export const workPhotography = {
+  initial: photo('initial-site', 'IMG_٢٠٢٤٠٦٠٤_١٥٠٠٥٧.jpg', 'execution', initialSmall, initialLarge, 1200, 1600,
+    { ar: 'الموقع قبل التشطيب', en: 'Site before finishing' },
+    { ar: 'مساحة داخلية غير مشطبة بجدران طوب وأرضية خرسانية', en: 'Unfinished interior with exposed brick walls and concrete floor' }),
   hero: photo('glass-staircase', 'IMG20250213153544.jpg', 'interior', glassSmall, glassLarge, 1205, 1600,
     { ar: 'السلالم والتفاصيل الداخلية', en: 'Staircases & interior details' },
     { ar: 'سلم بدرجات خشبية ودرابزين زجاجي، مع إضاءة وتشطيبات خشبية داخلية', en: 'Wooden staircase with glass balustrade, lighting and interior wood finishes' }),
@@ -47,3 +52,10 @@ export const workPhotography = {
     { ar: 'هيكل السلم — أثناء التنفيذ', en: 'Staircase structure — in progress' },
     { ar: 'هيكل معدني لسلم داخلي أثناء أعمال التنفيذ والتشطيب', en: 'Steel interior staircase structure during construction and finishing' }),
 };
+
+/** Stage examples, not a claimed before/after sequence of one verified project. */
+export const workStages = [
+  { id: 'initial', photos: [workPhotography.initial] },
+  { id: 'execution', photos: [workPhotography.structure, workPhotography.facade] },
+  { id: 'finished', photos: [workPhotography.hero, workPhotography.staircase, workPhotography.entrance, workPhotography.kitchen, workPhotography.stone] },
+] as const;
