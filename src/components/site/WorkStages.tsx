@@ -67,7 +67,7 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
           <div className="dark mb-5 w-fit"><Logo className="size-24 md:size-28" /></div>
           <h1 className="max-w-3xl text-3xl font-light leading-[1.6] md:text-4xl">{t.home.identityTitle}</h1>
           <p className="mt-4 max-w-xl text-sm leading-8 text-on-image/85">{t.home.identityIntro}</p>
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm"><LLink to="/request-quote"><ArrowLink light>{t.common.requestQuote}</ArrowLink></LLink><LLink to="/projects"><ArrowLink light>{t.home.exploreProjects}</ArrowLink></LLink></div>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm"><LLink to="/request-quote"><ArrowLink light>{t.common.requestQuote}</ArrowLink></LLink><LLink to="/projects"><ArrowLink light>{t.home.exploreProjects}</ArrowLink></LLink><LLink to="/services"><ArrowLink light>{t.home.exploreServices}</ArrowLink></LLink></div>
         </div>
       </div>}
       <div className={cn('container-site', opening && 'pt-9 md:pt-12')}>
