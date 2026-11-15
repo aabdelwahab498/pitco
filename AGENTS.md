@@ -42,3 +42,4 @@ use the editor.
 - Homepage work photography is curated separately in `src/content/photography.ts` with responsive asset pointers and bilingual factual captions; unverified images never acquire project names or project-detail links.
 - Work-stage sequences use typed photo groups and a reusable viewer with reduced-motion-aware playback and a range-controlled original-image reveal; unrelated site photos are explicitly examples, never a verified same-project before/after.
 - The homepage opens with the shared stage viewer in opening mode, with three typed adjacent real-photo panels using the centralized Logo and localized work labels, followed by the existing project exhibition; reuse comparison logic.
+- Public site-settings reads are scoped to the published company contact record (`id = 1`) and explicit contact-column grants for anonymous visitors; never store private data there, since the site's contact buttons read it publicly.
