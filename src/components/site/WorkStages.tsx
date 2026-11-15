@@ -25,8 +25,10 @@ export function WorkStages() {
     if (next >= 0 && next < stage.photos.length) setPhotoIndex(next);
     else {
       const index = (active + direction + workStages.length) % workStages.length;
+      const nextStage = workStages[index];
+      if (!nextStage) return;
       setActive(index);
-      setPhotoIndex(direction > 0 ? 0 : workStages[index].photos.length - 1);
+      setPhotoIndex(direction > 0 ? 0 : nextStage.photos.length - 1);
     }
   };
   useEffect(() => {
