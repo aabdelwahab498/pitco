@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { workStages, workPhotography } from '@/content/photography';
+import { workStages, openingPhotography } from '@/content/photography';
 import { useContent } from '@/content';
 import { useT } from '@/i18n';
 import { Button } from '@/components/ui/button';
@@ -54,10 +54,16 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
   const after = active === 2 ? photo : nextStage.photos[0];
   return (
     <section ref={section} id="work-stages" className={cn('border-y border-border scroll-mt-24', opening ? 'pt-20 pb-12 md:pb-16' : 'py-16 md:py-24')}>
-      {opening && <div className="relative isolate overflow-hidden bg-muted">
-        <img src={workPhotography.kitchen.large} srcSet={workPhotography.kitchen.srcSet} sizes="100vw" width={workPhotography.kitchen.width} height={workPhotography.kitchen.height} alt={workPhotography.kitchen.alt[locale]} fetchPriority="high" className="absolute inset-0 size-full object-cover" />
-        <div className="hero-overlay absolute inset-0" />
-        <div className="container-site relative py-9 text-on-image md:py-12">
+      {opening && <div className="relative isolate h-[520px] overflow-hidden bg-muted md:h-[560px]">
+        <div className="absolute inset-0 grid grid-cols-3 gap-1 md:gap-2">
+          {openingPhotography.map(({ photo, label }, index) => <figure key={photo.id} className="group relative min-w-0 overflow-hidden">
+            <img src={photo.large} srcSet={photo.srcSet} sizes="33vw" width={photo.width} height={photo.height} alt={photo.alt[locale]} fetchPriority={index === 1 ? 'high' : 'auto'} className="size-full object-cover transition-transform duration-1000 motion-safe:group-hover:scale-105" />
+            <div className="hero-overlay absolute inset-0" />
+            <figcaption className="absolute inset-x-0 bottom-5 px-2 text-center text-xs leading-6 text-on-image md:bottom-8 md:px-6 md:text-lg"><span className="latin mb-2 block text-xs text-on-image/70">0{index + 1}</span>{label[locale]}</figcaption>
+          </figure>)}
+        </div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-3/4 bg-overlay/50" />
+        <div className="container-site relative py-7 text-on-image md:py-10">
           <div className="dark mb-5 w-fit"><Logo className="size-24 md:size-28" /></div>
           <h1 className="max-w-3xl text-3xl font-light leading-[1.6] md:text-4xl">{t.home.identityTitle}</h1>
           <p className="mt-4 max-w-xl text-sm leading-8 text-on-image/85">{t.home.identityIntro}</p>
