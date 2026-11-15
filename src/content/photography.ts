@@ -36,7 +36,7 @@ export const workPhotography = {
     { ar: 'مدخل داخلي بأرضية رخامية وزراعة أسفل السلم وإضاءة مخفية', en: 'Interior entrance with marble flooring, planting beneath the stairs and concealed lighting' }),
   kitchen: photo('kitchen-finishing', 'IMG_٢٠٢٤٠٧٢٤_١٩٥٣٤٨.jpg', 'interior', kitchenSmall, kitchenLarge, 1600, 1200,
     { ar: 'الخشب والأسطح وتفاصيل المطبخ', en: 'Joinery, surfaces & kitchen details' },
-    { ar: 'تشطيبات مطبخ بخزائن داكنة وأس surfaces حجرية وإضاءة سقف', en: 'Kitchen finishes with dark cabinetry, stone surfaces and ceiling lighting' }),
+    { ar: 'تشطيبات مطبخ بخزائن داكنة وأسطح حجرية وإضاءة سقف', en: 'Kitchen finishes with dark cabinetry, stone surfaces and ceiling lighting' }),
   stone: photo('stone-finishing', 'IMG-20260121-WA0131.jpg', 'interior', stoneSmall, stoneLarge, 1200, 1600,
     { ar: 'الحجر والإضاءة', en: 'Stone & light' },
     { ar: 'تفاصيل كسوة حجرية وحوض ومرايا بإضاءة مخفية', en: 'Stone cladding, washbasin and mirror details with concealed lighting' }),

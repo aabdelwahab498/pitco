@@ -1,13 +1,14 @@
 import { CountUp } from "@/components/site/CountUp";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useContent, type Project } from "@/content";
+import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
 import { images } from "@/content/images";
 import { ArrowLink, CtaBand, IllustrativeBadge, Label, Reveal } from "@/components/site/primitives";
-import { DesignShowcase } from "@/components/site/DesignShowcase";
+import { workPhotography, type WorkPhoto } from "@/content/photography";
+import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/site/projects";
 import { cn } from "@/lib/utils";
 
@@ -20,94 +21,98 @@ export const Route = createFileRoute("/{-$lang}/")({
 });
 
 const pad = (n: number) => String(n).padStart(2, "0");
-const SLIDE_MS = 6500;
+
 
 function Home() {
-  const { getProject } = useContent();
-  const pick = (slugs: string[]) => slugs.map((x) => getProject(x)).filter((p): p is Project => Boolean(p));
-  const slides = pick(["reef-oasis", "golf-sinai", "cairo-stadium", "ezz-steel", "coastal-road-garden"]);
   return (
     <>
-      <Exhibition slides={slides} />
+      <PhotographyHero />
       <Statement />
-      <Selected />
+      <FinishingShowcase />
+      <ExecutionShowcase />
       <Expertise />
-      <DesignShowcase />
+      <Selected />
       <ClientsLine />
       <CtaBand />
     </>
   );
 }
 
-/** Framed slideshow: each project wipes in horizontally over the last; no doors. */
-function Exhibition({ slides }: { slides: Project[] }) {
-  const t = useT();
-  const { categoryLabel } = useContent();
-  const [i, setI] = useState(0);
-  const [prev, setPrev] = useState<number | null>(null);
-  const [paused, setPaused] = useState(false);
-  const go = useCallback((n: number) => {
-    setI((cur) => {
-      const nx = (n + slides.length) % slides.length;
-      if (nx !== cur) setPrev(cur);
-      return nx;
-    });
-  }, [slides.length]);
-  useEffect(() => {
-    if (paused) return;
-    const t = setTimeout(() => go(i + 1), SLIDE_MS);
-    return () => clearTimeout(t);
-  }, [i, paused, go]);
-  const cur = slides[i]!;
+function WorkImage({ photo, className, hero = false }: { photo: WorkPhoto; className?: string; hero?: boolean }) {
+  const { locale } = useContent();
+  return <img src={photo.large} srcSet={photo.srcSet} sizes={hero ? "100vw" : "(min-width: 1024px) 60vw, 100vw"} width={photo.width} height={photo.height} alt={photo.alt[locale]} loading={hero ? "eager" : "lazy"} fetchPriority={hero ? "high" : "auto"} className={cn("size-full object-cover", className)} />;
+}
 
+function PhotographyHero() {
+  const t = useT();
+  const { company } = useContent();
   return (
-    <section className="pt-20" aria-roledescription={t.home.carouselRole} aria-label={t.home.carousel}>
-      <div className="px-3 md:px-5" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-        <div className="relative h-[calc(100svh-9rem)] min-h-[440px] overflow-hidden bg-muted">
-          {prev !== null && (
-            <img key={"p" + prev} src={images[slides[prev]!.image]} alt="" aria-hidden className="absolute inset-0 size-full object-cover" />
-          )}
-          <Link key={cur.slug} to="/projects/$slug" params={{ slug: cur.slug }} className="animate-wipe absolute inset-0 block" aria-label={t.home.viewProject(cur.name)}>
-            <img src={images[cur.image]} alt={`${t.common.illustrative} — ${cur.name}`} width={1920} height={1080} className="animate-settle size-full object-cover" />
-          </Link>
-          <IllustrativeBadge className="top-4 bottom-auto end-4" />
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-[linear-gradient(to_top,color-mix(in_oklab,var(--overlay)_55%,transparent),transparent)]" />
-          <div key={"c" + cur.slug} className="animate-fadeup pointer-events-none absolute right-5 bottom-6 left-5 flex items-end justify-between gap-6 text-on-image md:right-8 md:bottom-8 md:left-8">
-            <div>
-              <p className="label-en text-on-image/70">{pad(i + 1)} / {pad(slides.length)}</p>
-              <p className="mt-2 text-2xl font-light md:text-4xl">{cur.name}</p>
-              <p className="mt-1 text-sm text-on-image/75">{categoryLabel(cur.category)}{cur.location ? ` · ${cur.location}` : ""}</p>
-            </div>
+    <section className="pt-20">
+      <div className="photo-home-hero relative isolate overflow-hidden bg-muted">
+        <WorkImage photo={workPhotography.hero} hero className="animate-settle absolute inset-0 object-[50%_44%]" />
+        <div className="photo-home-shade absolute inset-0" />
+        <div className="container-site relative flex h-full flex-col justify-end pb-10 text-on-image md:pb-14">
+          <p className="latin mb-4 text-2xl font-light">{company.brand}</p>
+          <p className="mb-5 text-xs text-on-image/80">{t.home.contractingLabel}</p>
+          <h1 className="max-w-3xl text-3xl leading-[1.5] font-extralight sm:text-4xl lg:text-5xl">{t.home.headline} <span className="block">{t.home.headlineAccent}</span></h1>
+          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-4 text-sm">
+            <Link to="/request-quote"><ArrowLink light>{t.common.requestQuote}</ArrowLink></Link>
+            <a href="#finishing"><ArrowLink light>{t.home.exploreFinishing}</ArrowLink></a>
           </div>
-        </div>
-        <div className="mt-3 grid grid-cols-5 gap-2 md:gap-3">
-          {slides.map((s, j) => (
-            <button key={s.slug} type="button" onClick={() => go(j)} className="group text-start" aria-label={t.home.goToProject(s.name)} aria-current={j === i}>
-              <span className="relative block h-px w-full overflow-hidden bg-charcoal/15">
-                {j === i && <span key={i + String(paused)} className="animate-progress absolute inset-0 bg-charcoal" style={{ animationDuration: `${SLIDE_MS}ms`, animationPlayState: paused ? "paused" : "running" }} />}
-                {j < i && <span className="absolute inset-0 bg-charcoal/50" />}
-              </span>
-              <span className={cn("mt-2 hidden truncate text-xs transition-colors md:block", j === i ? "text-charcoal" : "text-muted-foreground group-hover:text-charcoal")}>{s.name}</span>
-            </button>
-          ))}
         </div>
       </div>
     </section>
   );
 }
 
+function PhotoFigure({ photo, className, aspect }: { photo: WorkPhoto; className?: string; aspect: string }) {
+  const { locale } = useContent();
+  return <Reveal className={className}><figure>
+    <div className={cn("hover-crop overflow-hidden bg-muted", aspect)}><WorkImage photo={photo} /></div>
+    <figcaption className="mt-4 border-t border-border pt-3 text-xs leading-6 text-muted-foreground">{photo.caption[locale]}</figcaption>
+  </figure></Reveal>;
+}
+
+function FinishingShowcase() {
+  const t = useT();
+  return <section id="finishing" className="container-site scroll-mt-24 pb-20 md:pb-32">
+    <div className="mb-12 grid gap-6 md:grid-cols-12">
+      <div className="md:col-span-3"><Label n="02">{t.home.finishingLabel}</Label></div>
+      <h2 className="max-w-3xl text-3xl leading-[1.6] font-light md:col-span-9 md:text-4xl">{t.home.finishingTitle}</h2>
+    </div>
+    <div className="grid items-start gap-10 md:grid-cols-12 md:gap-x-12 md:gap-y-20">
+      <PhotoFigure photo={workPhotography.staircase} aspect="aspect-[3/4]" className="md:col-span-7" />
+      <PhotoFigure photo={workPhotography.entrance} aspect="aspect-[3/4]" className="md:col-span-5 md:mt-36" />
+      <PhotoFigure photo={workPhotography.kitchen} aspect="aspect-[4/3]" className="md:col-span-8" />
+      <PhotoFigure photo={workPhotography.stone} aspect="aspect-[3/4]" className="md:col-span-4 md:mt-20" />
+    </div>
+    <Link to="/services/$slug" params={{ slug: "contracting-finishing" }} className="mt-12 inline-flex text-sm"><ArrowLink>{t.home.contractingService}</ArrowLink></Link>
+  </section>;
+}
+
+function ExecutionShowcase() {
+  const t = useT();
+  return <section className="border-y border-border py-20 md:py-28">
+    <div className="container-site">
+      <div className="mb-12 grid gap-6 md:grid-cols-12">
+        <div className="md:col-span-3"><Label n="03">{t.home.executionLabel}</Label></div>
+        <div className="md:col-span-9"><h2 className="text-3xl font-light md:text-4xl">{t.home.executionTitle}</h2><p className="mt-5 max-w-xl text-sm leading-8 text-muted-foreground">{t.home.executionIntro}</p></div>
+      </div>
+      <div className="grid gap-10 md:grid-cols-12">
+        <PhotoFigure photo={workPhotography.facade} aspect="aspect-[4/3]" className="md:col-span-7" />
+        <PhotoFigure photo={workPhotography.structure} aspect="aspect-[4/3]" className="md:col-span-5 md:mt-24" />
+      </div>
+    </div>
+  </section>;
+}
+
 function Statement() {
   const t = useT();
   const { stats } = useContent();
   return (
-    <section className="container-site grid gap-10 py-28 md:grid-cols-12 md:py-44">
-      <div className="md:col-span-3"><Label n="01">PITCO · Est. 1997</Label></div>
+    <section className="container-site grid gap-10 py-20 md:grid-cols-12 md:py-28">
+      <div className="md:col-span-3"><Label n="01">{t.home.about}</Label></div>
       <div className="md:col-span-9">
-        <Reveal>
-          <h1 className="text-[clamp(2.1rem,5vw,4.6rem)] leading-[1.3] font-extralight text-charcoal">
-            {t.home.headline} <span className="text-leaf">{t.home.headlineAccent}</span>
-          </h1>
-        </Reveal>
         <Reveal delay={120}>
           <p className="mt-10 max-w-2xl text-lg leading-9 text-charcoal/75">
             {t.home.supporting}
@@ -150,8 +155,8 @@ function Selected() {
           <h2 className="display-md mt-5 text-charcoal">{t.home.selectedWorks}</h2>
         </div>
         <div className="flex items-center gap-2">
-          <button type="button" onClick={() => scroll(1)} className="border border-charcoal/20 p-3 hover:border-charcoal" aria-label={t.home.previous}><ChevronRight className="size-4 ltr:-scale-x-100" /></button>
-          <button type="button" onClick={() => scroll(-1)} className="border border-charcoal/20 p-3 hover:border-charcoal" aria-label={t.home.next}><ChevronLeft className="size-4 ltr:-scale-x-100" /></button>
+          <Button variant="outline" size="icon" type="button" onClick={() => scroll(1)} className="shrink-0" aria-label={t.home.previous}><ChevronRight className="size-4 ltr:-scale-x-100" /></Button>
+          <Button variant="outline" size="icon" type="button" onClick={() => scroll(-1)} className="shrink-0" aria-label={t.home.next}><ChevronLeft className="size-4 ltr:-scale-x-100" /></Button>
         </div>
       </div>
       <div ref={ref} className="no-scrollbar mt-14 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 md:gap-10 md:px-10">
@@ -170,11 +175,12 @@ function Expertise() {
   const t = useT();
   const { services } = useContent();
   const [h, setH] = useState(0);
-  const cur = services[h]!;
+  const cur = services[h];
+  if (!cur) return null;
   return (
     <section className="bg-sage/60 py-24 md:py-36">
       <div className="container-site grid gap-12 md:grid-cols-12">
-        <div className="md:col-span-3"><Label n="03">Expertise</Label></div>
+        <div className="md:col-span-3"><Label n="04">{t.home.expertiseLabel}</Label></div>
         <div className="md:col-span-5">
           <ul>
             {services.map((s, j) => (
@@ -192,8 +198,7 @@ function Expertise() {
         </div>
         <div className="hidden md:col-span-4 md:block">
           <div key={cur.slug} className="animate-wipe relative aspect-[3/4] overflow-hidden bg-muted">
-            <img src={images[cur.image]} alt={t.home.illustrativeImage(cur.title)} className="animate-settle size-full object-cover" />
-            <IllustrativeBadge />
+            {cur.slug === "contracting-finishing" ? <WorkImage photo={workPhotography.staircase} className="animate-settle" /> : <><img src={images[cur.image]} alt={t.home.illustrativeImage(cur.title)} className="animate-settle size-full object-cover" /><IllustrativeBadge /></>}
           </div>
         </div>
       </div>
