@@ -40,4 +40,4 @@ use the editor.
 - Visitor AI assistant streams via the `/api/chat` server route → `src/lib/ai/assistant.server.ts`; its facts are built only from `src/content/*` so it can't contradict or invent company data. No chat history is stored.
 - Hidden admin entry is the Ctrl/⌘+Shift+A shortcut in `__root.tsx`; there is intentionally no visible admin link on public pages.
 - Homepage work photography is curated separately in `src/content/photography.ts` with responsive asset pointers and bilingual factual captions; unverified images never acquire project names or project-detail links.
-- Work-stage sequences use typed photo groups and a reusable viewer with reduced-motion-aware playback; unrelated site photos are explicitly examples, never a verified same-project before/after.
+- Work-stage sequences use typed photo groups and a reusable viewer with reduced-motion-aware playback and a range-controlled original-image reveal; unrelated site photos are explicitly examples, never a verified same-project before/after.

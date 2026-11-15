@@ -9,5 +9,5 @@
 - [x] Check stage controls, playback, and mobile/desktop Arabic/English layouts.
 
 # Animated comparison
-- [ ] Add automatic image reveal and draggable comparison line without inventing a same-project transformation.
-- [ ] Verify automatic motion and manual comparison on desktop and mobile.
+- [x] Add automatic image reveal and draggable comparison line without inventing a same-project transformation.
+- [x] Verify automatic motion and manual comparison on desktop and mobile.
