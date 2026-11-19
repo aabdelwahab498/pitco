@@ -14,6 +14,10 @@ import stoneSmall from '@/assets/photography/stone-finishing-640.webp.asset.json
 import stoneLarge from '@/assets/photography/stone-finishing-1600.webp.asset.json';
 import initialSmall from '@/assets/photography/initial-site-640.webp.asset.json';
 import initialLarge from '@/assets/photography/initial-site-1600.webp.asset.json';
+import livingSmall from '@/assets/photography/living-staircase-640.webp.asset.json';
+import livingLarge from '@/assets/photography/living-staircase-1600.webp.asset.json';
+import wardrobeSmall from '@/assets/photography/wardrobe-joinery-640.webp.asset.json';
+import wardrobeLarge from '@/assets/photography/wardrobe-joinery-1600.webp.asset.json';
 
 type Bilingual = { ar: string; en: string };
 type PhotoAsset = { url: string };
@@ -51,6 +55,12 @@ export const workPhotography = {
   structure: photo('staircase-structure', 'IMG_٢٠٢٤٠٦٠٥_١٣٤٢٣٢.jpg', 'execution', structureSmall, structureLarge, 1600, 1200,
     { ar: 'هيكل السلم — أثناء التنفيذ', en: 'Staircase structure — in progress' },
     { ar: 'هيكل معدني لسلم داخلي أثناء أعمال التنفيذ والتشطيب', en: 'Steel interior staircase structure during construction and finishing' }),
+  living: photo('living-staircase', 'IMG_٢٠٢٤٠٧٣٠_٠٩٢٢٠٤.jpg', 'interior', livingSmall, livingLarge, 1600, 2133,
+    { ar: 'الرخام والباركيه', en: 'Marble & parquet' },
+    { ar: 'صالة معيشة بأرضية باركيه متعرجة وسلم رخامي أسود بدرابزين زجاجي', en: 'Living room with herringbone parquet flooring and a black marble staircase with glass balustrade' }),
+  wardrobe: photo('wardrobe-joinery', 'IMG_٢٠٢٤٠٦١٠_١٦٥٦٥٧.jpg', 'interior', wardrobeSmall, wardrobeLarge, 1600, 2133,
+    { ar: 'الخزائن والنجارة', en: 'Wardrobes & joinery' },
+    { ar: 'غرفة ملابس بخزائن خشبية وأبواب زجاجية برونزية وإضاءة مخفية', en: 'Dressing room with wooden wardrobes, bronze glass doors and concealed lighting' }),
 };
 
 /** Stage examples, not a claimed before/after sequence of one verified project. */
@@ -62,6 +72,6 @@ export const workStages = [
 
 export const openingPhotography = [
   { photo: workPhotography.hero, label: { ar: 'السلالم والتفاصيل', en: 'Staircases & Details' } },
-  { photo: workPhotography.kitchen, label: { ar: 'التشطيبات الداخلية', en: 'Interior Finishes' } },
-  { photo: workPhotography.stone, label: { ar: 'الحجر والإضاءة', en: 'Stone & Light' } },
+  { photo: workPhotography.living, label: { ar: 'التشطيبات الداخلية', en: 'Interior Finishes' } },
+  { photo: workPhotography.wardrobe, label: { ar: 'الخزائن والنجارة', en: 'Wardrobes & Joinery' } },
 ] as const;
