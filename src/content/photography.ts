@@ -1,3 +1,5 @@
+import stsbS from '@/assets/photography/stage-sports-before-640.webp.asset.json';
+import stsbL from '@/assets/photography/stage-sports-before-1600.webp.asset.json';
 import stinit2S from '@/assets/photography/stage-init-2-640.webp.asset.json';
 import stinit2L from '@/assets/photography/stage-init-2-1600.webp.asset.json';
 import stinit3S from '@/assets/photography/stage-init-3-640.webp.asset.json';
@@ -181,6 +183,9 @@ export const workPhotography = {
   stexec4: photo('stage-exec-4', 'ai-generated', 'execution', stexec4S, stexec4L, 1600, 2400,
     { ar: 'تمديد شبكات الري والزراعة', en: 'Irrigation & planting works' },
     { ar: 'مواسير ري في خنادق وزراعة نخيل جديد', en: 'Irrigation pipes in trenches and new palms being planted' }),
+  stsportsBefore: photo('stage-sports-before', 'ai-generated', 'execution', stsbS, stsbL, 1600, 2400,
+    { ar: 'أرض الملعب قبل زراعة النجيل', en: 'Field plot before turfing' },
+    { ar: 'أرض ملعب ممهدة قبل تركيب النجيل', en: 'Levelled field plot before turf installation' }),
 };
 
 /** Opening specialties: four rotating panels, each crossfading through its photo set. */
@@ -212,9 +217,10 @@ export const openingSpecialties = [
 ] as const;
 
 /** Stage examples, not a claimed before/after sequence of one verified project. */
-/** Aligned work sequences: index i in every stage belongs to the same kind of job (interior, villa shell, pool, garden). */
+/** One before (site received, under construction) / after (finished) pair per specialty; AI examples, not one verified project. */
 export const workStages = [
-  { id: 'initial', photos: [workPhotography.initial, workPhotography.stinit2, workPhotography.stinit3, workPhotography.stinit4] },
-  { id: 'execution', photos: [workPhotography.structure, workPhotography.stexec2, workPhotography.stexec3, workPhotography.stexec4] },
-  { id: 'finished', photos: [workPhotography.hero, workPhotography.finish2, workPhotography.pool3, workPhotography.land1] },
+  { id: 'contracting', label: openingSpecialties[0].label, before: workPhotography.stinit2, after: workPhotography.finish2 },
+  { id: 'pools', label: openingSpecialties[1].label, before: workPhotography.stinit3, after: workPhotography.pool3 },
+  { id: 'landscape', label: openingSpecialties[2].label, before: workPhotography.stinit4, after: workPhotography.land1 },
+  { id: 'sports', label: openingSpecialties[3].label, before: workPhotography.stsportsBefore, after: workPhotography.sports4 },
 ] as const;

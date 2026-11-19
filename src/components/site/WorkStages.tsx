@@ -13,25 +13,11 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
   const t = useT();
   const { locale } = useContent();
   const [active, setActive] = useState(0);
-  const [photoIndex, setPhotoIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
   const section = useRef<HTMLElement>(null);
   const stage = workStages[active];
-  const photo = stage?.photos[photoIndex];
-  const selectStage = (index: number) => { setActive(index); };
-  const move = (direction: number) => {
-    if (!stage) return;
-    const next = photoIndex + direction;
-    if (next >= 0 && next < stage.photos.length) setPhotoIndex(next);
-    else {
-      const index = (active + direction + workStages.length) % workStages.length;
-      const nextStage = workStages[index];
-      if (!nextStage) return;
-      setActive(index);
-      setPhotoIndex(direction > 0 ? 0 : nextStage.photos.length - 1);
-    }
-  };
+  const move = (direction: number) => setActive((active + direction + workStages.length) % workStages.length);
   useEffect(() => {
     setPlaying(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     const observer = new IntersectionObserver(([entry]) => setVisible(entry?.isIntersecting ?? false), { threshold: 0.15 });
@@ -39,18 +25,11 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
     return () => observer.disconnect();
   }, []);
   useEffect(() => {
-    if (!playing || !visible || !stage) return;
-    const timer = window.setTimeout(() => {
-      if (document.hidden) return;
-      if (active + 1 < workStages.length) setActive(active + 1);
-      else { setActive(0); setPhotoIndex((photoIndex + 1) % stage.photos.length); }
-    }, 6000);
+    if (!playing || !visible) return;
+    const timer = window.setTimeout(() => { if (!document.hidden) setActive((active + 1) % workStages.length); }, 6000);
     return () => window.clearTimeout(timer);
-  }, [playing, visible, active, photoIndex, stage]);
-  if (!stage || !photo) return null;
-  const nextStage = workStages[active === 0 ? 1 : 2];
-  const before = active === 2 ? workStages[0].photos[photoIndex] ?? photo : photo;
-  const after = active === 2 ? photo : nextStage.photos[photoIndex] ?? photo;
+  }, [playing, visible, active]);
+  if (!stage) return null;
   return (
     <section ref={section} id="work-stages" className={cn('border-y border-border scroll-mt-24', opening ? 'pt-20 pb-12 md:pb-16' : 'py-16 md:py-24')}>
       {opening && <OpeningShowcase />}
@@ -58,25 +37,24 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
         <Label n="02">{t.home.stagesLabel}</Label>
         <h2 className="mt-5 max-w-3xl text-3xl leading-[1.6] font-light md:text-4xl">{t.home.stagesTitle}</h2>
         <p className="mt-4 text-xs leading-7 text-muted-foreground">{t.home.stagesNote}</p>
-        <div role="tablist" aria-label={t.home.stagesLabel} className="mt-9 grid grid-cols-3 border-b border-border">
+        <div role="tablist" aria-label={t.home.stagesLabel} className="mt-9 grid grid-cols-2 border-b md:grid-cols-4 border-border">
           {workStages.map((item, index) => (
-            <Button key={item.id} id={`stage-tab-${item.id}`} variant="ghost" role="tab" aria-selected={active === index} aria-controls="stage-panel" onClick={() => { selectStage(index); setPlaying(false); }} className={cn('h-auto min-h-24 flex-col items-start justify-start gap-3 whitespace-normal border-b-2 px-2 py-4 text-start md:px-5', active === index ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground')}>
+            <Button key={item.id} id={`stage-tab-${item.id}`} variant="ghost" role="tab" aria-selected={active === index} aria-controls="stage-panel" onClick={() => { setActive(index); setPlaying(false); }} className={cn('h-auto min-h-24 flex-col items-start justify-start gap-3 whitespace-normal border-b-2 px-2 py-4 text-start md:px-5', active === index ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground')}>
               <span className="latin text-xs">0{index + 1}</span>
-              <span className="text-xs leading-6 md:text-base">{t.home.stageNames[index]}</span>
+              <span className="text-xs leading-6 md:text-base">{item.label[locale]}</span>
             </Button>
           ))}
         </div>
         <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${stage.id}`} className="mt-7">
-          <StageComparison key={`${active}-${photo.id}`} before={before} after={after} beforeLabel={t.home.stageNames[active === 2 ? 0 : active] ?? ''} afterLabel={t.home.stageNames[active === 0 ? 1 : 2] ?? ''} playing={playing} visible={visible} onManual={() => setPlaying(false)} />
+          <StageComparison key={stage.id} before={stage.before} after={stage.after} beforeLabel={t.home.stageNames[0] ?? ''} afterLabel={t.home.stageNames[2] ?? ''} playing={playing} visible={visible} onManual={() => setPlaying(false)} />
           <div className="mt-5 flex flex-wrap items-start justify-between gap-5">
-            <div className="min-w-0 max-w-xl"><h3 className="text-lg leading-8">{t.home.stageDetails[active]}</h3><p className="mt-2 text-xs leading-7 text-muted-foreground">{photo.caption[locale]}</p></div>
+            <div className="min-w-0 max-w-xl"><h3 className="text-lg leading-8">{stage.label[locale]}</h3><p className="mt-2 text-xs leading-7 text-muted-foreground">{stage.before.caption[locale]} ← {stage.after.alt[locale]}</p></div>
             <div className="flex shrink-0 gap-2">
               <Button variant="outline" size="icon" aria-label={t.home.previous} title={t.home.previous} onClick={() => { setPlaying(false); move(-1); }}><ChevronLeft className="size-4 rtl:rotate-180" /></Button>
               <Button variant="outline" size="icon" aria-label={playing ? t.home.pauseStages : t.home.playStages} title={playing ? t.home.pauseStages : t.home.playStages} onClick={() => setPlaying(!playing)}>{playing ? <Pause className="size-4" /> : <Play className="size-4" />}</Button>
               <Button variant="outline" size="icon" aria-label={t.home.next} title={t.home.next} onClick={() => { setPlaying(false); move(1); }}><ChevronRight className="size-4 rtl:rotate-180" /></Button>
             </div>
           </div>
-          {stage.photos.length > 1 && <div className="mt-6 flex gap-3 overflow-x-auto pb-2">{stage.photos.map((item, index) => <Button key={item.id} variant="ghost" aria-label={t.home.stagePhoto(index + 1)} aria-pressed={photoIndex === index} onClick={() => { setPhotoIndex(index); setPlaying(false); }} className={cn('h-20 w-16 shrink-0 overflow-hidden border-2 p-0', photoIndex === index ? 'border-primary' : 'border-transparent opacity-60')}><img src={item.small} alt={item.alt[locale]} loading="lazy" className="size-full object-cover" /></Button>)}</div>}
         </div>
       </div>
     </section>
