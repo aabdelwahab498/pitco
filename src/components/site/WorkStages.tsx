@@ -49,7 +49,7 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
         <div id="stage-panel" role="tabpanel" aria-labelledby={`stage-tab-${stage.groupId}`} className="mt-7">
           <StageComparison key={stage.id} before={stage.before} after={stage.after} beforeLabel={t.home.stageNames[0] ?? ''} afterLabel={t.home.stageNames[2] ?? ''} playing={playing} visible={visible} />
           <div className="mt-5 flex flex-wrap items-start justify-between gap-5">
-            <div className="min-w-0 max-w-xl"><h3 className="text-lg leading-8">{stage.label[locale]}</h3><div className="mt-2 space-y-1 text-xs leading-7 text-muted-foreground"><p>{t.home.stageNames[0]}: {stage.before.caption[locale]}</p><p>{t.home.stageNames[2]}: {stage.after.caption[locale]}</p></div></div>
+            <div className="min-w-0 max-w-xl"><h3 className="text-lg leading-8">{stage.label[locale]}</h3></div>
             <div className="flex shrink-0 items-center gap-2">
               <span className="latin min-w-14 text-center text-xs text-muted-foreground" aria-live="polite">{String(active + 1).padStart(2, '0')} / {workStages.length}</span>
               <Button variant="outline" size="icon" aria-label={t.home.previous} title={t.home.previous} onClick={() => move(-1)}><ChevronLeft className="size-4 rtl:rotate-180" /></Button>
