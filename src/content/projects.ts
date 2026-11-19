@@ -52,7 +52,7 @@ export const projectRecords: Project[] = [
   { slug: "rehab-zone-2", name: { ar: "المنطقة الثانية – مدينة الرحاب", en: "Al Rehab City — Zone 2" }, category: "landscape", areaM2: 40000, image: "gardenLawn", gallery: ["gardenLawn", "entrance"] },
   { slug: "ezz-steel", name: { ar: "مصنع حديد العز", en: "Ezz Steel Plant" }, category: "industrial", location: { ar: "العين السخنة", en: "Ain Sokhna" }, areaM2: 12000, image: "industrial", gallery: ["industrial", "facade"], featured: true },
   { slug: "egyptian-fertilizers", name: { ar: "المصرية للأسمدة", en: "Egyptian Fertilizers" }, category: "industrial", location: { ar: "العين السخنة", en: "Ain Sokhna" }, areaM2: 70000, image: "land2", gallery: ["land2", "stone"] },
-  { slug: "nubaria-power", name: { ar: "محطة كهرباء النوبارية", en: "Nubaria Power Station" }, category: "industrial", areaM2: 25000, image: "facade", gallery: ["facade", "land3"] },
+  { slug: "nubaria-power", name: { ar: "محطة كهرباء النوبارية", en: "Nubaria Power Station" }, category: "industrial", areaM2: 25000, image: "nubaria", gallery: ["facade", "land3"] },
   { slug: "cairo-airport", name: { ar: "مطار القاهرة الدولي", en: "Cairo International Airport" }, category: "institutional", image: "institutional", gallery: ["institutional", "entrance"] },
   { slug: "foreign-affairs-maspero", name: { ar: "وزارة الخارجية – ماسبيرو", en: "Ministry of Foreign Affairs — Maspero" }, category: "institutional", areaM2: 5000, image: "stone", gallery: ["stone", "finish1"] },
   { slug: "galala-university", name: { ar: "جامعة الجلالة", en: "Galala University" }, category: "universities", location: { ar: "العين السخنة", en: "Ain Sokhna" }, image: "land3", gallery: ["land3", "gardenCorner"], featured: true },
