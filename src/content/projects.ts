@@ -39,7 +39,7 @@ export type Project = {
 
 export const projectRecords: Project[] = [
   { slug: "reef-oasis", name: { ar: "قرية ريف أويسيس", en: "Reef Oasis Village" }, category: "resorts", location: { ar: "شرم الشيخ", en: "Sharm El Sheikh" }, areaM2: 80000, image: "aerial", gallery: ["aerial", "pool1", "gardenPath", "entrance"], featured: true },
-  { slug: "golf-sinai", name: { ar: "قرية جولف سيناء", en: "Golf Sinai Village" }, category: "resorts", location: { ar: "شرم الشيخ", en: "Sharm El Sheikh" }, areaM2: 252000, image: "landscape", gallery: ["landscape", "land1", "gardenLawn"], featured: true },
+  { slug: "golf-sinai", name: { ar: "قرية جولف سيناء", en: "Golf Sinai Village" }, category: "resorts", location: { ar: "شرم الشيخ", en: "Sharm El Sheikh" }, areaM2: 252000, image: "landscape", gallery: ["landscape", "land1", "golfCourse"], featured: true },
   { slug: "panorama-beach", name: { ar: "قرية بانوراما بيتش", en: "Panorama Beach Village" }, category: "resorts", areaM2: 70000, image: "pools", gallery: ["pools", "pool2", "land2"] },
   { slug: "el-yasmeen", name: { ar: "قرية الياسمين", en: "El Yasmeen Village" }, category: "resorts", location: { ar: "6 أكتوبر", en: "6th of October" }, areaM2: 65000, image: "poolVilla", gallery: ["poolVilla", "gardenCorner", "pool3"] },
   { slug: "galala-resort", name: { ar: "منتجع الجلالة", en: "Galala Resort" }, category: "resorts", location: { ar: "العين السخنة", en: "Ain Sokhna" }, image: "hero", gallery: ["hero", "pool4", "land3"] },

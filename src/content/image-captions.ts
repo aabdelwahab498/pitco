@@ -52,4 +52,5 @@ export const imageCaptions: Record<ImageKey, Text> = {
   galalaCampus: { ar: "حرم جامعي بمسطحات خضراء وممرات نخيل أمام الجبال", en: "University campus with lawns and palm walks below the mountains" },
   galalaLibrary: { ar: "مبنى جامعي بواجهة حجر وزجاج ولاندسكيب أمامه", en: "Campus building in stone and glass with front landscaping" },
   northCoastVilla: { ar: "فيلا بيضاء بحمام سباحة ونجيل ونخيل على البحر", en: "White villa with pool, lawn and palms by the sea" },
+  golfCourse: { ar: "ملعب جولف بنجيل أخضر وحفر رملية ونخيل أمام الجبال والبحر", en: "Golf course with green fairways, sand bunkers and palms below mountains by the sea" },
 };
