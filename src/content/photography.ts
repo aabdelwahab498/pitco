@@ -1,3 +1,15 @@
+import stinit2S from '@/assets/photography/stage-init-2-640.webp.asset.json';
+import stinit2L from '@/assets/photography/stage-init-2-1600.webp.asset.json';
+import stinit3S from '@/assets/photography/stage-init-3-640.webp.asset.json';
+import stinit3L from '@/assets/photography/stage-init-3-1600.webp.asset.json';
+import stinit4S from '@/assets/photography/stage-init-4-640.webp.asset.json';
+import stinit4L from '@/assets/photography/stage-init-4-1600.webp.asset.json';
+import stexec2S from '@/assets/photography/stage-exec-2-640.webp.asset.json';
+import stexec2L from '@/assets/photography/stage-exec-2-1600.webp.asset.json';
+import stexec3S from '@/assets/photography/stage-exec-3-640.webp.asset.json';
+import stexec3L from '@/assets/photography/stage-exec-3-1600.webp.asset.json';
+import stexec4S from '@/assets/photography/stage-exec-4-640.webp.asset.json';
+import stexec4L from '@/assets/photography/stage-exec-4-1600.webp.asset.json';
 import glassSmall from '@/assets/photography/glass-staircase-640.webp.asset.json';
 import glassLarge from '@/assets/photography/glass-staircase-1600.webp.asset.json';
 import illuminatedSmall from '@/assets/photography/illuminated-staircase-640.webp.asset.json';
@@ -151,6 +163,24 @@ export const workPhotography = {
   finish3: photo('finish-3', 'ai-generated', 'interior', finish3Small, finish3Large, 1600, 2400,
     { ar: 'التشطيبات الداخلية', en: 'Interior finishes' },
     { ar: 'مطبخ بخزائن خشب داكن وسطح رخام أبيض وإضاءة دافئة', en: 'Kitchen with dark wood cabinets, white marble worktop and warm lighting' }),
+  stinit2: photo('stage-init-2', 'ai-generated', 'execution', stinit2S, stinit2L, 1600, 2400,
+    { ar: 'هيكل خرساني قبل التشطيب', en: 'Concrete shell before finishing' },
+    { ar: 'فيلا على المحارة بأعمدة خرسانية وجدران طوب', en: 'Villa shell with concrete columns and brick walls' }),
+  stinit3: photo('stage-init-3', 'ai-generated', 'execution', stinit3S, stinit3L, 1600, 2400,
+    { ar: 'حفر حمام السباحة', en: 'Pool excavation' },
+    { ar: 'حفر حمام سباحة بحديد تسليح قبل الصب', en: 'Pool pit with rebar before casting' }),
+  stinit4: photo('stage-init-4', 'ai-generated', 'execution', stinit4S, stinit4L, 1600, 2400,
+    { ar: 'أرض الحديقة قبل التنسيق', en: 'Garden plot before landscaping' },
+    { ar: 'أرض رملية خلف فيلا قبل أعمال اللاندسكيب', en: 'Sandy villa backyard before landscaping' }),
+  stexec2: photo('stage-exec-2', 'ai-generated', 'execution', stexec2S, stexec2L, 1600, 2400,
+    { ar: 'أعمال المحارة والجبس', en: 'Plaster & gypsum works' },
+    { ar: 'تشطيب داخلي جارٍ بمحارة وهيكل جبس وتمديدات كهرباء', en: 'Interior finishing in progress with plaster, gypsum framing and conduits' }),
+  stexec3: photo('stage-exec-3', 'ai-generated', 'execution', stexec3S, stexec3L, 1600, 2400,
+    { ar: 'تنفيذ حمام السباحة', en: 'Pool construction' },
+    { ar: 'حمام سباحة أثناء العزل والتبليط', en: 'Pool during waterproofing and tiling' }),
+  stexec4: photo('stage-exec-4', 'ai-generated', 'execution', stexec4S, stexec4L, 1600, 2400,
+    { ar: 'تمديد شبكات الري والزراعة', en: 'Irrigation & planting works' },
+    { ar: 'مواسير ري في خنادق وزراعة نخيل جديد', en: 'Irrigation pipes in trenches and new palms being planted' }),
 };
 
 /** Opening specialties: four rotating panels, each crossfading through its photo set. */
@@ -183,8 +213,7 @@ export const openingSpecialties = [
 
 /** Stage examples, not a claimed before/after sequence of one verified project. */
 export const workStages = [
-  { id: 'initial', photos: [workPhotography.initial] },
-  { id: 'execution', photos: [workPhotography.structure, workPhotography.facade] },
-  { id: 'finished', photos: [workPhotography.hero, workPhotography.staircase, workPhotography.entrance, workPhotography.kitchen, workPhotography.stone] },
+  { id: 'initial', photos: [workPhotography.initial, workPhotography.stinit2, workPhotography.stinit3, workPhotography.stinit4] },
+  { id: 'execution', photos: [workPhotography.structure, workPhotography.facade, workPhotography.stexec2, workPhotography.stexec3, workPhotography.stexec4] },
+  { id: 'finished', photos: [workPhotography.hero, workPhotography.living, workPhotography.wardrobe, workPhotography.staircase, workPhotography.entrance, workPhotography.kitchen, workPhotography.stone, workPhotography.finish1, workPhotography.finish2, workPhotography.pool1, workPhotography.pool3, workPhotography.land1, workPhotography.land2, workPhotography.sports2] },
 ] as const;
-
