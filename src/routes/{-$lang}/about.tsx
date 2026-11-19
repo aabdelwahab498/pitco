@@ -5,7 +5,7 @@ import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
 import { ArrowLeft } from "lucide-react";
 import { images } from "@/content/images";
-import { CtaBand, IllustrativeBadge, PageHero, Reveal, SectionHeading } from "@/components/site/primitives";
+import { CtaBand, PageHero, Reveal, SectionHeading } from "@/components/site/primitives";
 import { ProjectRow } from "@/components/site/projects";
 
 export const Route = createFileRoute("/{-$lang}/about")({
@@ -80,7 +80,6 @@ function About() {
               <Link key={s.slug} to="/services/$slug" params={{ slug: s.slug }} className="group">
                 <div className="relative aspect-[3/4] overflow-hidden rounded-sm">
                   <img src={images[s.image]} alt={`${t.common.illustrative} — ${s.title}`} loading="lazy" width={1280} height={960} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                  <IllustrativeBadge />
                 </div>
                 <h3 className="mt-4 flex items-center justify-between text-lg font-bold text-charcoal group-hover:text-forest">{s.title}<ArrowLeft className="size-4 ltr:-scale-x-100" aria-hidden /></h3>
               </Link>

@@ -6,7 +6,7 @@ import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
 import { images } from "@/content/images";
-import { ArrowLink, CtaBand, IllustrativeBadge, Label, Reveal } from "@/components/site/primitives";
+import { ArrowLink, CtaBand, Label, Reveal } from "@/components/site/primitives";
 import { workPhotography, type WorkPhoto } from "@/content/photography";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/site/projects";
@@ -160,7 +160,7 @@ function Expertise() {
         </div>
         <div className="hidden md:col-span-4 md:block">
           <div key={cur.slug} className="animate-wipe relative aspect-[3/4] overflow-hidden bg-muted">
-            {cur.slug === "contracting-finishing" ? <WorkImage photo={workPhotography.staircase} className="animate-settle" /> : <><img src={images[cur.image]} alt={t.home.illustrativeImage(cur.title)} className="animate-settle size-full object-cover" /><IllustrativeBadge /></>}
+            {cur.slug === "contracting-finishing" ? <WorkImage photo={workPhotography.staircase} className="animate-settle" /> : <img src={images[cur.image]} alt={t.home.illustrativeImage(cur.title)} className="animate-settle size-full object-cover" />}
           </div>
         </div>
       </div>

@@ -4,7 +4,7 @@ import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { images } from "@/content/images";
-import { btn, CtaBand, IllustrativeBadge, PageHero, Reveal } from "@/components/site/primitives";
+import { btn, CtaBand, PageHero, Reveal } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/{-$lang}/services/")({
@@ -42,7 +42,6 @@ function Services() {
             <Reveal key={s.slug} className="grid items-center gap-10 md:grid-cols-12">
               <div className={cn("relative aspect-[4/3] overflow-hidden rounded-sm md:col-span-7", i % 2 && "md:order-2")}>
                 <img src={images[s.image]} alt={`${t.common.illustrative} — ${s.title}`} loading="lazy" width={1280} height={960} className="size-full object-cover" />
-                <IllustrativeBadge />
               </div>
               <div className={cn("md:col-span-5", i % 2 ? "md:order-1" : "")}>
                 <p className="latin text-sm text-leaf">0{i + 1}</p>

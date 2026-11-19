@@ -3,7 +3,7 @@ import { getContent, useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
 import { images } from "@/content/images";
-import { ArrowLink, Breadcrumbs, CtaBand, IllustrativeBadge, Label, WhatsAppLink, btn } from "@/components/site/primitives";
+import { ArrowLink, Breadcrumbs, CtaBand, Label, WhatsAppLink, btn } from "@/components/site/primitives";
 import { ImageGallery, ProjectRow } from "@/components/site/projects";
 
 export const Route = createFileRoute("/{-$lang}/projects/$slug")({
@@ -74,7 +74,6 @@ function ProjectPage() {
         <div className="md:col-span-8">
           <div className="animate-wipe relative aspect-[4/5] overflow-hidden bg-muted md:aspect-[4/3]">
             <img src={images[p.image]} alt={t.projects.projectImage(p.name)} width={1600} height={1200} className="animate-settle size-full object-cover" />
-            <IllustrativeBadge />
           </div>
           <div className="mt-8">
             <ImageGallery items={p.gallery} title={p.name} />

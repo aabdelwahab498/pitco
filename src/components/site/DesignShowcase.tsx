@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useContent } from "@/content";
 import { useT } from "@/i18n";
-import { IllustrativeBadge, Label } from "./primitives";
+import { Label } from "./primitives";
 
 export function DesignShowcase() {
   const t = useT();
@@ -40,7 +40,6 @@ export function DesignShowcase() {
           {first && (
             <figure className="hover-crop relative overflow-hidden md:col-span-7 md:row-span-2">
               <img src={first.src} alt={first.title} className="h-full min-h-[22rem] w-full object-cover" loading="lazy" />
-              <IllustrativeBadge />
               <figcaption className="absolute inset-x-0 bottom-0 bg-charcoal/60 p-6 text-on-image">
                 <p className="text-2xl font-bold">{first.title}</p>
                 <p className="mt-1 opacity-80">{first.caption}</p>
@@ -51,7 +50,6 @@ export function DesignShowcase() {
             <figure key={it.src} className="md:col-span-5">
               <div className="hover-crop relative aspect-[16/10] overflow-hidden">
                 <img src={it.src} alt={it.title} className="h-full w-full object-cover" loading="lazy" />
-                <IllustrativeBadge />
               </div>
               <figcaption className="mt-4 flex items-baseline justify-between gap-4 border-t border-foreground/15 pt-3">
                 <span className="text-lg font-semibold">{it.title}</span>

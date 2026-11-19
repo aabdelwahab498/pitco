@@ -5,7 +5,7 @@ import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useContent, type Project } from "@/content";
 import { images, type ImageKey } from "@/content/images";
-import { IllustrativeBadge, Reveal } from "./primitives";
+import { Reveal } from "./primitives";
 import { cn } from "@/lib/utils";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -19,7 +19,6 @@ export function ProjectCard({ project, aspect = "aspect-[4/5]", n, className }: 
       <Link to="/projects/$slug" params={{ slug: project.slug }} className="block">
         <div className={cn("mask-reveal relative overflow-hidden bg-muted", aspect)}>
           <img src={images[project.image]} alt={t.projects.projectImage(project.name)} loading="lazy" width={1280} height={1600} className="size-full object-cover transition-transform duration-[1.4s] ease-out group-hover:scale-[1.04]" />
-          <IllustrativeBadge />
         </div>
         <div className="mt-4 flex items-start justify-between gap-4">
           <div>
@@ -75,7 +74,6 @@ export function ProjectIndex({ projects }: { projects: Project[] }) {
           <div className="sticky top-28">
             <div key={current.slug} className="animate-wipe relative aspect-[4/5] overflow-hidden bg-muted">
               <img src={images[current.image]} alt={t.projects.projectImage(current.name)} className="animate-settle size-full object-cover" />
-              <IllustrativeBadge />
             </div>
             <p className="mt-4 text-xs text-muted-foreground">{categoryLabel(current.category)}{current.areaM2 ? ` · ${formatArea(current.areaM2)}` : ""}</p>
           </div>
@@ -112,7 +110,6 @@ export function ImageGallery({ items, title }: { items: ImageKey[]; title: strin
               aria-label={t.projects.enlargeImage(i + 1)}
             >
               <img src={images[k]} alt={t.projects.galleryImage(i + 1, title)} loading="lazy" width={1280} height={960} className="size-full object-cover" />
-              <IllustrativeBadge />
               <span className="label-en absolute top-3 start-3 bg-background/85 px-1.5 text-charcoal/70">{String(i + 1).padStart(2, "0")}</span>
             </button>
           </Reveal>
@@ -124,7 +121,6 @@ export function ImageGallery({ items, title }: { items: ImageKey[]; title: strin
           {idx !== null && (
             <div className="relative">
               <img src={images[items[idx] ?? items[0]!]} alt={t.projects.lightboxImage(title)} className="max-h-[85vh] w-full object-contain" />
-              <IllustrativeBadge />
               <button type="button" onClick={() => setIdx(null)} className="absolute top-3 end-3 bg-on-image p-2 text-charcoal" aria-label={t.projects.close}><X className="size-5" /></button>
               {n > 1 && (
                 <>
