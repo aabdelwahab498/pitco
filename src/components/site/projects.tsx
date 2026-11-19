@@ -178,8 +178,8 @@ function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip
       </div>
       <div className={cn("md:col-span-5", flip && "md:order-1")}>
         <span className="label-en text-muted-foreground">{pad(n)} — {categoryLabel(project.category)}</span>
-        <div className="mt-4 flex items-center gap-4">
-          <h3 className="text-3xl font-extralight leading-snug text-charcoal md:text-4xl">{project.name}</h3>
+        <div className="mt-4 flex flex-wrap items-center gap-4">
+          <h3 className="min-w-0 text-3xl font-extralight leading-snug text-charcoal md:text-4xl">{project.name}</h3>
           {client?.logoUrl && (
             <span className={cn("flex h-14 w-20 shrink-0 items-center justify-center rounded-sm p-1.5", client.logoTone === "dark" ? "bg-deep" : "bg-on-image")} title={client.name}>
               <img src={client.logoUrl} alt={client.name} loading="lazy" className="max-h-full max-w-full object-contain" />
