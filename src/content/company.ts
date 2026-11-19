@@ -20,7 +20,7 @@ export const companyRecord = {
 
 export const statRecords = [
   { value: "1997", label: { ar: "عام التأسيس", en: "Founded" } },
-  { value: "+150", label: { ar: "مشروع بحسب بيانات الشركة", en: "Projects (company records)" } },
+  { value: "+800", label: { ar: "مشروع بحسب بيانات الشركة", en: "Projects (company records)" } },
   { value: "+28", label: { ar: "عامًا من الخبرة", en: "Years of experience" } },
   { value: "4", label: { ar: "تخصصات رئيسية", en: "Core disciplines" } },
 ];
