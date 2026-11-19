@@ -28,3 +28,7 @@
 - [x] Review the corrected archive, exclude exact duplicates and unmatched images, and optimize matching pairs.
 - [x] Replace generated stage examples with 11 supplied comparisons and matching bilingual descriptions.
 - [x] Verify all pairs, automatic playback, and phone/tablet/desktop layouts.
+
+# Natural opening photography
+- [x] Replace opening image rotations with curated photographs and keep suitable original client finishes.
+- [x] Verify all opening images, automatic rotation, and Arabic/English phone/tablet/desktop presentation.

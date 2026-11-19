@@ -1,3 +1,13 @@
+import naturalPoolS from '@/assets/photography/opening-pool-water-640.webp.asset.json';
+import naturalPoolL from '@/assets/photography/opening-pool-water-1600.webp.asset.json';
+import naturalDeckS from '@/assets/photography/opening-pool-deck-640.webp.asset.json';
+import naturalDeckL from '@/assets/photography/opening-pool-deck-1600.webp.asset.json';
+import naturalGardenS from '@/assets/photography/opening-garden-green-640.webp.asset.json';
+import naturalGardenL from '@/assets/photography/opening-garden-green-1600.webp.asset.json';
+import naturalCourtS from '@/assets/photography/opening-tennis-court-640.webp.asset.json';
+import naturalCourtL from '@/assets/photography/opening-tennis-court-1600.webp.asset.json';
+import naturalTurfS from '@/assets/photography/opening-stadium-grass-640.webp.asset.json';
+import naturalTurfL from '@/assets/photography/opening-stadium-grass-1600.webp.asset.json';
 import client0beforeS from '@/assets/photography/client-coastal-facade-before-640.webp.asset.json';
 import client0beforeL from '@/assets/photography/client-coastal-facade-before-1600.webp.asset.json';
 import client0afterS from '@/assets/photography/client-coastal-facade-after-640.webp.asset.json';
@@ -251,31 +261,50 @@ export const workPhotography = {
     { ar: 'سلم رخامي بدرابزين زجاجي وإضاءة مخفية أسفل الدرجات', en: 'Marble staircase with glass balustrade and concealed lighting beneath the steps' }),
 };
 
+/** Licensed photographs for discipline imagery, not attributed to PITCO projects. */
+const openingPhotography = {
+  pool: photo('opening-pool-water', 'https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7', 'exterior', naturalPoolS, naturalPoolL, 1600, 1067,
+    { ar: 'حمام سباحة وسط الزراعات', en: 'Pool surrounded by planting' },
+    { ar: 'حمام سباحة بمياه زرقاء ودكة خشبية وزراعات حول سور حجري', en: 'Blue swimming pool with a wooden deck and planting around a stone wall' }),
+  deck: photo('opening-pool-deck', 'https://images.unsplash.com/photo-1572331165267-854da2b10ccc', 'exterior', naturalDeckS, naturalDeckL, 1600, 1067,
+    { ar: 'المسبح ومنطقة الاستراحة', en: 'Pool & sun terrace' },
+    { ar: 'حمام سباحة مستطيل بسلم معدني وكراسي تشمس ومظلات وقت الغروب', en: 'Rectangular pool with a metal ladder, loungers and parasols at sunset' }),
+  garden: photo('opening-garden-green', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae', 'exterior', naturalGardenS, naturalGardenL, 1600, 1067,
+    { ar: 'ممرات الحديقة والزراعات', en: 'Garden paths & planting' },
+    { ar: 'ممر حديقة تحيط به شجيرات منسقة وورود متسلقة', en: 'Garden path bordered by clipped shrubs and climbing roses' }),
+  court: photo('opening-tennis-court', 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8', 'exterior', naturalCourtS, naturalCourtL, 1600, 1067,
+    { ar: 'أرضيات الملاعب الرياضية', en: 'Sports court surfaces' },
+    { ar: 'لقطة علوية لملعب تنس ترابي بخطوط بيضاء ولاعب أثناء اللعب', en: 'Overhead view of a clay tennis court with white markings and a player in action' }),
+  turf: photo('opening-stadium-grass', 'https://images.unsplash.com/photo-1459865264687-595d652de67e', 'exterior', naturalTurfS, naturalTurfL, 1600, 1067,
+    { ar: 'النجيل وتخطيط الملاعب', en: 'Turf & field markings' },
+    { ar: 'تفاصيل نجيل أخضر وخط تخطيط أبيض لأرضية ملعب', en: 'Close-up of green turf and a white field marking' }),
+};
+
 /** Opening specialties: four rotating panels, each crossfading through its photo set. */
 export const openingSpecialties = [
   {
     id: 'contracting',
     label: { ar: 'المقاولات العامة والتشطيبات', en: 'General Contracting & Finishing' },
     description: { ar: 'أعمال مقاولات متكاملة وتشطيبات داخلية وخارجية تُنفَّذ بعناية بالتفاصيل.', en: 'Complete contracting works and interior/exterior finishes executed with attention to detail.' },
-    photos: [workPhotography.hero, workPhotography.living, workPhotography.wardrobe, workPhotography.kitchen, workPhotography.stone, workPhotography.entrance, workPhotography.finish1, workPhotography.finish2, workPhotography.finish3, workPhotography.doorEntrance, workPhotography.marbleStair, workPhotography.glassStair],
+    photos: [workPhotography.doorEntrance, workPhotography.marbleStair, workPhotography.hero, workPhotography.stone, workPhotography.kitchen, workPhotography.glassStair],
   },
   {
     id: 'pools',
     label: { ar: 'حمامات السباحة', en: 'Swimming Pools' },
     description: { ar: 'تنفيذ وتشطيب حمامات السباحة وأنظمة الفلترة.', en: 'Pool construction, finishing and filtration systems.' },
-    photos: [workPhotography.poolVilla, workPhotography.pool1, workPhotography.pool2, workPhotography.pool3, workPhotography.pool4],
+    photos: [openingPhotography.pool, openingPhotography.deck],
   },
   {
     id: 'landscape',
     label: { ar: 'اللاندسكيب وشبكات الري', en: 'Landscape & Irrigation' },
     description: { ar: 'تنسيق الحدائق والمساحات الخضراء وشبكات الري الحديثة.', en: 'Garden and green-area landscaping with modern irrigation networks.' },
-    photos: [workPhotography.gardenCorner, workPhotography.gardenPath, workPhotography.gardenLawn, workPhotography.land1, workPhotography.land2, workPhotography.land3],
+    photos: [openingPhotography.garden, workPhotography.gardenCorner, workPhotography.gardenPath],
   },
   {
     id: 'sports',
     label: { ar: 'الزراعات والملاعب الرياضية', en: 'Turfing & Sports Fields' },
     description: { ar: 'زراعة النجيل وتجهيز الملاعب الرياضية.', en: 'Turf planting and sports-field preparation.' },
-    photos: [workPhotography.sportsField, workPhotography.sports2, workPhotography.sports3, workPhotography.sports4],
+    photos: [openingPhotography.court, openingPhotography.turf],
   },
 ] as const;
 

@@ -35,7 +35,10 @@ export function OpeningShowcase() {
     const timer = window.setInterval(() => {
       if (document.hidden) return;
       panels.current.forEach((el, key) => prevRects.current.set(key, el.getBoundingClientRect()));
-      setOrder((current) => [...current.slice(1), current[0]!]);
+      setOrder((current) => {
+        const first = current[0];
+        return first === undefined ? current : [...current.slice(1), first];
+      });
       setPhotoTick((tick) => tick + 1);
     }, TICK_MS);
     return () => window.clearInterval(timer);
@@ -81,8 +84,10 @@ export function OpeningShowcase() {
       <div className="relative isolate overflow-hidden bg-muted">
         <div className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:gap-2">
         {order.map((specialtyIndex) => {
-          const specialty = openingSpecialties[specialtyIndex]!;
-          const photo = specialty.photos[photoTick % specialty.photos.length]!;
+          const specialty = openingSpecialties[specialtyIndex];
+          if (!specialty) return null;
+          const photo = specialty.photos[photoTick % specialty.photos.length];
+          if (!photo) return null;
           return (
             <figure
               key={specialty.id}
@@ -94,14 +99,14 @@ export function OpeningShowcase() {
                   key={item.id}
                   src={item.large}
                   srcSet={item.srcSet}
-                  sizes="(max-width: 768px) 50vw, 25vw"
+                  sizes="(max-width: 639px) 50vw, 25vw"
                   width={item.width}
                   height={item.height}
                   alt={item.alt[locale]}
                   loading={index === 0 && photoTick === 0 ? undefined : 'lazy'}
                   fetchPriority={specialtyIndex === 0 && index === 0 ? 'high' : 'auto'}
                   aria-hidden={item.id !== photo.id}
-                  className={`absolute inset-0 size-full object-cover saturate-[1.15] contrast-[1.05] transition-opacity duration-1000 ${item.id === photo.id ? 'opacity-100' : 'opacity-0'}`}
+                  className={`absolute inset-0 size-full object-cover transition-opacity duration-1000 ${item.id === photo.id ? 'opacity-100' : 'opacity-0'}`}
                 />
               ))}
               <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-overlay/85 via-overlay/40 to-transparent" />

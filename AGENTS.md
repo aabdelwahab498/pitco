@@ -41,5 +41,5 @@ use the editor.
 - Hidden admin entry is the Ctrl/⌘+Shift+A shortcut in `__root.tsx`; there is intentionally no visible admin link on public pages.
 - Homepage work photography is curated separately in `src/content/photography.ts` with responsive asset pointers and bilingual factual captions; unverified images never acquire project names or project-detail links.
 - Work-stage comparisons use client-supplied corresponding views grouped by visible discipline; the shared viewer automatically advances across every pair and respects reduced motion, without assigning unverified project names or provenance.
-- The homepage opens with the shared stage viewer in opening mode, with three typed adjacent real-photo panels using the centralized Logo and localized work labels, followed by the existing project exhibition; reuse comparison logic.
+- The homepage opening uses four typed rotating specialty panels with client photographs and licensed discipline imagery; keep image provenance in content and never attribute external imagery to a company project.
 - Public site-settings reads are scoped to the published company contact record (`id = 1`) and explicit contact-column grants for anonymous visitors; never store private data there, since the site's contact buttons read it publicly.
