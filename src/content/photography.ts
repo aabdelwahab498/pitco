@@ -4,10 +4,6 @@ import naturalDeckS from '@/assets/photography/opening-pool-deck-640.webp.asset.
 import naturalDeckL from '@/assets/photography/opening-pool-deck-1600.webp.asset.json';
 import naturalGardenS from '@/assets/photography/opening-garden-green-640.webp.asset.json';
 import naturalGardenL from '@/assets/photography/opening-garden-green-1600.webp.asset.json';
-import naturalCourtS from '@/assets/photography/opening-tennis-court-640.webp.asset.json';
-import naturalCourtL from '@/assets/photography/opening-tennis-court-1600.webp.asset.json';
-import naturalTurfS from '@/assets/photography/opening-stadium-grass-640.webp.asset.json';
-import naturalTurfL from '@/assets/photography/opening-stadium-grass-1600.webp.asset.json';
 import client0beforeS from '@/assets/photography/client-coastal-facade-before-640.webp.asset.json';
 import client0beforeL from '@/assets/photography/client-coastal-facade-before-1600.webp.asset.json';
 import client0afterS from '@/assets/photography/client-coastal-facade-after-640.webp.asset.json';
@@ -272,13 +268,17 @@ const openingPhotography = {
   garden: photo('opening-garden-green', 'https://images.unsplash.com/photo-1585320806297-9794b3e4eeae', 'exterior', naturalGardenS, naturalGardenL, 1600, 1067,
     { ar: 'ممرات الحديقة والزراعات', en: 'Garden paths & planting' },
     { ar: 'ممر حديقة تحيط به شجيرات منسقة وورود متسلقة', en: 'Garden path bordered by clipped shrubs and climbing roses' }),
-  court: photo('opening-tennis-court', 'https://images.unsplash.com/photo-1554068865-24cecd4e34b8', 'exterior', naturalCourtS, naturalCourtL, 1600, 1067,
-    { ar: 'أرضيات الملاعب الرياضية', en: 'Sports court surfaces' },
-    { ar: 'لقطة علوية لملعب تنس ترابي بخطوط بيضاء ولاعب أثناء اللعب', en: 'Overhead view of a clay tennis court with white markings and a player in action' }),
-  turf: photo('opening-stadium-grass', 'https://images.unsplash.com/photo-1459865264687-595d652de67e', 'exterior', naturalTurfS, naturalTurfL, 1600, 1067,
-    { ar: 'النجيل وتخطيط الملاعب', en: 'Turf & field markings' },
-    { ar: 'تفاصيل نجيل أخضر وخط تخطيط أبيض لأرضية ملعب', en: 'Close-up of green turf and a white field marking' }),
 };
+
+/** Client-supplied execution views emphasize construction rather than recreational use. */
+const openingSportsConstruction = [
+  photo('opening-stadium-construction', 'client-supplied', 'execution', client10beforeS, client10beforeL, 1376, 768,
+    { ar: 'تجهيز أرضية الملعب', en: 'Sports-field ground preparation' },
+    { ar: 'أرض ملعب تحت الإنشاء ومعدات أمام المدرجات', en: 'Pitch under construction with machinery in front of the stands' }),
+  photo('opening-court-construction', 'client-supplied', 'execution', client9beforeS, client9beforeL, 1376, 768,
+    { ar: 'أعمال تأسيس الملعب', en: 'Sports-court foundation works' },
+    { ar: 'أرض ملعب تحت التجهيز بقواعد ومحيط غير مكتمل', en: 'Court plot in preparation with unfinished foundations and perimeter' }),
+] as const;
 
 /** Opening specialties: four rotating panels, each crossfading through its photo set. */
 export const openingSpecialties = [
@@ -304,7 +304,7 @@ export const openingSpecialties = [
     id: 'sports',
     label: { ar: 'الزراعات والملاعب الرياضية', en: 'Turfing & Sports Fields' },
     description: { ar: 'زراعة النجيل وتجهيز الملاعب الرياضية.', en: 'Turf planting and sports-field preparation.' },
-    photos: [openingPhotography.court, openingPhotography.turf],
+    photos: openingSportsConstruction,
   },
 ] as const;
 

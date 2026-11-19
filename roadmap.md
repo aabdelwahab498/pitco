@@ -32,3 +32,7 @@
 # Natural opening photography
 - [x] Replace opening image rotations with curated photographs and keep suitable original client finishes.
 - [x] Verify all opening images, automatic rotation, and Arabic/English phone/tablet/desktop presentation.
+
+# Contracting-focused opening
+- [x] Replace recreational tennis and turf close-ups with supplied sports-site construction views.
+- [x] Verify the replacement images and rotation on phone, tablet, and desktop.
