@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 import { filterProjects, useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { CtaBand, Label, btn } from "@/components/site/primitives";
-import { ProjectGrid, ProjectIndex } from "@/components/site/projects";
+import { ProjectCatalog, ProjectIndex } from "@/components/site/projects";
 import { cn } from "@/lib/utils";
 import { ReferenceList } from "@/components/site/ReferenceList";
 
@@ -79,7 +79,7 @@ function Portfolio() {
             <span className="latin text-charcoal">{String(list.length).padStart(2, "0")}</span> {t.projects.displayed}
           </p>
           {list.length ? (
-            view === "gallery" ? <ProjectGrid key={cat + q} projects={list} numbered /> : <ProjectIndex key={cat + q} projects={list} />
+            view === "gallery" ? <ProjectCatalog key={cat + q} projects={list} /> : <ProjectIndex key={cat + q} projects={list} />
           ) : (
             <div className="border-y border-charcoal/10 py-24 text-center">
               <p className="text-xl font-light text-charcoal">{t.projects.empty}</p>

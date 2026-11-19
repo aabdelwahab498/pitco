@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { categoryScope } from "@/content/projects";
 import { LLink as Link } from "@/i18n/LLink";
 import { useT } from "@/i18n";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -134,5 +135,54 @@ export function ImageGallery({ items, title }: { items: ImageKey[]; title: strin
         </DialogContent>
       </Dialog>
     </>
+  );
+}
+
+/** Catalogue view: alternating image/detail spreads; each plate slides between its photos. */
+export function ProjectCatalog({ projects }: { projects: Project[] }) {
+  return <div className="space-y-24 md:space-y-36">{projects.map((p, i) => <CatalogSpread key={p.slug} project={p} n={i + 1} flip={i % 2 === 1} />)}</div>;
+}
+
+function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip: boolean }) {
+  const t = useT();
+  const { categoryLabel, formatArea, locale } = useContent();
+  const photos = Array.from(new Set([project.image, ...project.gallery]));
+  const [idx, setIdx] = useState(0);
+  useEffect(() => {
+    if (photos.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const id = window.setInterval(() => setIdx((v) => (v + 1) % photos.length), 4500 + (n % 3) * 700);
+    return () => window.clearInterval(id);
+  }, [photos.length, n]);
+  const scope = categoryScope[project.category][locale];
+    return (
+    <Reveal as="article" className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
+      <div className={cn("md:col-span-7", flip && "md:order-2")}>
+        <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+          <div className="flex h-full transition-transform duration-[1100ms] ease-[cubic-bezier(.7,0,.2,1)]" style={{ transform: `translateX(${(locale === "ar" ? 1 : -1) * idx * 100}%)` }}>
+            {photos.map((k) => <img key={k} src={images[k]} alt={t.projects.projectImage(project.name)} loading="lazy" className="size-full shrink-0 object-cover" />)}
+          </div>
+          {photos.length > 1 && (
+            <>
+              <div className="absolute inset-x-0 bottom-3 flex justify-center gap-1.5">
+                {photos.map((k, i) => <button key={k} type="button" aria-label={`${i + 1}`} onClick={() => setIdx(i)} className={cn("h-1 rounded-full bg-background/80 transition-all", i === idx ? "w-6" : "w-2 opacity-60")} />)}
+              </div>
+              <button type="button" aria-label={t.projects.previousImage} onClick={() => setIdx((v) => (v - 1 + photos.length) % photos.length)} className="absolute top-1/2 start-3 -translate-y-1/2 bg-background/80 p-2 text-charcoal"><ChevronRight className="size-4 ltr:rotate-180" /></button>
+              <button type="button" aria-label={t.projects.nextImage} onClick={() => setIdx((v) => (v + 1) % photos.length)} className="absolute top-1/2 end-3 -translate-y-1/2 bg-background/80 p-2 text-charcoal"><ChevronLeft className="size-4 ltr:rotate-180" /></button>
+            </>
+          )}
+        </div>
+      </div>
+      <div className={cn("md:col-span-5", flip && "md:order-1")}>
+        <span className="label-en text-muted-foreground">{pad(n)} — {categoryLabel(project.category)}</span>
+        <h3 className="mt-4 text-3xl font-extralight leading-snug text-charcoal md:text-4xl">{project.name}</h3>
+        <p className="mt-5 leading-8 text-muted-foreground">{scope}</p>
+        <dl className="mt-8 divide-y divide-charcoal/10 border-y border-charcoal/10 text-sm">
+          {project.location && <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">{t.projects.location}</dt><dd className="text-charcoal">{project.location}</dd></div>}
+          {project.areaM2 ? ( <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">{t.projects.area}</dt><dd className="latin text-charcoal">{formatArea(project.areaM2)}</dd></div>) : null}
+          <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">{t.projects.sectorLabel}</dt><dd className="text-charcoal">{categoryLabel(project.category)}</dd></div>
+        </dl>
+        <Link to="/projects/$slug" params={{ slug: project.slug }} className="mt-8 inline-block text-sm text-charcoal underline underline-offset-8 hover:text-leaf">{t.projects.viewDetails}</Link>
+      </div>
+    </Reveal>
   );
 }
