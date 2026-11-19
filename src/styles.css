@@ -213,6 +213,15 @@
 }
 @utility no-scrollbar { scrollbar-width: none; &::-webkit-scrollbar { display: none; } }
 
+/* Clients: logos travel side by side in one continuous band. */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@utility animate-marquee { animation: marquee 48s linear infinite; }
+@utility animate-marquee-rev { animation: marquee 54s linear infinite reverse; }
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation: none !important; }
+  .marquee-row { overflow-x: auto; }
+}
+
 /* Logo intro */
 @utility bg-intro { background-color: #F7F8F4; }
 .intro-done .logo-intro { display: none; }

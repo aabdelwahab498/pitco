@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { CtaBand, PageHero, Reveal } from "@/components/site/primitives";
-import { ClientLogoGrid } from "@/components/site/ClientLogoGrid";
+import { ClientLogoMarquee } from "@/components/site/ClientLogoMarquee";
 
 export const Route = createFileRoute("/{-$lang}/clients")({
   head: ({ params }) => {
@@ -14,19 +14,14 @@ export const Route = createFileRoute("/{-$lang}/clients")({
 
 function Clients() {
   const t = useT();
-  const { clientGroups } = useContent();
+  const { clients } = useContent();
   return (
     <>
       <PageHero eyebrow={t.clients.label} title={t.clients.heroTitle} intro={t.clients.heroIntro} crumbs={[{ label: t.clients.label }]} />
-      <section className="py-24 md:py-32">
-        <div className="container-site space-y-16">
-          {clientGroups.map((g) => (
-            <Reveal key={g.title}>
-              <h2 className="mb-6 text-2xl font-bold text-forest">{g.title}</h2>
-              <ClientLogoGrid items={g.items} />
-            </Reveal>
-          ))}
-        </div>
+      <section className="py-20 md:py-28">
+        <Reveal>
+          <ClientLogoMarquee items={clients} />
+        </Reveal>
       </section>
       <CtaBand />
     </>

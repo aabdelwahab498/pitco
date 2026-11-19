@@ -7,7 +7,7 @@ import { useLocale, type Locale } from "@/i18n/locale";
 import { companyRecord, navLinkRecords, statRecords } from "./company";
 import { categories as categoryRecords, projectRecords, type ProjectCategory } from "./projects";
 import { serviceRecords } from "./services";
-import { clientGroupRecords } from "./clients";
+import { clientGroupRecords, clientRecords } from "./clients";
 import { agencies, showcaseRecords } from "./showcase";
 import type { ImageKey } from "./images";
 
@@ -55,6 +55,7 @@ function build(l: Locale) {
     title: g.title[l],
     items: g.items.map((c) => ({ ...c, name: l === "en" && c.latin ? c.latin : c.name })),
   }));
+  const clients = clientRecords.map((c) => ({ ...c, name: l === "en" && c.latin ? c.latin : c.name }));
   const showcase = showcaseRecords.map((g) => ({
     ...g, label: g.label[l], headline: g.headline[l],
     items: g.items.map((i) => ({ ...i, title: i.title[l], caption: i.caption[l] })),
@@ -67,7 +68,7 @@ function build(l: Locale) {
     const rest = projects.filter((x) => x.slug !== p.slug && x.category !== p.category);
     return [...same, ...rest].slice(0, n);
   };
-  return { locale: l, company, stats, navLinks, categories, categoryLabel, projects, services, clientGroups, showcase, agencies, getProject, getService, formatArea, relatedProjects };
+  return { locale: l, company, stats, navLinks, categories, categoryLabel, projects, services, clientGroups, clients, showcase, agencies, getProject, getService, formatArea, relatedProjects };
 }
 
 const cache: Partial<Record<Locale, ReturnType<typeof build>>> = {};

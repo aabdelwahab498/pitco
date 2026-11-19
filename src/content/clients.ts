@@ -16,7 +16,8 @@ import hydepark from "@/assets/clients/hyde-park-logo.webp.asset.json";
 import tmg from "@/assets/clients/tmg-rehab-logo.webp.asset.json";
 
 
-export type ClientGroupRecord = { title: Text; items: { name: string; latin?: string; logoUrl?: string; logoTone?: "dark" }[] };
+export type ClientRecord = { name: string; latin?: string; logoUrl?: string; logoTone?: "dark" };
+export type ClientGroupRecord = { title: Text; items: ClientRecord[] };
 
 export const clientGroupRecords: ClientGroupRecord[] = [
   {
@@ -54,3 +55,6 @@ export const clientGroupRecords: ClientGroupRecord[] = [
     ],
   },
 ];
+
+/** Flat list: the clients page shows every logo in one moving band, with no category divisions. */
+export const clientRecords: ClientRecord[] = clientGroupRecords.flatMap((g) => g.items);
