@@ -116,6 +116,12 @@ import finish2Small from '@/assets/photography/finish-2-640.webp.asset.json';
 import finish2Large from '@/assets/photography/finish-2-1600.webp.asset.json';
 import finish3Small from '@/assets/photography/finish-3-640.webp.asset.json';
 import finish3Large from '@/assets/photography/finish-3-1600.webp.asset.json';
+import doorEntranceS from '@/assets/photography/client-door-entrance-640.webp.asset.json';
+import doorEntranceL from '@/assets/photography/client-door-entrance-1200.webp.asset.json';
+import marbleStairS from '@/assets/photography/client-marble-stair-640.webp.asset.json';
+import marbleStairL from '@/assets/photography/client-marble-stair-1200.webp.asset.json';
+import glassStairS from '@/assets/photography/client-glass-stair-640.webp.asset.json';
+import glassStairL from '@/assets/photography/client-glass-stair-1200.webp.asset.json';
 
 type Bilingual = { ar: string; en: string };
 type PhotoAsset = { url: string };
@@ -234,6 +240,15 @@ export const workPhotography = {
   stsportsBefore: photo('stage-sports-before', 'ai-generated', 'execution', stsbS, stsbL, 1600, 2400,
     { ar: 'أرض الملعب قبل زراعة النجيل', en: 'Field plot before turfing' },
     { ar: 'أرض ملعب ممهدة قبل تركيب النجيل', en: 'Levelled field plot before turf installation' }),
+  doorEntrance: photo('client-door-entrance', 'client-supplied', 'exterior', doorEntranceS, doorEntranceL, 1200, 1600,
+    { ar: 'مدخل الفيلا والباب الرئيسي', en: 'Villa entrance & main door' },
+    { ar: 'مدخل فيلا بباب خشبي وكسوة خشبية وإضاءة جدارية وزراعات', en: 'Villa entrance with a wooden door, wood cladding, wall lights and planters' }),
+  marbleStair: photo('client-marble-stair', 'client-supplied', 'interior', marbleStairS, marbleStairL, 1200, 1600,
+    { ar: 'سلم رخام بدرابزين زجاجي', en: 'Marble staircase with glass railing' },
+    { ar: 'سلم رخامي بدرابزين زجاجي وإضاءة مخفية أسفل الدرجات بجوار صالة بأرضية رخام', en: 'Marble staircase with glass balustrade and concealed step lighting beside a marble-floored hall' }),
+  glassStair: photo('client-glass-stair', 'client-supplied', 'interior', glassStairS, glassStairL, 1200, 1600,
+    { ar: 'تفاصيل السلم والدرابزين', en: 'Staircase & railing details' },
+    { ar: 'سلم رخامي بدرابزين زجاجي وإضاءة مخفية أسفل الدرجات', en: 'Marble staircase with glass balustrade and concealed lighting beneath the steps' }),
 };
 
 /** Opening specialties: four rotating panels, each crossfading through its photo set. */
@@ -242,7 +257,7 @@ export const openingSpecialties = [
     id: 'contracting',
     label: { ar: 'المقاولات العامة والتشطيبات', en: 'General Contracting & Finishing' },
     description: { ar: 'أعمال مقاولات متكاملة وتشطيبات داخلية وخارجية تُنفَّذ بعناية بالتفاصيل.', en: 'Complete contracting works and interior/exterior finishes executed with attention to detail.' },
-    photos: [workPhotography.hero, workPhotography.living, workPhotography.wardrobe, workPhotography.kitchen, workPhotography.stone, workPhotography.entrance, workPhotography.finish1, workPhotography.finish2, workPhotography.finish3],
+    photos: [workPhotography.hero, workPhotography.living, workPhotography.wardrobe, workPhotography.kitchen, workPhotography.stone, workPhotography.entrance, workPhotography.finish1, workPhotography.finish2, workPhotography.finish3, workPhotography.doorEntrance, workPhotography.marbleStair, workPhotography.glassStair],
   },
   {
     id: 'pools',
