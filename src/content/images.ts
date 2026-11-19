@@ -1,6 +1,6 @@
 import hero from "@/assets/hero-resort.jpg";
 import contracting from "@/assets/service-contracting.jpg";
-import pools from "@/assets/service-pools.jpg";
+import poolsPtr from "@/assets/photography/pool-resort-1600.webp.asset.json";
 import landscape from "@/assets/service-landscape.jpg";
 import sports from "@/assets/service-sports.jpg";
 import industrial from "@/assets/project-industrial.jpg";
@@ -14,5 +14,5 @@ import sportsPadelPtr from "@/assets/photography/sports-3-1600.webp.asset.json";
 import hockeyPtr from "@/assets/photography/hockey-pitch.webp.asset.json";
 
 /** All images are illustrative placeholders until real PITCO photography is supplied. */
-export const images = { hero, contracting, pools, landscape, sports, industrial, institutional, villa, aerial, material, sportsNight: sportsNightPtr.url, sportsClub: sportsClubPtr.url, sportsPadel: sportsPadelPtr.url, hockey: hockeyPtr.url };
+export const images = { hero, contracting, pools: poolsPtr.url, landscape, sports, industrial, institutional, villa, aerial, material, sportsNight: sportsNightPtr.url, sportsClub: sportsClubPtr.url, sportsPadel: sportsPadelPtr.url, hockey: hockeyPtr.url };
 export type ImageKey = keyof typeof images;
