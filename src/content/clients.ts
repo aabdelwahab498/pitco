@@ -58,3 +58,22 @@ export const clientGroupRecords: ClientGroupRecord[] = [
 
 /** Flat list: the clients page shows every logo in one moving band, with no category divisions. */
 export const clientRecords: ClientRecord[] = clientGroupRecords.flatMap((g) => g.items);
+
+const byName = (name: string) => clientRecords.find((c) => c.name === name)!;
+
+/** Client logo per project slug, shown next to the project name in the works catalogue. Projects whose client is not among the organizations above have no entry. */
+export const projectClientLogos: Record<string, ClientRecord> = {
+  "reef-oasis": byName("ريف أويسيس"),
+  "golf-sinai": byName("جولف سيناء"),
+  "cairo-stadium": byName("استاد القاهرة الدولي"),
+  "alexandria-stadium": byName("استاد الإسكندرية"),
+  "zamalek-club": byName("نادي الزمالك"),
+  "smouha-hockey": byName("نادي سموحة"),
+  "rehab-zone-2": byName("مدينة الرحاب"),
+  "ezz-steel": byName("حديد العز"),
+  "egyptian-fertilizers": byName("المصرية للأسمدة"),
+  "cairo-airport": byName("مطار القاهرة الدولي"),
+  "foreign-affairs-maspero": byName("وزارة الخارجية"),
+  "galala-university": byName("جامعة الجلالة"),
+  "hyde-park-villas": byName("هايد بارك"),
+};

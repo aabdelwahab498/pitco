@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { categoryScope } from "@/content/projects";
+import { projectClientLogos } from "@/content/clients";
 import { LLink as Link } from "@/i18n/LLink";
 import { useT } from "@/i18n";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
@@ -154,6 +155,7 @@ function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip
     return () => window.clearInterval(id);
   }, [photos.length, n]);
   const scope = categoryScope[project.category][locale];
+  const client = projectClientLogos[project.slug];
     return (
     <Reveal as="article" className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
       <div className={cn("md:col-span-7", flip && "md:order-2")}>
@@ -174,7 +176,14 @@ function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip
       </div>
       <div className={cn("md:col-span-5", flip && "md:order-1")}>
         <span className="label-en text-muted-foreground">{pad(n)} — {categoryLabel(project.category)}</span>
-        <h3 className="mt-4 text-3xl font-extralight leading-snug text-charcoal md:text-4xl">{project.name}</h3>
+        <div className="mt-4 flex items-center gap-4">
+          <h3 className="text-3xl font-extralight leading-snug text-charcoal md:text-4xl">{project.name}</h3>
+          {client?.logoUrl && (
+            <span className={cn("flex h-14 w-20 shrink-0 items-center justify-center rounded-sm p-1.5", client.logoTone === "dark" ? "bg-deep" : "bg-on-image")} title={client.name}>
+              <img src={client.logoUrl} alt={client.name} loading="lazy" className="max-h-full max-w-full object-contain" />
+            </span>
+          )}
+        </div>
         <p className="mt-5 leading-8 text-muted-foreground">{scope}</p>
         <dl className="mt-8 divide-y divide-charcoal/10 border-y border-charcoal/10 text-sm">
           {project.location && <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">{t.projects.location}</dt><dd className="text-charcoal">{project.location}</dd></div>}
