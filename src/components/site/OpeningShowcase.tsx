@@ -109,7 +109,6 @@ export function OpeningShowcase() {
                 <span className="latin mb-1 block text-[11px] text-on-image/70 md:mb-2 md:text-xs">0{specialtyIndex + 1}</span>
                 <span className="block text-xs leading-6 md:text-lg md:leading-8">{specialty.label[locale]}</span>
                 <span className="mt-1 hidden text-[11px] leading-5 text-on-image/75 md:block">{specialty.description[locale]}</span>
-                {specialty.illustrative && <span className="mt-2 inline-block rounded-full border border-on-image/40 px-2 py-0.5 text-[10px] text-on-image/80">{t.common.illustrative}</span>}
               </figcaption>
             </figure>
           );

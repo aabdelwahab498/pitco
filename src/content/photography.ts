@@ -28,6 +28,32 @@ import poolVillaSmall from '@/assets/photography/pool-villa-640.webp.asset.json'
 import poolVillaLarge from '@/assets/photography/pool-villa-1600.webp.asset.json';
 import sportsFieldSmall from '@/assets/photography/sports-field-640.webp.asset.json';
 import sportsFieldLarge from '@/assets/photography/sports-field-1600.webp.asset.json';
+import pool1Small from '@/assets/photography/pool-1-640.webp.asset.json';
+import pool1Large from '@/assets/photography/pool-1-1600.webp.asset.json';
+import pool2Small from '@/assets/photography/pool-2-640.webp.asset.json';
+import pool2Large from '@/assets/photography/pool-2-1600.webp.asset.json';
+import pool3Small from '@/assets/photography/pool-3-640.webp.asset.json';
+import pool3Large from '@/assets/photography/pool-3-1600.webp.asset.json';
+import pool4Small from '@/assets/photography/pool-4-640.webp.asset.json';
+import pool4Large from '@/assets/photography/pool-4-1600.webp.asset.json';
+import sports2Small from '@/assets/photography/sports-2-640.webp.asset.json';
+import sports2Large from '@/assets/photography/sports-2-1600.webp.asset.json';
+import sports3Small from '@/assets/photography/sports-3-640.webp.asset.json';
+import sports3Large from '@/assets/photography/sports-3-1600.webp.asset.json';
+import sports4Small from '@/assets/photography/sports-4-640.webp.asset.json';
+import sports4Large from '@/assets/photography/sports-4-1600.webp.asset.json';
+import land1Small from '@/assets/photography/land-1-640.webp.asset.json';
+import land1Large from '@/assets/photography/land-1-1600.webp.asset.json';
+import land2Small from '@/assets/photography/land-2-640.webp.asset.json';
+import land2Large from '@/assets/photography/land-2-1600.webp.asset.json';
+import land3Small from '@/assets/photography/land-3-640.webp.asset.json';
+import land3Large from '@/assets/photography/land-3-1600.webp.asset.json';
+import finish1Small from '@/assets/photography/finish-1-640.webp.asset.json';
+import finish1Large from '@/assets/photography/finish-1-1600.webp.asset.json';
+import finish2Small from '@/assets/photography/finish-2-640.webp.asset.json';
+import finish2Large from '@/assets/photography/finish-2-1600.webp.asset.json';
+import finish3Small from '@/assets/photography/finish-3-640.webp.asset.json';
+import finish3Large from '@/assets/photography/finish-3-1600.webp.asset.json';
 
 type Bilingual = { ar: string; en: string };
 type PhotoAsset = { url: string };
@@ -86,37 +112,72 @@ export const workPhotography = {
   sportsField: photo('sports-field', 'ai-generated', 'exterior', sportsFieldSmall, sportsFieldLarge, 1600, 2133,
     { ar: 'الملاعب الرياضية', en: 'Sports fields' },
     { ar: 'صورة توضيحية لملعب كرة قدم بنجيلة مخططة وقت الغروب', en: 'Illustrative image of a striped-turf soccer pitch at sunset' }),
+  pool1: photo('pool-1', 'ai-generated', 'exterior', pool1Small, pool1Large, 1600, 2400,
+    { ar: 'حمامات السباحة', en: 'Swimming pools' },
+    { ar: 'حمام سباحة بمياه فيروزية ودكة حجرية ونخيل وقت الغروب', en: 'Turquoise swimming pool with stone deck and palms at sunset' }),
+  pool2: photo('pool-2', 'ai-generated', 'exterior', pool2Small, pool2Large, 1600, 2400,
+    { ar: 'حمامات السباحة', en: 'Swimming pools' },
+    { ar: 'حمام سباحة بإضاءة تحت الماء وقت المساء', en: 'Swimming pool with underwater lighting in the evening' }),
+  pool3: photo('pool-3', 'ai-generated', 'exterior', pool3Small, pool3Large, 1600, 2400,
+    { ar: 'حمامات السباحة', en: 'Swimming pools' },
+    { ar: 'حمام سباحة بموزاييك أزرق ودكة خشبية وبرجولة', en: 'Blue mosaic pool with wooden deck and pergola' }),
+  pool4: photo('pool-4', 'ai-generated', 'exterior', pool4Small, pool4Large, 1600, 2400,
+    { ar: 'حمامات السباحة', en: 'Swimming pools' },
+    { ar: 'حمام سباحة بشلال صخري وسط حديقة بإضاءة مسائية', en: 'Pool with rock waterfall in an evening-lit garden' }),
+  sports2: photo('sports-2', 'ai-generated', 'exterior', sports2Small, sports2Large, 1600, 2400,
+    { ar: 'الملاعب الرياضية', en: 'Sports fields' },
+    { ar: 'ملعب كرة قدم بنجيلة مخططة تحت كشافات ليلية', en: 'Striped-turf football pitch under night floodlights' }),
+  sports3: photo('sports-3', 'ai-generated', 'exterior', sports3Small, sports3Large, 1600, 2400,
+    { ar: 'الملاعب الرياضية', en: 'Sports fields' },
+    { ar: 'ملعب بادل بنجيلة صناعية وحوائط زجاجية', en: 'Padel court with artificial turf and glass walls' }),
+  sports4: photo('sports-4', 'ai-generated', 'exterior', sports4Small, sports4Large, 1600, 2400,
+    { ar: 'الملاعب الرياضية', en: 'Sports fields' },
+    { ar: 'ملعب كرة بنجيلة صناعية وكشافات وقت الغروب', en: 'Artificial-turf football field with floodlights at sunset' }),
+  land1: photo('land-1', 'ai-generated', 'exterior', land1Small, land1Large, 1600, 2400,
+    { ar: 'اللاندسكيب', en: 'Landscape' },
+    { ar: 'حديقة فيلا بنخيل وممر حجري وإضاءة أرضية مسائية', en: 'Villa garden with palms, stone walkway and evening ground lights' }),
+  land2: photo('land-2', 'ai-generated', 'exterior', land2Small, land2Large, 1600, 2400,
+    { ar: 'اللاندسكيب', en: 'Landscape' },
+    { ar: 'تنسيق حديقة بعنصر مائي وزراعات زينة وإضاءة دافئة', en: 'Garden design with a water feature, ornamental planting and warm lighting' }),
+  land3: photo('land-3', 'ai-generated', 'exterior', land3Small, land3Large, 1600, 2400,
+    { ar: 'شبكات الري', en: 'Irrigation' },
+    { ar: 'نجيلة خضراء مع رشاشات ري أوتوماتيكية وقت الشروق', en: 'Green lawn with automatic pop-up sprinklers at sunrise' }),
+  finish1: photo('finish-1', 'ai-generated', 'interior', finish1Small, finish1Large, 1600, 2400,
+    { ar: 'التشطيبات الداخلية', en: 'Interior finishes' },
+    { ar: 'حمام برخام بيج وشاور زجاجي وإضاءة مخفية دافئة', en: 'Beige marble bathroom with glass shower and warm concealed lighting' }),
+  finish2: photo('finish-2', 'ai-generated', 'interior', finish2Small, finish2Large, 1600, 2400,
+    { ar: 'التشطيبات الداخلية', en: 'Interior finishes' },
+    { ar: 'غرفة معيشة بسقف جبس بإضاءة مخفية وأرضية رخام', en: 'Living room with cove-lit gypsum ceiling and marble floor' }),
+  finish3: photo('finish-3', 'ai-generated', 'interior', finish3Small, finish3Large, 1600, 2400,
+    { ar: 'التشطيبات الداخلية', en: 'Interior finishes' },
+    { ar: 'مطبخ بخزائن خشب داكن وسطح رخام أبيض وإضاءة دافئة', en: 'Kitchen with dark wood cabinets, white marble worktop and warm lighting' }),
 };
 
-/** Opening specialties: four rotating panels. `illustrative` marks non-real photos that must carry the badge. */
+/** Opening specialties: four rotating panels, each crossfading through its photo set. */
 export const openingSpecialties = [
   {
     id: 'contracting',
     label: { ar: 'المقاولات العامة والتشطيبات', en: 'General Contracting & Finishing' },
     description: { ar: 'أعمال مقاولات متكاملة وتشطيبات داخلية وخارجية تُنفَّذ بعناية بالتفاصيل.', en: 'Complete contracting works and interior/exterior finishes executed with attention to detail.' },
-    photos: [workPhotography.hero, workPhotography.living, workPhotography.wardrobe, workPhotography.kitchen, workPhotography.stone, workPhotography.entrance],
-    illustrative: false,
+    photos: [workPhotography.hero, workPhotography.living, workPhotography.wardrobe, workPhotography.kitchen, workPhotography.stone, workPhotography.entrance, workPhotography.finish1, workPhotography.finish2, workPhotography.finish3],
   },
   {
     id: 'pools',
     label: { ar: 'حمامات السباحة', en: 'Swimming Pools' },
     description: { ar: 'تنفيذ وتشطيب حمامات السباحة وأنظمة الفلترة.', en: 'Pool construction, finishing and filtration systems.' },
-    photos: [workPhotography.poolVilla],
-    illustrative: true,
+    photos: [workPhotography.poolVilla, workPhotography.pool1, workPhotography.pool2, workPhotography.pool3, workPhotography.pool4],
   },
   {
     id: 'landscape',
     label: { ar: 'اللاندسكيب وشبكات الري', en: 'Landscape & Irrigation' },
     description: { ar: 'تنسيق الحدائق والمساحات الخضراء وشبكات الري الحديثة.', en: 'Garden and green-area landscaping with modern irrigation networks.' },
-    photos: [workPhotography.gardenCorner, workPhotography.gardenPath, workPhotography.gardenLawn],
-    illustrative: false,
+    photos: [workPhotography.gardenCorner, workPhotography.gardenPath, workPhotography.gardenLawn, workPhotography.land1, workPhotography.land2, workPhotography.land3],
   },
   {
     id: 'sports',
     label: { ar: 'الزراعات والملاعب الرياضية', en: 'Turfing & Sports Fields' },
     description: { ar: 'زراعة النجيل وتجهيز الملاعب الرياضية.', en: 'Turf planting and sports-field preparation.' },
-    photos: [workPhotography.sportsField],
-    illustrative: true,
+    photos: [workPhotography.sportsField, workPhotography.sports2, workPhotography.sports3, workPhotography.sports4],
   },
 ] as const;
 
