@@ -44,7 +44,7 @@ function Portfolio() {
         <div className="sticky top-0 z-30 bg-background/95 backdrop-blur">
           <div className="container-site border-b border-charcoal/10 py-4">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-              <div role="tablist" aria-label={t.projects.categoryFilter} className="no-scrollbar -mx-5 flex gap-6 overflow-x-auto px-5 lg:mx-0 lg:flex-wrap lg:gap-y-2 lg:px-0">
+              <div role="tablist" aria-label={t.projects.categoryFilter} className="no-scrollbar -mx-5 flex gap-6 overflow-x-auto px-5 md:-mx-10 md:px-10 lg:mx-0 lg:flex-wrap lg:gap-y-2 lg:px-0">
                 {categories.map((c) => {
                   const count = c.id === "all" ? projects.length : projects.filter((p) => p.category === c.id).length;
                   return (
