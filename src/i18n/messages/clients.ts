@@ -3,7 +3,7 @@ export const ar = {
   metaDescription: "جهات ومنشآت وردت ضمن سابقة أعمال بيتكو في الرياضة والصناعة والسياحة والتعليم.",
   label: "عملاؤنا",
   heroTitle: "جهات ومنشآت في سابقة أعمالنا",
-  heroIntro: "جهات وردت ضمن مشروعات بيتكو كما في بيانات الشركة. الشعارات منقولة من مصادر عامة، ولا يُقصد بها ادعاء شراكة أو تزكية.",
+  heroIntro: "احترافية العمل وثقة في التنفيذ بأعلى كفاءة. عملاؤنا خير شاهد على ذلك.",
 };
 
 export const en: typeof ar = {
@@ -11,5 +11,5 @@ export const en: typeof ar = {
   metaDescription: "Organizations and facilities listed in PITCO's project portfolio across sports, industry, tourism and education.",
   label: "Clients & Partners",
   heroTitle: "Organizations and facilities in our portfolio",
-  heroIntro: "Organizations listed in PITCO's project records. Logos are taken from public sources, and their inclusion does not imply a partnership or endorsement.",
+  heroIntro: "Professional work and confidence in delivery at the highest efficiency. Our clients are the best proof of that.",
 };
