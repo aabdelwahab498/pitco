@@ -6,9 +6,11 @@ const ar = getContent("ar").projects;
 const en = getContent("en").projects;
 
 describe("portfolio filters", () => {
-  it("returns all 21 projects for the 'all' category in both languages", () => {
-    expect(filterProjects(ar, "all", "")).toHaveLength(21);
-    expect(filterProjects(en, "all", "")).toHaveLength(21);
+  it("returns the 20 remaining projects without the removed Nubaria project in both languages", () => {
+    expect(filterProjects(ar, "all", "")).toHaveLength(20);
+    expect(filterProjects(en, "all", "")).toHaveLength(20);
+    expect(ar.some((project) => project.slug === 'nubaria-power')).toBe(false);
+    expect(en.some((project) => project.slug === 'nubaria-power')).toBe(false);
   });
   it("filters sports projects to the 4 listed", () => {
     expect(filterProjects(en, "sports", "")).toHaveLength(4);

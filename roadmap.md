@@ -23,3 +23,8 @@
 # Three-panel opening
 - [x] Replace the single opening photo with three adjacent portrait photo panels and factual work labels.
 - [x] Verify Arabic/English layouts and original photo loading across screen sizes.
+
+# Client-supplied before and after
+- [x] Review the corrected archive, exclude exact duplicates and unmatched images, and optimize matching pairs.
+- [x] Replace generated stage examples with 11 supplied comparisons and matching bilingual descriptions.
+- [x] Verify all pairs, automatic playback, and phone/tablet/desktop layouts.
