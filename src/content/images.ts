@@ -51,12 +51,12 @@ import golfCoursePtr from "@/assets/photography/golf-course-1600.webp.asset.json
 import resortAerialPtr from "@/assets/photography/client-coastal-facade-after-1600.webp.asset.json";
 import golfWidePtr from "@/assets/photography/client-garden-after-1376.webp.asset.json";
 import resortPoolPtr from "@/assets/photography/client-pool-after-1376.webp.asset.json";
-import villaPoolDuskPtr from "@/assets/photography/client-pool-before-1600.webp.asset.json";
+import villaPoolDuskPtr from "@/assets/photography/finished-villa-compound.webp.asset.json";
 import stadiumFullPtr from "@/assets/photography/client-stadium-after-1376.webp.asset.json";
-import stadiumFloodPtr from "@/assets/photography/client-stadium-before-1376.webp.asset.json";
+import stadiumFloodPtr from "@/assets/photography/client-side-facade-after-1600.webp.asset.json";
 import pitchBallPtr from "@/assets/photography/client-court-after-1376.webp.asset.json";
-import turfBallsPtr from "@/assets/photography/client-court-before-1376.webp.asset.json";
-import gardenRosesPtr from "@/assets/photography/client-garden-before-1376.webp.asset.json";
+import turfBallsPtr from "@/assets/photography/finished-stair-glass.webp.asset.json";
+import gardenRosesPtr from "@/assets/photography/finished-villa-garden.webp.asset.json";
 
 /** Project photography: one distinct photo set per project, no photo shared between projects. */
 export const images = { hero, contracting, pools: poolsPtr.url, landscape, sports, industrial, institutional, villa, aerial, material, sportsNight: sportsNightPtr.url, sportsClub: sportsClubPtr.url, sportsPadel: sportsPadelPtr.url, hockey: hockeyPtr.url, gardenCorner: gardenCornerPtr.url, gardenLawn: gardenLawnPtr.url, gardenPath: gardenPathPtr.url, land1: land1Ptr.url, land2: land2Ptr.url, land3: land3Ptr.url, pool1: pool1Ptr.url, pool2: pool2Ptr.url, pool3: pool3Ptr.url, pool4: pool4Ptr.url, poolVilla: poolVillaPtr.url, sportsField: sportsFieldPtr.url, finish1: finish1Ptr.url, finish2: finish2Ptr.url, finish3: finish3Ptr.url, glassStair: glassStairPtr.url, livingStair: livingStairPtr.url, wardrobe: wardrobePtr.url, stone: stonePtr.url, entrance: entrancePtr.url, facade: facadePtr.url, kitchen: kitchenPtr.url, stinit4: stinit4Ptr.url, stexec4: stexec4Ptr.url, stsportsBefore: stsportsBeforePtr.url, coastalGarden: coastalGardenPtr.url, artsGarden: artsGardenPtr.url, rehabZone: rehabZonePtr.url, rehabDusk: rehabDuskPtr.url, fertilizersGrounds: fertilizersGroundsPtr.url, airportForecourt: airportForecourtPtr.url, masperoFacade: masperoFacadePtr.url, galalaCampus: galalaCampusPtr.url, galalaLibrary: galalaLibraryPtr.url, northCoastVilla: northCoastVillaPtr.url, golfCourse: golfCoursePtr.url, resortAerial: resortAerialPtr.url, golfWide: golfWidePtr.url, resortPool: resortPoolPtr.url, villaPoolDusk: villaPoolDuskPtr.url, stadiumFull: stadiumFullPtr.url, stadiumFlood: stadiumFloodPtr.url, pitchBall: pitchBallPtr.url, turfBalls: turfBallsPtr.url, gardenRoses: gardenRosesPtr.url };
