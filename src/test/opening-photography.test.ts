@@ -7,12 +7,13 @@ describe('natural opening photography', () => {
     expect(photos.length).toBeGreaterThan(0);
     expect(photos.filter((photo) => photo.source === 'ai-generated')).toEqual([]);
   });
-  it('uses construction views instead of recreational tennis and green-turf photos in the sports opening', () => {
+  it('shows the finished stadium first in the sports opening, then the court preparation view', () => {
     const sports = openingSpecialties.find((specialty) => specialty.id === 'sports');
     expect(sports?.photos.map((photo) => photo.id)).toEqual([
-      'opening-stadium-construction',
+      'opening-stadium-finished',
       'opening-court-construction',
     ]);
-    expect(sports?.photos.every((photo) => photo.category === 'execution')).toBe(true);
+    expect(sports?.photos[0]?.category).toBe('exterior');
+    expect(sports?.photos[1]?.category).toBe('execution');
   });
 });

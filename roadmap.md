@@ -36,3 +36,6 @@
 # Contracting-focused opening
 - [x] Replace recreational tennis and turf close-ups with supplied sports-site construction views.
 - [x] Verify the replacement images and rotation on phone, tablet, and desktop.
+# Opening stadium photo
+- [x] Swap the under-construction stadium view in the sports opening for the completed pitch photo.
+- [x] Verify Arabic/English panels on phone, tablet and desktop.

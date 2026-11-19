@@ -272,9 +272,9 @@ const openingPhotography = {
 
 /** Client-supplied execution views emphasize construction rather than recreational use. */
 const openingSportsConstruction = [
-  photo('opening-stadium-construction', 'client-supplied', 'execution', client10beforeS, client10beforeL, 1376, 768,
-    { ar: 'تجهيز أرضية الملعب', en: 'Sports-field ground preparation' },
-    { ar: 'أرض ملعب تحت الإنشاء ومعدات أمام المدرجات', en: 'Pitch under construction with machinery in front of the stands' }),
+  photo('opening-stadium-finished', 'client-supplied', 'exterior', client10afterS, client10afterL, 1376, 768,
+    { ar: 'الملعب بعد التنفيذ', en: 'Stadium after completion' },
+    { ar: 'ملعب مكتمل بنجيل أخضر وخطوط بيضاء ومدرجات محيطة', en: 'Completed pitch with green turf, white markings and surrounding stands' }),
   photo('opening-court-construction', 'client-supplied', 'execution', client9beforeS, client9beforeL, 1376, 768,
     { ar: 'أعمال تأسيس الملعب', en: 'Sports-court foundation works' },
     { ar: 'أرض ملعب تحت التجهيز بقواعد ومحيط غير مكتمل', en: 'Court plot in preparation with unfinished foundations and perimeter' }),
