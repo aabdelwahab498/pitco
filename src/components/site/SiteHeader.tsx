@@ -57,7 +57,7 @@ export function SiteHeader() {
             </ul>
           </nav>
           <div className="flex items-center gap-4 sm:gap-6">
-            <LanguageSwitch className="hidden lg:flex" />
+            <LanguageSwitch className="flex" />
             <ThemeToggle />
             <LLink to="/request-quote" className="hidden text-[13px] text-charcoal underline decoration-charcoal/30 underline-offset-8 hover:decoration-charcoal sm:inline">
               {t.common.requestQuote}

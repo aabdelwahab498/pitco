@@ -61,7 +61,7 @@ export const workStages = [
 ] as const;
 
 export const openingPhotography = [
-  { photo: workPhotography.structure, label: { ar: 'أعمال التنفيذ', en: 'Construction' } },
-  { photo: workPhotography.staircase, label: { ar: 'التشطيبات الداخلية', en: 'Interior Finishes' } },
-  { photo: workPhotography.facade, label: { ar: 'أعمال الواجهات', en: 'Facade Work' } },
+  { photo: workPhotography.hero, label: { ar: 'السلالم والتفاصيل', en: 'Staircases & Details' } },
+  { photo: workPhotography.kitchen, label: { ar: 'التشطيبات الداخلية', en: 'Interior Finishes' } },
+  { photo: workPhotography.stone, label: { ar: 'الحجر والإضاءة', en: 'Stone & Light' } },
 ] as const;

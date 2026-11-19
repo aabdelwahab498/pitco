@@ -19,7 +19,7 @@ import { WhatsAppCTA } from "@/components/site/WhatsAppCTA";
 import { AssistantChat } from "@/components/site/AssistantChat";
 import { btn } from "@/components/site/primitives";
 import { LLink } from "@/i18n/LLink";
-import { dirOf, LOCALE_KEY, localeFromPath, stripLocale, useT, withLocale } from "@/i18n";
+import { dirOf, LOCALE_KEY, localeFromPath, useT } from "@/i18n";
 import { useNavigate } from "@tanstack/react-router";
 import { LogoIntro, introBootScript } from "@/components/site/LogoIntro";
 
@@ -137,7 +137,6 @@ function useAdminShortcut() {
 
 /** First load of a session: send a returning English visitor from an Arabic URL to the English equivalent. */
 function useRememberedLocale() {
-  const navigate = useNavigate();
   const loc = useRouterState({ select: (s) => s.location });
   useEffect(() => {
     try {
@@ -145,7 +144,7 @@ function useRememberedLocale() {
       sessionStorage.setItem("pitco-locale-checked", "1");
       const current = localeFromPath(loc.pathname);
       if (current === "ar") {
-        if (localStorage.getItem(LOCALE_KEY) === "en") void navigate({ href: withLocale("en", stripLocale(loc.pathname)) + loc.searchStr, replace: true });
+        // Arabic is the default for every page; no automatic redirect to English.
       } else localStorage.setItem(LOCALE_KEY, current);
     } catch { /* storage unavailable */ }
     // eslint-disable-next-line react-hooks/exhaustive-deps

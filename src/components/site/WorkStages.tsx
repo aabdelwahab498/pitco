@@ -57,12 +57,12 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
       {opening && <div className="relative isolate h-[520px] overflow-hidden bg-muted md:h-[560px]">
         <div className="absolute inset-0 grid grid-cols-3 gap-1 md:gap-2">
           {openingPhotography.map(({ photo, label }, index) => <figure key={photo.id} className="group relative min-w-0 overflow-hidden">
-            <img src={photo.large} srcSet={photo.srcSet} sizes="33vw" width={photo.width} height={photo.height} alt={photo.alt[locale]} fetchPriority={index === 1 ? 'high' : 'auto'} className="size-full object-cover transition-transform duration-1000 motion-safe:group-hover:scale-105" />
-            <div className="hero-overlay absolute inset-0" />
+            <img src={photo.large} srcSet={photo.srcSet} sizes="33vw" width={photo.width} height={photo.height} alt={photo.alt[locale]} fetchPriority={index === 1 ? 'high' : 'auto'} className="size-full object-cover transition-transform duration-1000 saturate-[1.15] contrast-[1.05] motion-safe:group-hover:scale-105" />
+            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-overlay/80 to-transparent" />
             <figcaption className="absolute inset-x-0 bottom-5 px-2 text-center text-xs leading-6 text-on-image md:bottom-8 md:px-6 md:text-lg"><span className="latin mb-2 block text-xs text-on-image/70">0{index + 1}</span>{label[locale]}</figcaption>
           </figure>)}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-3/4 bg-overlay/50" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-3/4 bg-gradient-to-b from-overlay/70 via-overlay/30 to-transparent" />
         <div className="container-site relative py-7 text-on-image md:py-10">
           <div className="dark mb-5 w-fit"><Logo className="size-24 md:size-28" /></div>
           <h1 className="max-w-3xl text-3xl font-light leading-[1.6] md:text-4xl">{t.home.identityTitle}</h1>
