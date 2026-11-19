@@ -38,13 +38,13 @@ export function AssistantChat() {
     <>
       {!open && (
         <button onClick={() => setOpen(true)} aria-label={t.open}
-          className="fixed bottom-20 start-4 z-40 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg transition-transform hover:scale-105 md:bottom-6 md:start-6">
+          className="fixed bottom-20 start-4 z-40 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg transition-transform hover:scale-105 lg:bottom-6 lg:start-6">
           <Leaf className="size-5" aria-hidden /><span className="hidden sm:inline">{t.open}</span>
         </button>
       )}
       {open && (
         <section role="dialog" aria-label={t.title}
-          className="fixed inset-x-3 bottom-20 z-50 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl md:inset-x-auto md:bottom-6 md:start-6 md:h-[560px] md:w-[380px]">
+          className="fixed inset-x-3 bottom-20 z-50 flex max-h-[75vh] flex-col overflow-hidden rounded-2xl border border-border bg-card text-card-foreground shadow-2xl sm:inset-x-auto sm:start-6 sm:w-[380px] lg:bottom-6 lg:h-[560px]">
           <header className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
             <div className="flex min-w-0 items-center gap-2">
               <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary text-primary-foreground"><Leaf className="size-4" aria-hidden /></span>

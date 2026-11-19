@@ -75,11 +75,11 @@ export function OpeningShowcase() {
 
   return (
     <div ref={root}>
-      <div className="bg-primary text-primary-foreground md:hidden">
+      <div className="bg-primary text-primary-foreground lg:hidden">
         <div className="container-site py-7">{brand}</div>
       </div>
       <div className="relative isolate overflow-hidden bg-muted">
-        <div className="grid grid-cols-2 gap-1 md:grid-cols-4 md:gap-2">
+        <div className="grid grid-cols-2 gap-1 sm:grid-cols-4 lg:gap-2">
         {order.map((specialtyIndex) => {
           const specialty = openingSpecialties[specialtyIndex]!;
           const photo = specialty.photos[photoTick % specialty.photos.length]!;
@@ -87,7 +87,7 @@ export function OpeningShowcase() {
             <figure
               key={specialty.id}
               ref={(el) => { if (el) panels.current.set(specialty.id, el); else panels.current.delete(specialty.id); }}
-              className="group relative h-[300px] min-w-0 overflow-hidden md:h-[560px]"
+              className="group relative h-[300px] min-w-0 overflow-hidden sm:h-[380px] lg:h-[560px]"
             >
               {specialty.photos.map((item, index) => (
                 <img
@@ -114,8 +114,8 @@ export function OpeningShowcase() {
           );
         })}
         </div>
-        <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-2/3 bg-gradient-to-b from-overlay/75 via-overlay/35 to-transparent md:block" />
-        <div className="container-site pointer-events-none absolute inset-x-0 top-0 hidden py-7 text-on-image md:block md:py-10">{brand}</div>
+        <div className="pointer-events-none absolute inset-x-0 top-0 hidden h-2/3 bg-gradient-to-b from-overlay/75 via-overlay/35 to-transparent lg:block" />
+        <div className="container-site pointer-events-none absolute inset-x-0 top-0 hidden py-7 text-on-image lg:block lg:py-10">{brand}</div>
       </div>
     </div>
   );

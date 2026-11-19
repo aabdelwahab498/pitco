@@ -113,7 +113,7 @@ function RootComponent() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:bg-forest focus:p-3 focus:text-primary-foreground">{t.common.skipToContent}</a>
       <LogoIntro />
       <SiteHeader />
-      <main id="main" className="animate-pagein pb-16 md:pb-0">
+      <main id="main" className="animate-pagein pb-16 lg:pb-0">
         <Outlet />
       </main>
       <SiteFooter />
