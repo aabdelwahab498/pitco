@@ -39,7 +39,7 @@ export function AssistantChat() {
       {!open && (
         <button onClick={() => setOpen(true)} aria-label={t.open}
           className="fixed bottom-20 start-4 z-40 flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-medium text-primary-foreground shadow-lg transition-transform hover:scale-105 lg:bottom-6 lg:start-6">
-          <Leaf className="size-5" aria-hidden /><span className="hidden sm:inline">{t.open}</span>
+          <Leaf className="size-5" aria-hidden /><span>{t.open}</span>
         </button>
       )}
       {open && (
