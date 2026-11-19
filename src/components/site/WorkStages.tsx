@@ -38,7 +38,7 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
         <Label n="02">{t.home.stagesLabel}</Label>
         <h2 className="mt-5 max-w-3xl text-3xl leading-[1.6] font-light md:text-4xl">{t.home.stagesTitle}</h2>
         <p className="mt-4 text-xs leading-7 text-muted-foreground">{t.home.stagesNote}</p>
-        <div role="tablist" aria-label={t.home.stagesLabel} className="mt-9 grid grid-cols-2 border-b md:grid-cols-4 border-border">
+        <div role="tablist" aria-label={t.home.stagesLabel} className="mt-9 grid grid-cols-2 border-b md:grid-cols-5 border-border">
           {workStageGroups.map((item, index) => (
             <Button key={item.id} id={`stage-tab-${item.id}`} variant="ghost" role="tab" aria-selected={stage.groupId === item.id} aria-controls="stage-panel" onClick={() => { const first = workStages.findIndex((pair) => pair.groupId === item.id); if (first >= 0) setActive(first); }} className={cn('h-auto min-h-24 flex-col items-start justify-start gap-3 whitespace-normal border-b-2 px-2 py-4 text-start md:px-5', stage.groupId === item.id ? 'border-primary text-foreground' : 'border-transparent text-muted-foreground')}>
               <span className="latin text-xs">0{index + 1}</span>
