@@ -18,6 +18,16 @@ import livingSmall from '@/assets/photography/living-staircase-640.webp.asset.js
 import livingLarge from '@/assets/photography/living-staircase-1600.webp.asset.json';
 import wardrobeSmall from '@/assets/photography/wardrobe-joinery-640.webp.asset.json';
 import wardrobeLarge from '@/assets/photography/wardrobe-joinery-1600.webp.asset.json';
+import gardenCornerSmall from '@/assets/photography/garden-corner-640.webp.asset.json';
+import gardenCornerLarge from '@/assets/photography/garden-corner-1600.webp.asset.json';
+import gardenPathSmall from '@/assets/photography/garden-path-640.webp.asset.json';
+import gardenPathLarge from '@/assets/photography/garden-path-1600.webp.asset.json';
+import gardenLawnSmall from '@/assets/photography/garden-lawn-640.webp.asset.json';
+import gardenLawnLarge from '@/assets/photography/garden-lawn-1600.webp.asset.json';
+import poolVillaSmall from '@/assets/photography/pool-villa-640.webp.asset.json';
+import poolVillaLarge from '@/assets/photography/pool-villa-1600.webp.asset.json';
+import sportsFieldSmall from '@/assets/photography/sports-field-640.webp.asset.json';
+import sportsFieldLarge from '@/assets/photography/sports-field-1600.webp.asset.json';
 
 type Bilingual = { ar: string; en: string };
 type PhotoAsset = { url: string };
@@ -61,7 +71,54 @@ export const workPhotography = {
   wardrobe: photo('wardrobe-joinery', 'IMG_٢٠٢٤٠٦١٠_١٦٥٦٥٧.jpg', 'interior', wardrobeSmall, wardrobeLarge, 1600, 2133,
     { ar: 'الخزائن والنجارة', en: 'Wardrobes & joinery' },
     { ar: 'غرفة ملابس بخزائن خشبية وأبواب زجاجية برونزية وإضاءة مخفية', en: 'Dressing room with wooden wardrobes, bronze glass doors and concealed lighting' }),
+  gardenCorner: photo('garden-corner', 'IMG_٢٠٢٤٠٧٣١_١٩٥٥٢٩.jpg', 'exterior', gardenCornerSmall, gardenCornerLarge, 1600, 2133,
+    { ar: 'تنسيق الحدائق والإضاءة', en: 'Garden landscaping & lighting' },
+    { ar: 'ركن حديقة بنخيل وزراعات وإضاءة أرضية مسائية', en: 'Garden corner with palms, planting and evening ground lighting' }),
+  gardenPath: photo('garden-path', 'IMG_٢٠٢٤٠٧٣١_١٩٥٥٣٤.jpg', 'exterior', gardenPathSmall, gardenPathLarge, 1600, 2133,
+    { ar: 'ممرات الحديقة والنجيلة', en: 'Garden paths & lawn' },
+    { ar: 'ممر حديقة بجوار نجيلة وزراعات بإضاءة خارجية وقت الغروب', en: 'Garden path beside lawn and planting with outdoor lighting at dusk' }),
+  gardenLawn: photo('garden-lawn', 'IMG_٢٠٢٤٠٧٣١_١٩٥٥٢٦.jpg', 'exterior', gardenLawnSmall, gardenLawnLarge, 1600, 2133,
+    { ar: 'المساحات الخضراء', en: 'Green areas' },
+    { ar: 'مساحة خضراء منسقة حول مبنى بإضاءة حدائق', en: 'Landscaped green area around a building with garden lighting' }),
+  poolVilla: photo('pool-villa', 'فيلا-للبيع-في-الشيخ-زايد-مصر-1.jpg', 'exterior', poolVillaSmall, poolVillaLarge, 1600, 2133,
+    { ar: 'حمامات السباحة', en: 'Swimming pools' },
+    { ar: 'صورة توضيحية لحمام سباحة خارجي بجانب فيلا وحديقة', en: 'Illustrative image of an outdoor swimming pool beside a villa and garden' }),
+  sportsField: photo('sports-field', 'ai-generated', 'exterior', sportsFieldSmall, sportsFieldLarge, 1600, 2133,
+    { ar: 'الملاعب الرياضية', en: 'Sports fields' },
+    { ar: 'صورة توضيحية لملعب كرة قدم بنجيلة مخططة وقت الغروب', en: 'Illustrative image of a striped-turf soccer pitch at sunset' }),
 };
+
+/** Opening specialties: four rotating panels. `illustrative` marks non-real photos that must carry the badge. */
+export const openingSpecialties = [
+  {
+    id: 'contracting',
+    label: { ar: 'المقاولات العامة والتشطيبات', en: 'General Contracting & Finishing' },
+    description: { ar: 'أعمال مقاولات متكاملة وتشطيبات داخلية وخارجية تُنفَّذ بعناية بالتفاصيل.', en: 'Complete contracting works and interior/exterior finishes executed with attention to detail.' },
+    photos: [workPhotography.hero, workPhotography.living, workPhotography.wardrobe, workPhotography.kitchen, workPhotography.stone, workPhotography.entrance],
+    illustrative: false,
+  },
+  {
+    id: 'pools',
+    label: { ar: 'حمامات السباحة', en: 'Swimming Pools' },
+    description: { ar: 'تنفيذ وتشطيب حمامات السباحة وأنظمة الفلترة.', en: 'Pool construction, finishing and filtration systems.' },
+    photos: [workPhotography.poolVilla],
+    illustrative: true,
+  },
+  {
+    id: 'landscape',
+    label: { ar: 'اللاندسكيب وشبكات الري', en: 'Landscape & Irrigation' },
+    description: { ar: 'تنسيق الحدائق والمساحات الخضراء وشبكات الري الحديثة.', en: 'Garden and green-area landscaping with modern irrigation networks.' },
+    photos: [workPhotography.gardenCorner, workPhotography.gardenPath, workPhotography.gardenLawn],
+    illustrative: false,
+  },
+  {
+    id: 'sports',
+    label: { ar: 'الزراعات والملاعب الرياضية', en: 'Turfing & Sports Fields' },
+    description: { ar: 'زراعة النجيل وتجهيز الملاعب الرياضية.', en: 'Turf planting and sports-field preparation.' },
+    photos: [workPhotography.sportsField],
+    illustrative: true,
+  },
+] as const;
 
 /** Stage examples, not a claimed before/after sequence of one verified project. */
 export const workStages = [
@@ -70,8 +127,3 @@ export const workStages = [
   { id: 'finished', photos: [workPhotography.hero, workPhotography.staircase, workPhotography.entrance, workPhotography.kitchen, workPhotography.stone] },
 ] as const;
 
-export const openingPhotography = [
-  { photo: workPhotography.hero, label: { ar: 'السلالم والتفاصيل', en: 'Staircases & Details' } },
-  { photo: workPhotography.living, label: { ar: 'التشطيبات الداخلية', en: 'Interior Finishes' } },
-  { photo: workPhotography.wardrobe, label: { ar: 'الخزائن والنجارة', en: 'Wardrobes & Joinery' } },
-] as const;

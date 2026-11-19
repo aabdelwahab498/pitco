@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { workStages, openingPhotography } from '@/content/photography';
+import { workStages } from '@/content/photography';
 import { useContent } from '@/content';
 import { useT } from '@/i18n';
 import { Button } from '@/components/ui/button';
-import { Label, Logo } from './primitives';
+import { Label } from './primitives';
 import { cn } from '@/lib/utils';
 import { StageComparison } from './StageComparison';
-import { LLink } from '@/i18n/LLink';
-import { ArrowLink } from './primitives';
+import { OpeningShowcase } from './OpeningShowcase';
 
 export function WorkStages({ opening = false }: { opening?: boolean }) {
   const t = useT();
@@ -54,22 +53,7 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
   const after = active === 2 ? photo : nextStage.photos[0];
   return (
     <section ref={section} id="work-stages" className={cn('border-y border-border scroll-mt-24', opening ? 'pt-20 pb-12 md:pb-16' : 'py-16 md:py-24')}>
-      {opening && <div className="relative isolate h-[520px] overflow-hidden bg-muted md:h-[560px]">
-        <div className="absolute inset-0 grid grid-cols-3 gap-1 md:gap-2">
-          {openingPhotography.map(({ photo, label }, index) => <figure key={photo.id} className="group relative min-w-0 overflow-hidden">
-            <img src={photo.large} srcSet={photo.srcSet} sizes="33vw" width={photo.width} height={photo.height} alt={photo.alt[locale]} fetchPriority={index === 1 ? 'high' : 'auto'} className="size-full object-cover transition-transform duration-1000 saturate-[1.15] contrast-[1.05] motion-safe:group-hover:scale-105" />
-            <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-overlay/80 to-transparent" />
-            <figcaption className="absolute inset-x-0 bottom-5 px-2 text-center text-xs leading-6 text-on-image md:bottom-8 md:px-6 md:text-lg"><span className="latin mb-2 block text-xs text-on-image/70">0{index + 1}</span>{label[locale]}</figcaption>
-          </figure>)}
-        </div>
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-3/4 bg-gradient-to-b from-overlay/70 via-overlay/30 to-transparent" />
-        <div className="container-site relative py-7 text-on-image md:py-10">
-          <div className="dark mb-5 w-fit"><Logo className="size-24 md:size-28" /></div>
-          <h1 className="max-w-3xl text-3xl font-light leading-[1.6] md:text-4xl">{t.home.identityTitle}</h1>
-          <p className="mt-4 max-w-xl text-sm leading-8 text-on-image/85">{t.home.identityIntro}</p>
-          <div className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm"><LLink to="/request-quote"><ArrowLink light>{t.common.requestQuote}</ArrowLink></LLink><LLink to="/projects"><ArrowLink light>{t.home.exploreProjects}</ArrowLink></LLink><LLink to="/services"><ArrowLink light>{t.home.exploreServices}</ArrowLink></LLink></div>
-        </div>
-      </div>}
+      {opening && <OpeningShowcase />}
       <div className={cn('container-site', opening && 'pt-9 md:pt-12')}>
         <Label n="02">{t.home.stagesLabel}</Label>
         <h2 className="mt-5 max-w-3xl text-3xl leading-[1.6] font-light md:text-4xl">{t.home.stagesTitle}</h2>
