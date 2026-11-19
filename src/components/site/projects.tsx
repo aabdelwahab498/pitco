@@ -190,7 +190,6 @@ function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip
           {project.areaM2 ? ( <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">{t.projects.area}</dt><dd className="latin text-charcoal">{formatArea(project.areaM2)}</dd></div>) : null}
           <div className="flex justify-between gap-4 py-3"><dt className="text-muted-foreground">{t.projects.sectorLabel}</dt><dd className="text-charcoal">{categoryLabel(project.category)}</dd></div>
         </dl>
-        <Link to="/projects/$slug" params={{ slug: project.slug }} className="mt-8 inline-block text-sm text-charcoal underline underline-offset-8 hover:text-leaf">{t.projects.viewDetails}</Link>
       </div>
     </Reveal>
   );
