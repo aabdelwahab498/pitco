@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { categoryScope } from "@/content/projects";
+import { imageCaptions } from "@/content/image-captions";
 import { projectClientLogos } from "@/content/clients";
 import { LLink as Link } from "@/i18n/LLink";
 import { useT } from "@/i18n";
@@ -161,7 +162,7 @@ function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip
       <div className={cn("md:col-span-7", flip && "md:order-2")}>
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <div className="flex h-full transition-transform duration-[1100ms] ease-[cubic-bezier(.7,0,.2,1)]" style={{ transform: `translateX(${(locale === "ar" ? 1 : -1) * idx * 100}%)` }}>
-            {photos.map((k) => <img key={k} src={images[k]} alt={t.projects.projectImage(project.name)} loading="lazy" className="size-full shrink-0 object-cover" />)}
+            {photos.map((k) => <img key={k} src={images[k]} alt={imageCaptions[k][locale]} loading="lazy" className="size-full shrink-0 object-cover" />)}
           </div>
           {photos.length > 1 && (
             <>
@@ -173,6 +174,7 @@ function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip
             </>
           )}
         </div>
+        <p key={photos[idx]} aria-live="polite" className="animate-settle mt-3 text-sm leading-7 text-muted-foreground">{imageCaptions[photos[idx]!][locale]}</p>
       </div>
       <div className={cn("md:col-span-5", flip && "md:order-1")}>
         <span className="label-en text-muted-foreground">{pad(n)} — {categoryLabel(project.category)}</span>
