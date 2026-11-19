@@ -4,7 +4,7 @@ import type { WorkPhoto } from '@/content/photography';
 import { useContent } from '@/content';
 import { useT } from '@/i18n';
 
-export function StageComparison({ before, after, beforeLabel, afterLabel, playing, visible, onManual }: { before: WorkPhoto; after: WorkPhoto; beforeLabel: string; afterLabel: string; playing: boolean; visible: boolean; onManual: () => void }) {
+export function StageComparison({ before, after, beforeLabel, afterLabel, playing, visible, onManual }: { before: WorkPhoto; after: WorkPhoto; beforeLabel: string; afterLabel: string; playing: boolean; visible: boolean; onManual?: () => void }) {
   const { locale } = useContent();
   const t = useT();
   const [position, setPosition] = useState(0);
@@ -31,6 +31,6 @@ export function StageComparison({ before, after, beforeLabel, afterLabel, playin
     <div className="pointer-events-none absolute inset-y-0 w-0.5 bg-on-image" style={{ left: `${position}%` }}>
       <span className="absolute top-1/2 flex size-10 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-on-image bg-overlay text-on-image"><ChevronsLeftRight className="size-5" /></span>
     </div>
-    <input type="range" min={0} max={100} step={1} value={position} aria-label={t.home.compareStages} onChange={(event) => { onManual(); setPosition(Number(event.target.value)); }} className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
+    <input type="range" min={0} max={100} step={1} value={position} aria-label={t.home.compareStages} onChange={(event) => { onManual?.(); setPosition(Number(event.target.value)); }} className="absolute inset-0 h-full w-full cursor-ew-resize opacity-0" />
   </div>;
 }
