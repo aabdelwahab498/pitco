@@ -19,7 +19,7 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
   const section = useRef<HTMLElement>(null);
   const stage = workStages[active];
   const photo = stage?.photos[photoIndex];
-  const selectStage = (index: number) => { setActive(index); setPhotoIndex(0); };
+  const selectStage = (index: number) => { setActive(index); };
   const move = (direction: number) => {
     if (!stage) return;
     const next = photoIndex + direction;
@@ -42,15 +42,15 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
     if (!playing || !visible || !stage) return;
     const timer = window.setTimeout(() => {
       if (document.hidden) return;
-      if (photoIndex + 1 < stage.photos.length) setPhotoIndex(photoIndex + 1);
-      else { setActive((active + 1) % workStages.length); setPhotoIndex(0); }
+      if (active + 1 < workStages.length) setActive(active + 1);
+      else { setActive(0); setPhotoIndex((photoIndex + 1) % stage.photos.length); }
     }, 6000);
     return () => window.clearTimeout(timer);
   }, [playing, visible, active, photoIndex, stage]);
   if (!stage || !photo) return null;
   const nextStage = workStages[active === 0 ? 1 : 2];
-  const before = active === 2 ? workStages[0].photos[0] : photo;
-  const after = active === 2 ? photo : nextStage.photos[0];
+  const before = active === 2 ? workStages[0].photos[photoIndex] ?? photo : photo;
+  const after = active === 2 ? photo : nextStage.photos[photoIndex] ?? photo;
   return (
     <section ref={section} id="work-stages" className={cn('border-y border-border scroll-mt-24', opening ? 'pt-20 pb-12 md:pb-16' : 'py-16 md:py-24')}>
       {opening && <OpeningShowcase />}

@@ -212,8 +212,9 @@ export const openingSpecialties = [
 ] as const;
 
 /** Stage examples, not a claimed before/after sequence of one verified project. */
+/** Aligned work sequences: index i in every stage belongs to the same kind of job (interior, villa shell, pool, garden). */
 export const workStages = [
   { id: 'initial', photos: [workPhotography.initial, workPhotography.stinit2, workPhotography.stinit3, workPhotography.stinit4] },
-  { id: 'execution', photos: [workPhotography.structure, workPhotography.facade, workPhotography.stexec2, workPhotography.stexec3, workPhotography.stexec4] },
-  { id: 'finished', photos: [workPhotography.hero, workPhotography.living, workPhotography.wardrobe, workPhotography.staircase, workPhotography.entrance, workPhotography.kitchen, workPhotography.stone, workPhotography.finish1, workPhotography.finish2, workPhotography.pool1, workPhotography.pool3, workPhotography.land1, workPhotography.land2, workPhotography.sports2] },
+  { id: 'execution', photos: [workPhotography.structure, workPhotography.stexec2, workPhotography.stexec3, workPhotography.stexec4] },
+  { id: 'finished', photos: [workPhotography.hero, workPhotography.finish2, workPhotography.pool3, workPhotography.land1] },
 ] as const;
