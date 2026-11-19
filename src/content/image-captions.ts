@@ -3,6 +3,15 @@ import type { Text } from "./projects";
 
 /** General, factual description of what each project photo visibly shows — never a project-specific claim. */
 export const imageCaptions: Record<ImageKey, Text> = {
+  resortAerial: { ar: "منظر علوي لمنتجع ساحلي بحمامات سباحة ونخيل على البحر", en: "Aerial view of a coastal resort with pools and palms by the sea" },
+  golfWide: { ar: "ملعب جولف بمسطحات خضراء وحفر رملية", en: "Golf course with green fairways and sand bunkers" },
+  resortPool: { ar: "حمام سباحة منتجع بين النخيل والمظلات", en: "Resort pool among palms and umbrellas" },
+  villaPoolDusk: { ar: "حمام سباحة فيلا مضاء وقت الغروب", en: "Lit villa pool at dusk" },
+  stadiumFull: { ar: "مدرجات استاد ممتلئة حول ملعب نجيل أخضر", en: "Packed stadium stands around a green pitch" },
+  stadiumFlood: { ar: "مباراة كرة قدم ليلية تحت الكشافات", en: "Night football match under floodlights" },
+  pitchBall: { ar: "كرة قدم على نجيل الملعب", en: "Football on the pitch turf" },
+  turfBalls: { ar: "كرات على نجيل الملعب", en: "Balls on the pitch turf" },
+  gardenRoses: { ar: "ممر حديقة بين أحواض ورود مزهرة", en: "Garden path between blooming rose beds" },
   hero: { ar: "حمام سباحة ولاندسكيب بنخيل ومسارات حجرية على البحر وقت الغروب", en: "Pool and palm landscaping with stone paths by the sea at sunset" },
   contracting: { ar: "مبنى سكني بواجهة حجرية في مرحلة التشطيب", en: "Stone-clad residential building during finishing" },
   pools: { ar: "حمام سباحة بحافة حجرية ونخيل ومنطقة استرخاء", en: "Stone-edged pool with palms and a lounge deck" },
