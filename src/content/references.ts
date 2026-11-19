@@ -71,7 +71,6 @@ export const referenceGroups: ReferenceGroup[] = [
     { name: t("المصرية للأسمدة", "Egyptian Fertilizers"), location: SOKHNA, areaM2: 70000 },
     { name: t("مصنع حديد العز", "Ezz Steel Plant"), location: SOKHNA, areaM2: 12000 },
     { name: t("مركز خدمة تويوتا", "Toyota Service Center"), areaM2: 1600 },
-    { name: t("محطة كهرباء النوبارية", "Nubaria Power Station"), location: t("النوبارية", "Nubaria"), areaM2: 25000 },
     { name: t("محطة فلاتر", "Filtration Station"), location: t("مدينة الرحاب", "Al Rehab City") },
   ]},
   { id: "institutional", title: t("الهيئات الحكومية والموانئ والمطارات", "Government Bodies, Ports & Airports"), items: [

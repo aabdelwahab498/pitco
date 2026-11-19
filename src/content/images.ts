@@ -34,8 +34,20 @@ import stonePtr from "@/assets/photography/stone-finishing-1600.webp.asset.json"
 import entrancePtr from "@/assets/photography/planted-entrance-1600.webp.asset.json";
 import facadePtr from "@/assets/photography/facade-execution-1600.webp.asset.json";
 import kitchenPtr from "@/assets/photography/kitchen-finishing-1600.webp.asset.json";
-import nubariaPtr from "@/assets/photography/nubaria-power-1600.webp.asset.json";
+import stinit4Ptr from "@/assets/photography/stage-init-4-1600.webp.asset.json";
+import stexec4Ptr from "@/assets/photography/stage-exec-4-1600.webp.asset.json";
+import stsportsBeforePtr from "@/assets/photography/stage-sports-before-1600.webp.asset.json";
+import coastalGardenPtr from "@/assets/photography/coastal-garden-1600.webp.asset.json";
+import artsGardenPtr from "@/assets/photography/arts-garden-1600.webp.asset.json";
+import rehabZonePtr from "@/assets/photography/rehab-zone-1600.webp.asset.json";
+import rehabDuskPtr from "@/assets/photography/rehab-dusk-1600.webp.asset.json";
+import fertilizersGroundsPtr from "@/assets/photography/fertilizers-grounds-1600.webp.asset.json";
+import airportForecourtPtr from "@/assets/photography/airport-forecourt-1600.webp.asset.json";
+import masperoFacadePtr from "@/assets/photography/maspero-facade-1600.webp.asset.json";
+import galalaCampusPtr from "@/assets/photography/galala-campus-1600.webp.asset.json";
+import galalaLibraryPtr from "@/assets/photography/galala-library-1600.webp.asset.json";
+import northCoastVillaPtr from "@/assets/photography/north-coast-villa-1600.webp.asset.json";
 
-/** All images are illustrative placeholders until real PITCO photography is supplied. */
-export const images = { hero, contracting, pools: poolsPtr.url, landscape, sports, industrial, institutional, villa, aerial, material, sportsNight: sportsNightPtr.url, sportsClub: sportsClubPtr.url, sportsPadel: sportsPadelPtr.url, hockey: hockeyPtr.url, gardenCorner: gardenCornerPtr.url, gardenLawn: gardenLawnPtr.url, gardenPath: gardenPathPtr.url, land1: land1Ptr.url, land2: land2Ptr.url, land3: land3Ptr.url, pool1: pool1Ptr.url, pool2: pool2Ptr.url, pool3: pool3Ptr.url, pool4: pool4Ptr.url, poolVilla: poolVillaPtr.url, sportsField: sportsFieldPtr.url, finish1: finish1Ptr.url, finish2: finish2Ptr.url, finish3: finish3Ptr.url, glassStair: glassStairPtr.url, livingStair: livingStairPtr.url, wardrobe: wardrobePtr.url, stone: stonePtr.url, entrance: entrancePtr.url, facade: facadePtr.url, kitchen: kitchenPtr.url, nubaria: nubariaPtr.url };
+/** Project photography: one distinct photo set per project, no photo shared between projects. */
+export const images = { hero, contracting, pools: poolsPtr.url, landscape, sports, industrial, institutional, villa, aerial, material, sportsNight: sportsNightPtr.url, sportsClub: sportsClubPtr.url, sportsPadel: sportsPadelPtr.url, hockey: hockeyPtr.url, gardenCorner: gardenCornerPtr.url, gardenLawn: gardenLawnPtr.url, gardenPath: gardenPathPtr.url, land1: land1Ptr.url, land2: land2Ptr.url, land3: land3Ptr.url, pool1: pool1Ptr.url, pool2: pool2Ptr.url, pool3: pool3Ptr.url, pool4: pool4Ptr.url, poolVilla: poolVillaPtr.url, sportsField: sportsFieldPtr.url, finish1: finish1Ptr.url, finish2: finish2Ptr.url, finish3: finish3Ptr.url, glassStair: glassStairPtr.url, livingStair: livingStairPtr.url, wardrobe: wardrobePtr.url, stone: stonePtr.url, entrance: entrancePtr.url, facade: facadePtr.url, kitchen: kitchenPtr.url, stinit4: stinit4Ptr.url, stexec4: stexec4Ptr.url, stsportsBefore: stsportsBeforePtr.url, coastalGarden: coastalGardenPtr.url, artsGarden: artsGardenPtr.url, rehabZone: rehabZonePtr.url, rehabDusk: rehabDuskPtr.url, fertilizersGrounds: fertilizersGroundsPtr.url, airportForecourt: airportForecourtPtr.url, masperoFacade: masperoFacadePtr.url, galalaCampus: galalaCampusPtr.url, galalaLibrary: galalaLibraryPtr.url, northCoastVilla: northCoastVillaPtr.url };
 export type ImageKey = keyof typeof images;
