@@ -52,3 +52,7 @@
 # Company social page links
 - [x] Store and validate the company Facebook page / Instagram profile URLs entered by the admin, hiding buttons when absent.
 - [x] Verify admin entry, canonicalisation, rejection of wrong-platform links, and public buttons on phone/tablet/desktop.
+
+# Conversion and social reporting
+- [x] Track successful quote submissions and verify success/failure branches.
+- [ ] Add admin social-click reporting by platform, placement and date range — awaiting an available runtime event-query source or the user's choice of an independent counter.

@@ -1,6 +1,19 @@
 {
   "schema_version": 1,
   "events": {
+    "project.quote_request_submitted": {
+      "event_schema_version": 1,
+      "description": "A visitor successfully submits a quote request; fires only after the server confirms it was saved, before navigating to the thank-you page.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {}
+      }
+    },
     "project.social_link_clicked": {
       "event_schema_version": 1,
       "description": "A visitor clicks an admin-configured Facebook or Instagram link in the public contact controls.",
