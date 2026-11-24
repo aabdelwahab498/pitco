@@ -50,6 +50,13 @@
       "when": 1795556860443,
       "tag": "0006_restrict_public_content_columns",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1795557541393,
+      "tag": "0007_scope_public_site_content",
+      "breakpoints": true
     }
   ]
 }
