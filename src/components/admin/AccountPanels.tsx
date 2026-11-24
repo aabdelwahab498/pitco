@@ -1,6 +1,7 @@
 import * as React from "react";
 import {useState,useEffect} from "react";
-import {Sparkles,PhoneCall,Facebook,Instagram,Mail,MessageCircle,Phone,Trash2} from "lucide-react";
+import {Sparkles,PhoneCall,Facebook,Instagram,Mail,MessageCircle,Phone,Trash2,ExternalLink} from "lucide-react";
+import {socialPlatforms,normalizeSocialUrl} from "@/lib/social-links";
 import {useServerFn} from "@tanstack/react-start";
 import {useQuery,useQueryClient} from "@tanstack/react-query";
 import {supabase} from "@/integrations/supabase/client";
@@ -145,33 +146,102 @@ export function Requests() {
 export function ContactSettings() {
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ["settings"], queryFn: async () => (await supabase.from("site_settings").select("*").eq("id", 1).single()).data });
-  const [msg, setMsg] = useState<string | null>(null);
+  const [msg, setMsg] = useState<{ text: string; bad: boolean } | null>(null);
+  const [values, setValues] = useState<Record<string, string>>({ phone: "", whatsapp: "", email: "", facebook: "", instagram: "" });
+  useEffect(() => {
+    if (!q.data) return;
+    setValues({
+      phone: q.data.phone ?? "",
+      whatsapp: q.data.whatsapp ?? "",
+      email: q.data.email ?? "",
+      facebook: q.data.facebook ?? "",
+      instagram: q.data.instagram ?? "",
+    });
+  }, [q.data]);
   if (!q.data) return <p className="text-sm text-muted-foreground">جارٍ التحميل…</p>;
-  const fields = [
+  const contactFields = [
     { k: "phone", label: "رقم الهاتف", icon: <Phone className="size-4" /> },
     { k: "whatsapp", label: "رابط واتساب", icon: <MessageCircle className="size-4" /> },
     { k: "email", label: "البريد الإلكتروني", icon: <Mail className="size-4" /> },
-    { k: "facebook", label: "فيسبوك", icon: <Facebook className="size-4" /> },
-    { k: "instagram", label: "إنستجرام", icon: <Instagram className="size-4" /> },
   ] as const;
+  const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) => {
+    setValues((v) => ({ ...v, [k]: e.target.value }));
+    setMsg(null);
+  };
+  // Staff paste their company page / profile URL here; anything else is rejected on save.
+  const socialState = socialPlatforms.map((p) => {
+    const raw = values[p.key] ?? "";
+    const resolved = normalizeSocialUrl(p.key, raw);
+    return { ...p, raw, resolved, invalid: raw.trim().length > 0 && resolved === null };
+  });
   const save = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const f = new FormData(e.currentTarget);
-    const patch = Object.fromEntries(fields.map(({ k }) => [k, String(f.get(k) ?? "").trim().slice(0, 300)]));
+    const bad = socialState.filter((s) => s.invalid);
+    if (bad.length) {
+      setMsg({ text: `رابط غير مقبول: ${bad.map((b) => b.label).join("، ")}. لازم يكون رابط صفحة بيتكو على نفس الموقع.`, bad: true });
+      return;
+    }
+    const patch: Record<string, string> = {
+      phone: (values["phone"] ?? "").trim().slice(0, 100),
+      whatsapp: (values["whatsapp"] ?? "").trim().slice(0, 300),
+      email: (values["email"] ?? "").trim().slice(0, 200),
+    };
+    for (const s of socialState) patch[s.key] = s.resolved ?? "";
     const { error } = await supabase.from("site_settings").update({ ...patch, updated_at: new Date().toISOString() }).eq("id", 1);
-    setMsg(error ? "تعذّر الحفظ." : "تم الحفظ. أزرار التواصل في الموقع تستخدم البيانات الجديدة.");
+    setMsg(error
+      ? { text: "تعذّر الحفظ.", bad: true }
+      : { text: "تم الحفظ. أزرار التواصل في الموقع تستخدم الروابط الجديدة فورًا.", bad: false });
     void qc.invalidateQueries({ queryKey: ["settings"] });
     void qc.invalidateQueries({ queryKey: ["site-settings"] });
-    void qc.invalidateQueries({queryKey:["published-content"]});
+    void qc.invalidateQueries({ queryKey: ["published-content"] });
   };
   return (
-    <form onSubmit={save} className={`${card} space-y-4`}>
-      <div className="grid gap-4 md:grid-cols-2">
-        {fields.map(({ k, label, icon }) => (
-          <label key={k} className="flex flex-col gap-1.5 text-sm"><span className="flex items-center gap-2">{icon}{label}</span><input name={k} dir="ltr" defaultValue={q.data?.[k] ?? ""} className={input} /></label>
-        ))}
+    <form onSubmit={(e) => void save(e)} className={`${card} space-y-6`}>
+      <div>
+        <h3 className="mb-4 flex items-center gap-2 text-sm font-medium"><PhoneCall className="size-4 text-primary" />بيانات التواصل</h3>
+        <div className="grid gap-4 md:grid-cols-2">
+          {contactFields.map(({ k, label, icon }) => (
+            <label key={k} className="flex flex-col gap-1.5 text-sm">
+              <span className="flex items-center gap-2">{icon}{label}</span>
+              <input name={k} dir="ltr" value={values[k] ?? ""} onChange={set(k)} className={input} />
+            </label>
+          ))}
+        </div>
       </div>
-      <div className="flex items-center gap-3"><Button className={primary}>حفظ</Button>{msg && <span className="text-sm text-muted-foreground">{msg}</span>}</div>
+      <div>
+        <h3 className="mb-2 flex items-center gap-2 text-sm font-medium"><Facebook className="size-4 text-primary" />صفحات بيتكو الرسمية</h3>
+        <p className="mb-4 text-xs leading-6 text-muted-foreground">الصق الرابط الكامل لصفحة الشركة على كل منصة (مثال: facebook.com/PITCO.Contracting). الرابط يُحفظ بصيغته الصحيحة، ومن غير رابط يبقى زرّ المنصة مخفي عن الزوار.</p>
+        <div className="grid gap-4 md:grid-cols-2">
+          {socialState.map((s) => (
+            <div key={s.key} className="space-y-2 rounded-lg border border-border p-4">
+              <label className="flex flex-col gap-1.5 text-sm">
+                <span className="flex items-center gap-2 font-medium">
+                  {s.key === "facebook" ? <Facebook className="size-4 text-[#1877F2]" /> : <Instagram className="size-4 text-[#E4405F]" />}
+                  {s.field}
+                </span>
+                <input name={s.key} dir="ltr" value={s.raw} onChange={set(s.key)} placeholder={s.placeholder} className={input} />
+              </label>
+              <p className="text-[11px] leading-5 text-muted-foreground">{s.hint}</p>
+              {s.invalid ? (
+                <p className="text-[11px] leading-5 text-destructive">الرابط لازم يكون صفحة بيتكو على {s.latin} — مثال: {s.placeholder}</p>
+              ) : s.resolved ? (
+                <p className="flex flex-wrap items-center gap-2 text-[11px] leading-5">
+                  <a href={s.resolved} target="_blank" rel="noopener noreferrer" dir="ltr" className="inline-flex min-w-0 items-center gap-1 text-primary underline">
+                    <span className="truncate">{s.resolved}</span><ExternalLink className="size-3 shrink-0" />
+                  </a>
+                  <span className="text-muted-foreground">مضاف — الزر ظاهر في الموقع</span>
+                </p>
+              ) : (
+                <p className="text-[11px] leading-5 text-muted-foreground">لا يوجد رابط بعد — زر {s.latin} مخفي عن الزوار.</p>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+      <div className="flex flex-wrap items-center gap-3">
+        <Button className={primary}>حفظ</Button>
+        {msg && <span className={`text-sm ${msg.bad ? "text-destructive" : "text-muted-foreground"}`}>{msg.text}</span>}
+      </div>
     </form>
   );
 }

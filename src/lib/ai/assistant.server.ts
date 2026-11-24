@@ -5,6 +5,7 @@ import {readCmsRows} from "@/content/cms-schema";
 import {publicContentClient} from "@/lib/public-content.server";
 import {projectRecords} from "@/content/projects";
 import { companyRecord, statRecords } from "@/content/company";
+import { resolveSocialLinks } from "@/lib/social-links";
 import { serviceRecords } from "@/content/services";
 import { clientGroupRecords } from "@/content/clients";
 
@@ -18,9 +19,16 @@ async function knowledge() {
   const services=cms.services ?? serviceRecords;
   const projects=(cms.projects ?? projectRecords).filter(p=>!('visible' in p)||p.visible!==false);
   const clients=cms.clients ?? clientGroupRecords.flatMap(g=>g.items);
+  // Only a real company page/profile URL is ever offered to a visitor.
+  const social = resolveSocialLinks({ facebook: c.facebook, instagram: c.instagram });
+  const socialLine = [
+    social.facebook ? `Facebook page: ${social.facebook}` : null,
+    social.instagram ? `Instagram: ${social.instagram}` : null,
+  ].filter((x): x is string => x !== null).join(" ");
   return [
     `Company: ${c.name.ar} / ${c.name.en}. Founded ${c.founded}. Chairman: ${c.chairman.name.ar} (${c.chairman.title.en}).`,
     `Phone: ${c.phone}. WhatsApp: ${c.whatsapp}. Email: ${c.email}. Address: ${c.address.ar} / ${c.address.en}.`,
+    ...(socialLine ? [socialLine] : []),
     `Stats: ${statRecords.map((s) => `${s.value} ${s.label.en}`).join("; ")}.`,
     "Services:",
     ...services.map((s) => `- ${s.title.ar} / ${s.title.en}: ${s.short.en} Capabilities: ${s.capabilities.map((x) => x.en).join(", ")}.`),

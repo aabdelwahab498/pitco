@@ -48,3 +48,7 @@
 
 - [x] Settle the consent route: no consent banner, ad tracking is switched off in regions that require it.
 - [ ] Activate and verify Meta receipt — awaiting the user’s actual pixel number (they will enter it in the dashboard).
+
+# Company social page links
+- [x] Store and validate the company Facebook page / Instagram profile URLs entered by the admin, hiding buttons when absent.
+- [x] Verify admin entry, canonicalisation, rejection of wrong-platform links, and public buttons on phone/tablet/desktop.
