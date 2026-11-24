@@ -1,3 +1,4 @@
+import {publishedContentOptions} from "@/lib/published-content";
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, MessageCircle, Phone } from "lucide-react";
 import { useContent } from "@/content";
@@ -9,8 +10,9 @@ export const Route = createFileRoute("/{-$lang}/request-quote")({
   validateSearch: (s: Record<string, unknown>): { service?: string | undefined } => ({
     service: typeof s["service"] === "string" ? s["service"] : undefined,
   }),
-  head: ({ params }) => {
-    const t = getT(toLocale(params.lang));
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
+  head: ({ params,loaderData }) => {
+    const t = getT(toLocale(params.lang),loaderData);
     return seo({ lang: params.lang, path: "/request-quote", title: t.quote.metaTitle, description: t.quote.metaDescription });
   },
   component: RequestQuote,

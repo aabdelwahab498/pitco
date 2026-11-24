@@ -7,7 +7,8 @@ import { useT } from "@/i18n";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
 import { useContent, type Project } from "@/content";
-import { images, type ImageKey } from "@/content/images";
+import type {ImageKey} from "@/content/images";
+import {useImages} from "@/content/cms-context";
 import { Reveal } from "./primitives";
 import { cn } from "@/lib/utils";
 
@@ -15,6 +16,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /** Exhibition plate: image wipes in, a single quiet caption line beneath. */
 export function ProjectCard({ project, aspect = "aspect-[4/5]", n, className }: { project: Project; aspect?: string; large?: boolean; n?: number | undefined; className?: string | undefined }) {
+  const images=useImages();
   const t = useT();
   const { categoryLabel } = useContent();
   return (
@@ -56,6 +58,7 @@ export function ProjectGrid({ projects, numbered }: { projects: Project[]; numbe
 /** Index view: typographic list; hovering a row shows its plate beside the list. */
 export function ProjectIndex({ projects }: { projects: Project[] }) {
   const [hover, setHover] = useState(0);
+  const images=useImages();
   const t = useT();
   const { categoryLabel, formatArea } = useContent();
   const current = projects[hover] ?? projects[0];
@@ -96,6 +99,7 @@ export function ProjectRow({ projects }: { projects: Project[] }) {
 
 export function ImageGallery({ items, title }: { items: ImageKey[]; title: string }) {
   const [idx, setIdx] = useState<number | null>(null);
+  const images=useImages();
   const t = useT();
   const n = items.length;
   const go = (d: number) => setIdx((i) => (i === null ? i : (i + d + n) % n));
@@ -123,7 +127,7 @@ export function ImageGallery({ items, title }: { items: ImageKey[]; title: strin
           <DialogTitle className="sr-only">{title}</DialogTitle>
           {idx !== null && (
             <div className="relative">
-              <img src={images[items[idx] ?? items[0]!]} alt={t.projects.lightboxImage(title)} className="max-h-[85vh] w-full object-contain" />
+              <img src={images[items[idx] ?? items[0] ?? ""]} alt={t.projects.lightboxImage(title)} className="max-h-[85vh] w-full object-contain" />
               <button type="button" onClick={() => setIdx(null)} className="absolute top-3 end-3 bg-on-image p-2 text-charcoal" aria-label={t.projects.close}><X className="size-5" /></button>
               {n > 1 && (
                 <>
@@ -146,8 +150,9 @@ export function ProjectCatalog({ projects }: { projects: Project[] }) {
 }
 
 function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip: boolean }) {
+  const images=useImages();
   const t = useT();
-  const { categoryLabel, formatArea, locale } = useContent();
+  const { categoryLabel, formatArea, locale,clients } = useContent();
   const photos = Array.from(new Set([project.image, ...project.gallery]));
   const [idx, setIdx] = useState(0);
   useEffect(() => {
@@ -155,14 +160,15 @@ function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip
     const id = window.setInterval(() => setIdx((v) => (v + 1) % photos.length), 4500 + (n % 3) * 700);
     return () => window.clearInterval(id);
   }, [photos.length, n]);
-  const scope = categoryScope[project.category][locale];
-  const client = projectClientLogos[project.slug];
+  const scope = project.description || categoryScope[project.category][locale];
+  const originalClient = projectClientLogos[project.slug];
+  const client = originalClient ? clients.find(c=>c.name===originalClient.name || c.latin===originalClient.latin) : undefined;
     return (
     <Reveal as="article" className="grid items-center gap-8 md:grid-cols-12 md:gap-12">
       <div className={cn("md:col-span-7", flip && "md:order-2")}>
         <div className="relative aspect-[4/3] overflow-hidden bg-muted">
           <div className="flex h-full transition-transform duration-[1100ms] ease-[cubic-bezier(.7,0,.2,1)]" style={{ transform: `translateX(${(locale === "ar" ? 1 : -1) * idx * 100}%)` }}>
-            {photos.map((k) => <img key={k} src={images[k]} alt={imageCaptions[k][locale]} loading="lazy" className="size-full shrink-0 object-cover" />)}
+            {photos.map((k) => <img key={k} src={images[k]} alt={imageCaptions[k]?.[locale] ?? project.name} loading="lazy" className="size-full shrink-0 object-cover" />)}
           </div>
           {photos.length > 1 && (
             <>
@@ -174,7 +180,7 @@ function CatalogSpread({ project, n, flip }: { project: Project; n: number; flip
             </>
           )}
         </div>
-        <p key={photos[idx]} aria-live="polite" className="animate-settle mt-3 text-sm leading-7 text-muted-foreground">{imageCaptions[photos[idx]!][locale]}</p>
+        <p key={photos[idx]} aria-live="polite" className="animate-settle mt-3 text-sm leading-7 text-muted-foreground">{imageCaptions[photos[idx] ?? ""]?.[locale] ?? project.description ?? project.name}</p>
       </div>
       <div className={cn("md:col-span-5", flip && "md:order-1")}>
         <span className="label-en text-muted-foreground">{pad(n)} — {categoryLabel(project.category)}</span>

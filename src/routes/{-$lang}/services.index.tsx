@@ -1,21 +1,24 @@
+import {publishedContentOptions} from "@/lib/published-content";
 import { createFileRoute } from "@tanstack/react-router";
 import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
 import { ArrowLeft, MessageCircle } from "lucide-react";
-import { images } from "@/content/images";
+import {useImages} from "@/content/cms-context";
 import { btn, CtaBand, PageHero, Reveal } from "@/components/site/primitives";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/{-$lang}/services/")({
-  head: ({ params }) => {
-    const t = getT(toLocale(params.lang));
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
+  head: ({ params,loaderData }) => {
+    const t = getT(toLocale(params.lang),loaderData);
     return seo({ lang: params.lang, path: "/services", title: t.services.metaTitle, description: t.services.metaDescription });
   },
   component: Services,
 });
 
 function Services() {
+  const images=useImages();
   const t = useT();
   const { services } = useContent();
   return (

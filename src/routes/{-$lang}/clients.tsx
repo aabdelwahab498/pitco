@@ -1,3 +1,4 @@
+import {publishedContentOptions} from "@/lib/published-content";
 import { createFileRoute } from "@tanstack/react-router";
 import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
@@ -5,8 +6,9 @@ import { CtaBand, PageHero, Reveal } from "@/components/site/primitives";
 import { ClientLogoMarquee } from "@/components/site/ClientLogoMarquee";
 
 export const Route = createFileRoute("/{-$lang}/clients")({
-  head: ({ params }) => {
-    const t = getT(toLocale(params.lang));
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
+  head: ({ params,loaderData }) => {
+    const t = getT(toLocale(params.lang),loaderData);
     return seo({ lang: params.lang, path: "/clients", title: t.clients.metaTitle, description: t.clients.metaDescription });
   },
   component: Clients,

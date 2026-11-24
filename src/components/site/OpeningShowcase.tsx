@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { openingSpecialties } from '@/content/photography';
+import { usePhotography } from '@/content/cms-context';
 import { useContent } from '@/content';
 import { useT } from '@/i18n';
 import { Logo, ArrowLink } from './primitives';
@@ -13,6 +13,7 @@ const TICK_MS = 6000;
  * motion allowed, while visible, and while the tab is focused.
  */
 export function OpeningShowcase() {
+  const {opening:openingSpecialties}=usePhotography();
   const t = useT();
   const { locale } = useContent();
   const [order, setOrder] = useState<number[]>(openingSpecialties.map((_, i) => i));

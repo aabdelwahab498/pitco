@@ -116,6 +116,48 @@ export type Database = {
         }
         Relationships: []
       }
+      site_content: {
+        Row: {
+          draft: Json
+          key: string
+          published: Json
+          updated_at: string
+        }
+        Insert: {
+          draft?: Json
+          key: string
+          published?: Json
+          updated_at?: string
+        }
+        Update: {
+          draft?: Json
+          key?: string
+          published?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      site_daily_views: {
+        Row: {
+          day: string
+          device: string
+          path: string
+          views: number
+        }
+        Insert: {
+          day?: string
+          device: string
+          path: string
+          views?: number
+        }
+        Update: {
+          day?: string
+          device?: string
+          path?: string
+          views?: number
+        }
+        Relationships: []
+      }
       site_settings: {
         Row: {
           email: string | null
@@ -180,6 +222,11 @@ export type Database = {
         Returns: boolean
       }
       is_staff: { Args: { _user_id: string }; Returns: boolean }
+      media_is_published: { Args: { media_path: string }; Returns: boolean }
+      record_site_view: {
+        Args: { view_device: string; view_path: string }
+        Returns: undefined
+      }
     }
     Enums: {
       app_role: "owner" | "admin"

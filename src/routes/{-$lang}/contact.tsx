@@ -1,3 +1,4 @@
+import {publishedContentOptions} from "@/lib/published-content";
 import { useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useContent } from "@/content";
@@ -8,8 +9,9 @@ import { ArrowLeft, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { PageHero, btn } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/{-$lang}/contact")({
-  head: ({ params }) => {
-    const t = getT(toLocale(params.lang));
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
+  head: ({ params,loaderData }) => {
+    const t = getT(toLocale(params.lang),loaderData);
     return seo({ lang: params.lang, path: "/contact", title: t.contact.metaTitle, description: t.contact.metaDescription });
   },
   component: Contact,

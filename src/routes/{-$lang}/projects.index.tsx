@@ -1,3 +1,4 @@
+import {publishedContentOptions} from "@/lib/published-content";
 import { useMemo, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Search } from "lucide-react";
@@ -9,8 +10,9 @@ import { cn } from "@/lib/utils";
 import { ReferenceList } from "@/components/site/ReferenceList";
 
 export const Route = createFileRoute("/{-$lang}/projects/")({
-  head: ({ params }) => {
-    const t = getT(toLocale(params.lang));
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
+  head: ({ params,loaderData }) => {
+    const t = getT(toLocale(params.lang),loaderData);
     return seo({ lang: params.lang, path: "/projects", title: t.projects.metaTitle, description: t.projects.metaDescription });
   },
   component: Portfolio,

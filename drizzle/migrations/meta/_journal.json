@@ -29,6 +29,27 @@
       "when": 1794768173665,
       "tag": "0003_scope_public_contact_settings_reads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795556124917,
+      "tag": "0004_admin_content_and_reporting",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795556188045,
+      "tag": "0005_admin_media_access",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795556860443,
+      "tag": "0006_restrict_public_content_columns",
+      "breakpoints": true
     }
   ]
 }

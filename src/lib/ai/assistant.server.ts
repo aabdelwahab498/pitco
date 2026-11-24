@@ -1,24 +1,33 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { convertToModelMessages, streamText, type UIMessage } from "ai";
 import { createLovableAiGatewayRunIdFetch } from "./run-id.server";
+import {readCmsRows} from "@/content/cms-schema";
+import {publicContentClient} from "@/lib/public-content.server";
+import {projectRecords} from "@/content/projects";
 import { companyRecord, statRecords } from "@/content/company";
 import { serviceRecords } from "@/content/services";
-import { referenceGroups } from "@/content/references";
 import { clientGroupRecords } from "@/content/clients";
 
 /** Facts the assistant may use — built only from the site's own verified content files. */
-function knowledge() {
-  const c = companyRecord;
+async function knowledge() {
+  const client=publicContentClient();
+  const {data}=await client.from('site_content').select('key,published');
+  const cms=readCmsRows(data ?? []);
+  const {data:contact}=await client.from('site_settings').select('phone,whatsapp,email,facebook,instagram').eq('id',1).maybeSingle();
+  const c={...(cms.company ?? companyRecord),...Object.fromEntries(Object.entries(contact ?? {}).filter(([,v])=>!!v))};
+  const services=cms.services ?? serviceRecords;
+  const projects=(cms.projects ?? projectRecords).filter(p=>!('visible' in p)||p.visible!==false);
+  const clients=cms.clients ?? clientGroupRecords.flatMap(g=>g.items);
   return [
     `Company: ${c.name.ar} / ${c.name.en}. Founded ${c.founded}. Chairman: ${c.chairman.name.ar} (${c.chairman.title.en}).`,
     `Phone: ${c.phone}. WhatsApp: ${c.whatsapp}. Email: ${c.email}. Address: ${c.address.ar} / ${c.address.en}.`,
     `Stats: ${statRecords.map((s) => `${s.value} ${s.label.en}`).join("; ")}.`,
     "Services:",
-    ...serviceRecords.map((s) => `- ${s.title.ar} / ${s.title.en}: ${s.short.en} Capabilities: ${s.capabilities.map((x) => x.en).join(", ")}.`),
+    ...services.map((s) => `- ${s.title.ar} / ${s.title.en}: ${s.short.en} Capabilities: ${s.capabilities.map((x) => x.en).join(", ")}.`),
     "Past works (reference list):",
-    ...referenceGroups.map((g) => `- ${g.title.ar} / ${g.title.en}: ${g.items.map((i) => `${i.name.ar}${i.location ? ` (${i.location.ar})` : ""}${i.areaM2 ? ` ${i.areaM2} m²` : ""}`).join("; ")}`),
+    ...projects.map(p=>`- ${p.name.ar} / ${p.name.en}${p.location ? ` (${p.location.ar})`:""}${p.areaM2 ? ` ${p.areaM2} m²`:""}`),
     "Clients shown on the site (not partnerships):",
-    ...clientGroupRecords.map((g) => `- ${g.title.en}: ${g.items.map((i) => i.name).join(", ")}`),
+    ...clients.map(c=>`- ${c.name}`),
     "Site pages: home /, about /about, services /services, projects /projects, clients /clients, contact /contact, request a quote /request-quote (English versions prefixed with /en).",
   ].join("\n");
 }
@@ -44,7 +53,7 @@ export function streamAssistant(messages: UIMessage[], signal: AbortSignal) {
   });
   return { runIdFetch, start: async () => streamText({
     model: provider.responses("openai/gpt-6-astra"),
-    instructions: INSTRUCTIONS + knowledge(),
+    instructions: INSTRUCTIONS + await knowledge(),
     messages: await convertToModelMessages(messages),
     abortSignal: signal,
     providerOptions: { openai: { store: false, forceReasoning: true, reasoningEffort: "low", reasoningSummary: "auto", include: ["reasoning.encrypted_content"] } },

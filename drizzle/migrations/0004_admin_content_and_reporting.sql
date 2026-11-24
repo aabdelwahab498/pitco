@@ -1,0 +1,16 @@
+CREATE TABLE public.site_content (key text PRIMARY KEY, draft jsonb NOT NULL DEFAULT '{}'::jsonb, published jsonb NOT NULL DEFAULT '{}'::jsonb, updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT (key,published,updated_at) ON public.site_content TO anon;
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.site_content TO authenticated;
+GRANT ALL ON public.site_content TO service_role;
+ALTER TABLE public.site_content ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public published content" ON public.site_content FOR SELECT TO anon,authenticated USING (true);
+CREATE POLICY "Staff manage content" ON public.site_content FOR ALL TO authenticated USING (public.is_staff(auth.uid())) WITH CHECK (public.is_staff(auth.uid()));
+CREATE TABLE public.site_daily_views (day date NOT NULL DEFAULT current_date, path text NOT NULL, device text NOT NULL, views integer NOT NULL DEFAULT 0, PRIMARY KEY(day,path,device));
+GRANT SELECT ON public.site_daily_views TO authenticated;
+GRANT ALL ON public.site_daily_views TO service_role;
+ALTER TABLE public.site_daily_views ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Staff view traffic totals" ON public.site_daily_views FOR SELECT TO authenticated USING (public.is_staff(auth.uid()));
+CREATE FUNCTION public.record_site_view(view_path text,view_device text) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN IF view_path !~ '^/(en/)?(about|projects|clients|services|contact|request-quote|thank-you)?(/[-a-z0-9]+)?$' OR view_device NOT IN ('mobile','tablet','desktop') THEN RETURN; END IF; INSERT INTO public.site_daily_views(day,path,device,views) VALUES(current_date,left(view_path,150),view_device,1) ON CONFLICT(day,path,device) DO UPDATE SET views=site_daily_views.views+1; END; $$;
+REVOKE ALL ON FUNCTION public.record_site_view(text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.record_site_view(text,text) TO anon,authenticated;
+COMMENT ON TABLE public.site_daily_views IS 'Approximate daily page views, not unique visitors. No visitor identifiers stored.';

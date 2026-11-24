@@ -1,20 +1,23 @@
+import {images as staticImages} from "@/content/images";
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { getContent, useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
-import { images } from "@/content/images";
+import {useImages} from "@/content/cms-context";
+import {publishedContentOptions} from "@/lib/published-content";
 import { ArrowLink, Breadcrumbs, CtaBand, Label, WhatsAppLink, btn } from "@/components/site/primitives";
 import { ImageGallery, ProjectRow } from "@/components/site/projects";
 
 export const Route = createFileRoute("/{-$lang}/projects/$slug")({
-  loader: ({ params }) => {
-    if (!getContent("ar").getProject(params.slug)) throw notFound();
-    return { slug: params.slug };
+  loader: async ({ params,context }) => {
+    const cms=await context.queryClient.ensureQueryData(publishedContentOptions);
+    if (!getContent("ar",cms).getProject(params.slug)) throw notFound();
+    return { slug: params.slug,cms };
   },
-  head: ({ params }) => {
+  head: ({ params,loaderData }) => {
     const locale = toLocale(params.lang);
-    const t = getT(locale);
-    const c = getContent(locale);
+    const t = getT(locale,loaderData?.cms);
+    const c = getContent(locale,loaderData?.cms);
     const p = c.getProject(params.slug);
     return seo({
       lang: params.lang,
@@ -22,19 +25,22 @@ export const Route = createFileRoute("/{-$lang}/projects/$slug")({
       title: p ? t.projects.detailTitle(p.name) : t.projects.notFoundTitle,
       description: p ? t.projects.detailDescription(p.name, c.categoryLabel(p.category), p.location) : t.projects.metaDescription,
       type: "article",
+      image:p ? loaderData?.cms.media?.[p.image] ?? staticImages[p.image] ?? p.image : "",
     });
   },
   component: ProjectPage,
 });
 
 function ProjectPage() {
+  const images=useImages();
   const t = useT();
   const { slug } = Route.useLoaderData();
   const { getProject, projects, categoryLabel, formatArea, relatedProjects } = useContent();
-  const p = getProject(slug)!;
+  const p = getProject(slug);
+  if(!p)throw notFound();
   const index = projects.findIndex((x) => x.slug === p.slug);
-  const next = projects[(index + 1) % projects.length]!;
-  const prev = projects[(index - 1 + projects.length) % projects.length]!;
+  const next = projects[(index + 1) % projects.length] ?? p;
+  const prev = projects[(index - 1 + projects.length) % projects.length] ?? p;
   const num = (i: number) => String(i + 1).padStart(2, "0");
   const specs = [
     { ar: t.projects.category, v: categoryLabel(p.category) },

@@ -1,27 +1,31 @@
+import {publishedContentOptions} from "@/lib/published-content";
 import { CountUp } from "@/components/site/CountUp";
 import { createFileRoute } from "@tanstack/react-router";
 import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
 import { ArrowLeft } from "lucide-react";
-import { images } from "@/content/images";
+import {images as staticImages} from "@/content/images";
+import {useImages} from "@/content/cms-context";
 import { CtaBand, PageHero, Reveal, SectionHeading } from "@/components/site/primitives";
 import { ProjectRow } from "@/components/site/projects";
 
 export const Route = createFileRoute("/{-$lang}/about")({
-  head: ({ params }) => {
-    const t = getT(toLocale(params.lang));
-    return seo({ lang: params.lang, path: "/about", title: t.about.metaTitle, description: t.about.metaDescription });
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
+  head: ({ params,loaderData }) => {
+    const t = getT(toLocale(params.lang),loaderData);
+    return seo({ lang: params.lang, path: "/about", title: t.about.metaTitle, description: t.about.metaDescription, image:loaderData?.media?.["landscape"] ?? staticImages["landscape"] ?? "" });
   },
   component: About,
 });
 
 function About() {
+  const images=useImages();
   const t = useT();
   const { company, stats, services, projects } = useContent();
   return (
     <>
-      <PageHero image={images.landscape} eyebrow={t.about.label} title={t.about.heroTitle} intro={company.name} crumbs={[{ label: t.about.label }]} />
+      <PageHero image={images["landscape"] ?? ""} eyebrow={t.about.label} title={t.about.heroTitle} intro={company.name} crumbs={[{ label: t.about.label }]} />
 
       <section className="py-24 md:py-32">
         <div className="container-site grid gap-14 md:grid-cols-12">

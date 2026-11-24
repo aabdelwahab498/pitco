@@ -1,3 +1,4 @@
+import {publishedContentOptions} from "@/lib/published-content";
 import { createFileRoute } from "@tanstack/react-router";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
@@ -5,8 +6,9 @@ import { CheckCircle2 } from "lucide-react";
 import { Logo, WhatsAppLink, btn } from "@/components/site/primitives";
 
 export const Route = createFileRoute("/{-$lang}/thank-you")({
-  head: ({ params }) => {
-    const t = getT(toLocale(params.lang));
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
+  head: ({ params,loaderData }) => {
+    const t = getT(toLocale(params.lang),loaderData);
     const m = seo({ lang: params.lang, path: "/thank-you", title: t.thankyou.metaTitle, description: t.thankyou.metaDescription });
     return { ...m, meta: [...m.meta, { name: "robots", content: "noindex" }] };
   },

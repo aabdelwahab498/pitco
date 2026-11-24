@@ -1,5 +1,9 @@
+import {SiteContentContext} from "@/content/cms-context";
+import {publishedContentOptions} from "@/lib/published-content";
+import {Toaster} from "@/components/ui/sonner";
+import {SiteTracking} from "@/components/site/SiteTracking";
 import { themeBootScript } from "@/components/site/ThemeToggle";
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { QueryClient, QueryClientProvider, useSuspenseQuery } from "@tanstack/react-query";
 import {
   Outlet,
   useRouterState,
@@ -63,6 +67,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -103,13 +108,17 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const {data:cms}=useSuspenseQuery(publishedContentOptions,queryClient);
   const t = useT();
   useRememberedLocale();
   useAdminShortcut();
   const isAdmin = useRouterState({ select: (s) => s.location.pathname.startsWith("/admin") });
-  if (isAdmin) return <QueryClientProvider client={queryClient}><Outlet /></QueryClientProvider>;
+  if (isAdmin) return <QueryClientProvider client={queryClient}><SiteContentContext.Provider value={cms}><Outlet /><Toaster /></SiteContentContext.Provider></QueryClientProvider>;
   return (
     <QueryClientProvider client={queryClient}>
+      <SiteContentContext.Provider value={cms}>
+      <SiteTracking/>
+      <Toaster/>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:bg-forest focus:p-3 focus:text-primary-foreground">{t.common.skipToContent}</a>
       <LogoIntro />
       <SiteHeader />
@@ -119,6 +128,7 @@ function RootComponent() {
       <SiteFooter />
       <WhatsAppCTA />
       <AssistantChat />
+      </SiteContentContext.Provider>
     </QueryClientProvider>
   );
 }

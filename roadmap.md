@@ -39,3 +39,11 @@
 # Opening stadium photo
 - [x] Swap the under-construction stadium view in the sports opening for the completed pitch photo.
 - [x] Verify Arabic/English panels on phone, tablet and desktop.
+
+# Full administration dashboard
+- [x] Build the approved RTL dashboard with overview, navigation and existing secure sign-in.
+- [x] Connect editable bilingual projects, services, clients, page text and photography to the public site.
+- [x] Add media uploads, social links, visitor reporting and safe pixel configuration.
+- [x] Verify authorized editing, public read-back, permission isolation and mobile/tablet layouts.
+
+- [ ] Activate and verify Meta receipt — awaiting the user’s actual pixel number and consent choice.

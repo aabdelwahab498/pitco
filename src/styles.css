@@ -237,3 +237,45 @@
   input, select, textarea { font-size: 16px !important; }
 }
 html { -webkit-tap-highlight-color: transparent; text-size-adjust: 100%; }
+
+/* Admin: restrained forest operations workspace; independent of the public exhibition. */
+.admin-dashboard {
+ --radius: .375rem;
+ --background: oklch(.17 .029 153);
+ --foreground: oklch(.94 .008 130);
+ --card: oklch(.225 .035 153);
+ --card-foreground: var(--foreground);
+ --popover: oklch(.22 .025 153);
+ --popover-foreground: var(--foreground);
+ --deep: oklch(.155 .027 153);
+ --primary: oklch(.74 .12 143);
+ --primary-foreground: oklch(.17 .03 153);
+ --secondary: oklch(.30 .065 150);
+ --secondary-foreground: oklch(.94 .008 130);
+ --accent: oklch(.30 .05 150);
+ --accent-foreground: var(--foreground);
+ --muted: oklch(.255 .03 153);
+ --muted-foreground: oklch(.73 .024 140);
+ --border: oklch(.32 .033 153);
+ --input: var(--border);
+ --ring: var(--primary);
+ --admin-facebook: oklch(.56 .19 258);
+ --admin-instagram: oklch(.60 .19 15);
+ --admin-whatsapp: oklch(.7 .18 145);
+ --admin-social-foreground: oklch(.98 0 0);
+ --sidebar-width: 238px;
+ letter-spacing: 0;
+}
+.admin-dashboard h1,.admin-dashboard h2,.admin-dashboard h3 {letter-spacing:0;}
+.admin-sidebar {width:var(--sidebar-width);}
+.admin-main {margin-inline-start:var(--sidebar-width);}
+.admin-collapsed {--sidebar-width:76px;}
+.admin-nav-active {background:var(--secondary);color:var(--foreground);box-shadow:inset 0 0 0 1px var(--border);}
+.admin-social {display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:6px;color:var(--admin-social-foreground);font-family:var(--font-latin);font-weight:600;}
+.admin-social-facebook {background:var(--admin-facebook);}
+.admin-social-instagram {background:var(--admin-instagram);}
+.admin-social-whatsapp {background:var(--admin-whatsapp);}
+.admin-stat-1 svg {color:var(--primary);}
+.admin-stat-2 svg {color:var(--leaf);}
+.admin-stat-3 svg {color:var(--stone);}
+@media (max-width:1023px) {.admin-main {margin-inline-start:0;}.admin-sidebar {width:238px;}}

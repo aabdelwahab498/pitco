@@ -3,6 +3,8 @@
  * plain strings via useContent() (or getContent(locale) outside React).
  */
 import { useMemo } from "react";
+import {useSiteContent} from "./cms-context";
+import type {CmsData} from "./cms-schema";
 import { useLocale, type Locale } from "@/i18n/locale";
 import { companyRecord, navLinkRecords, statRecords } from "./company";
 import { categories as categoryRecords, projectRecords, type ProjectCategory } from "./projects";
@@ -24,38 +26,45 @@ export type Project = {
   image: ImageKey;
   gallery: ImageKey[];
   featured?: boolean;
+  description?: string;
 };
 export type Service = {
   slug: string; title: string; short: string; intro: string; capabilities: string[];
   image: ImageKey; gallery: ImageKey[]; relatedCategories: ProjectCategory[];
 };
 
-function build(l: Locale) {
+function build(l: Locale, cms: CmsData = {}) {
+  const companySource=cms.company ?? companyRecord;
+  const projectSource=(cms.projects ?? projectRecords).filter(p=>!("visible" in p) || p.visible!==false);
+  const serviceSource=(cms.services ?? serviceRecords).filter(p=>!("visible" in p) || p.visible!==false);
+  const clientSource=cms.clients ?? clientRecords;
+  const groupSource=cms.clients ? [{title:{ar:"",en:""},items:cms.clients}] : clientGroupRecords;
   const company = {
-    ...companyRecord,
-    name: companyRecord.name[l],
-    shortName: companyRecord.shortName[l],
-    address: companyRecord.address[l],
-    chairman: { name: companyRecord.chairman.name[l], title: companyRecord.chairman.title[l] },
+    ...companySource,
+    name: companySource.name[l],
+    shortName: companySource.shortName[l],
+    address: companySource.address[l],
+    chairman: { name: companySource.chairman.name[l], title: companySource.chairman.title[l] },
   };
   const stats = statRecords.map((s) => ({ value: s.value, label: s.label[l] }));
   const navLinks = navLinkRecords.map((n) => ({ to: n.to, label: n.label[l] }));
   const categories = categoryRecords.map((c) => ({ id: c.id, label: c.label[l] }));
-  const categoryLabel = (id: ProjectCategory) => categories.find((c) => c.id === id)!.label;
-  const projects: Project[] = projectRecords.map((p) => ({
+  const categoryLabel = (id: ProjectCategory) => categories.find((c) => c.id === id)?.label ?? id;
+  const projects: Project[] = projectSource.map((p) => ({
     ...p,
     name: p.name[l],
+    ...("description" in p && p.description ? {description:p.description[l]} : {}),
     searchText: `${p.name.ar} ${p.name.en} ${p.location?.ar ?? ""} ${p.location?.en ?? ""}`.toLowerCase(),
     ...(p.location ? { location: p.location[l] } : { location: undefined }),
   })) as Project[];
-  const services: Service[] = serviceRecords.map((s) => ({
+  const services: Service[] = serviceSource.map((s) => ({
     ...s, title: s.title[l], short: s.short[l], intro: s.intro[l], capabilities: s.capabilities.map((c) => c[l]),
   }));
-  const clientGroups = clientGroupRecords.map((g) => ({
+  const clientGroups = groupSource.map((g) => ({
     title: g.title[l],
     items: g.items.map((c) => ({ ...c, name: l === "en" && c.latin ? c.latin : c.name })),
   }));
-  const clients = clientRecords.map((c) => ({ ...c, name: l === "en" && c.latin ? c.latin : c.name }));
+  const clients = clientSource.map((c) => ({ ...c, name: l === "en" && c.latin ? c.latin : c.name }));
   const showcase = showcaseRecords.map((g) => ({
     ...g, label: g.label[l], headline: g.headline[l],
     items: g.items.map((i) => ({ ...i, title: i.title[l], caption: i.caption[l] })),
@@ -73,10 +82,11 @@ function build(l: Locale) {
 
 const cache: Partial<Record<Locale, ReturnType<typeof build>>> = {};
 export type Content = ReturnType<typeof build>;
-export const getContent = (l: Locale): Content => (cache[l] ??= build(l));
+export const getContent = (l: Locale,cms:CmsData={}): Content => Object.keys(cms).length ? build(l,cms) : (cache[l] ??= build(l));
 export function useContent(): Content {
   const l = useLocale();
-  return useMemo(() => getContent(l), [l]);
+  const cms=useSiteContent();
+  return useMemo(() => getContent(l,cms), [l,cms]);
 }
 
 /** Filter by category and free-text query (matches Arabic or English names/locations). */

@@ -1,3 +1,4 @@
+import {publishedContentOptions} from "@/lib/published-content";
 import { CountUp } from "@/components/site/CountUp";
 import { useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -5,7 +6,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useContent } from "@/content";
 import { getT, seo, toLocale, useT } from "@/i18n";
 import { LLink as Link } from "@/i18n/LLink";
-import { images } from "@/content/images";
+import {useImages} from "@/content/cms-context";
 import { ArrowLink, CtaBand, Label, Reveal } from "@/components/site/primitives";
 import { workPhotography, type WorkPhoto } from "@/content/photography";
 import { Button } from "@/components/ui/button";
@@ -14,8 +15,9 @@ import { cn } from "@/lib/utils";
 import { WorkStages } from "@/components/site/WorkStages";
 
 export const Route = createFileRoute("/{-$lang}/")({
-  head: ({ params }) => {
-    const t = getT(toLocale(params.lang));
+  loader: ({context})=>context.queryClient.ensureQueryData(publishedContentOptions),
+  head: ({ params,loaderData }) => {
+    const t = getT(toLocale(params.lang),loaderData);
     return seo({ lang: params.lang, path: "/", title: t.home.metaTitle, description: t.home.metaDescription });
   },
   component: Home,
@@ -102,7 +104,8 @@ function Selected() {
   const t = useT();
   const { projects } = useContent();
   const ref = useRef<HTMLDivElement>(null);
-  const list = projects.slice(0, 10);
+  const featured=projects.filter(p=>p.featured);
+  const list = (featured.length?featured:projects).slice(0, 10);
   const scroll = (d: number) => {
     const el = ref.current;
     if (!el) return;
@@ -134,6 +137,7 @@ function Selected() {
 }
 
 function Expertise() {
+  const images=useImages();
   const t = useT();
   const { services } = useContent();
   const [h, setH] = useState(0);

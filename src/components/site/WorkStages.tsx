@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { workStageGroups, workStages } from '@/content/photography';
+import { workStageGroups } from '@/content/photography';
+import { usePhotography } from '@/content/cms-context';
 import { useContent } from '@/content';
 import { useT } from '@/i18n';
 import { Button } from '@/components/ui/button';
@@ -10,13 +11,14 @@ import { StageComparison } from './StageComparison';
 import { OpeningShowcase } from './OpeningShowcase';
 
 export function WorkStages({ opening = false }: { opening?: boolean }) {
+  const {stages:workStages}=usePhotography();
   const t = useT();
   const { locale } = useContent();
   const [active, setActive] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [visible, setVisible] = useState(false);
   const section = useRef<HTMLElement>(null);
-  const stage = workStages[active];
+  const stage = workStages[active % workStages.length];
   const move = (direction: number) => setActive((active + direction + workStages.length) % workStages.length);
   useEffect(() => {
     // Auto-advance always on; only reduced-motion users opt out.
@@ -29,7 +31,7 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
     if (!playing || !visible) return;
     const timer = window.setTimeout(() => { if (!document.hidden) setActive((active + 1) % workStages.length); }, 6000);
     return () => window.clearTimeout(timer);
-  }, [playing, visible, active]);
+  }, [playing, visible, active, workStages.length]);
   if (!stage) return null;
   return (
     <section ref={section} id="work-stages" className={cn('border-y border-border scroll-mt-24', opening ? 'pt-20 pb-12 md:pb-16' : 'py-16 md:py-24')}>

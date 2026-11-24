@@ -22,6 +22,7 @@ import { Route as Char123LangChar125ProjectsIndexRouteImport } from './routes/{-
 import { Route as Char123LangChar125ProjectsSlugRouteImport } from './routes/{-$lang}/projects.$slug'
 import { Route as Char123LangChar125ServicesIndexRouteImport } from './routes/{-$lang}/services.index'
 import { Route as Char123LangChar125ServicesSlugRouteImport } from './routes/{-$lang}/services.$slug'
+import { Route as ApiPublicMediaFileRouteImport } from './routes/api/public/media/$file'
 
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
@@ -96,6 +97,11 @@ const Char123LangChar125ServicesSlugRoute =
     path: '/services/$slug',
     getParentRoute: () => Char123LangChar125RouteRoute,
   } as any)
+const ApiPublicMediaFileRoute = ApiPublicMediaFileRouteImport.update({
+  id: '/api/public/media/$file',
+  path: '/api/public/media/$file',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/{-$lang}': typeof Char123LangChar125RouteRouteWithChildren
@@ -111,6 +117,7 @@ export interface FileRoutesByFullPath {
   '/{-$lang}/services/$slug': typeof Char123LangChar125ServicesSlugRoute
   '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
   '/{-$lang}/services/': typeof Char123LangChar125ServicesIndexRoute
+  '/api/public/media/$file': typeof ApiPublicMediaFileRoute
 }
 export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
@@ -125,6 +132,7 @@ export interface FileRoutesByTo {
   '/{-$lang}/services/$slug': typeof Char123LangChar125ServicesSlugRoute
   '/{-$lang}/projects': typeof Char123LangChar125ProjectsIndexRoute
   '/{-$lang}/services': typeof Char123LangChar125ServicesIndexRoute
+  '/api/public/media/$file': typeof ApiPublicMediaFileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -141,6 +149,7 @@ export interface FileRoutesById {
   '/{-$lang}/services/$slug': typeof Char123LangChar125ServicesSlugRoute
   '/{-$lang}/projects/': typeof Char123LangChar125ProjectsIndexRoute
   '/{-$lang}/services/': typeof Char123LangChar125ServicesIndexRoute
+  '/api/public/media/$file': typeof ApiPublicMediaFileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -158,6 +167,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/services/$slug'
     | '/{-$lang}/projects/'
     | '/{-$lang}/services/'
+    | '/api/public/media/$file'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/admin'
@@ -172,6 +182,7 @@ export interface FileRouteTypes {
     | '/{-$lang}/services/$slug'
     | '/{-$lang}/projects'
     | '/{-$lang}/services'
+    | '/api/public/media/$file'
   id:
     | '__root__'
     | '/{-$lang}'
@@ -187,12 +198,14 @@ export interface FileRouteTypes {
     | '/{-$lang}/services/$slug'
     | '/{-$lang}/projects/'
     | '/{-$lang}/services/'
+    | '/api/public/media/$file'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   Char123LangChar125RouteRoute: typeof Char123LangChar125RouteRouteWithChildren
   AdminRoute: typeof AdminRoute
   ApiChatRoute: typeof ApiChatRoute
+  ApiPublicMediaFileRoute: typeof ApiPublicMediaFileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -288,6 +301,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LangChar125ServicesSlugRouteImport
       parentRoute: typeof Char123LangChar125RouteRoute
     }
+    '/api/public/media/$file': {
+      id: '/api/public/media/$file'
+      path: '/api/public/media/$file'
+      fullPath: '/api/public/media/$file'
+      preLoaderRoute: typeof ApiPublicMediaFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -327,6 +347,7 @@ const rootRouteChildren: RootRouteChildren = {
   Char123LangChar125RouteRoute: Char123LangChar125RouteRouteWithChildren,
   AdminRoute: AdminRoute,
   ApiChatRoute: ApiChatRoute,
+  ApiPublicMediaFileRoute: ApiPublicMediaFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
