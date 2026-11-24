@@ -1,4 +1,5 @@
 import type { ImageKey } from "./images";
+import { referenceProjects } from "./reference-projects";
 
 export type ProjectCategory =
   | "resorts"
@@ -58,6 +59,7 @@ export const projectRecords: Project[] = [
   { slug: "villas-new-cairo", name: { ar: "فيلات خاصة – القاهرة الجديدة", en: "Private Villas — New Cairo" }, category: "residential", location: { ar: "القاهرة الجديدة", en: "New Cairo" }, image: "livingStair", gallery: ["livingStair", "wardrobe", "glassStair"] },
   { slug: "villas-north-coast", name: { ar: "فيلات خاصة – الساحل الشمالي", en: "Private Villas — North Coast" }, category: "residential", location: { ar: "الساحل الشمالي", en: "North Coast" }, image: "northCoastVilla", gallery: ["northCoastVilla", "villa", "finish2"] },
   { slug: "hyde-park-villas", name: { ar: "مجموعة فيلات – هايد بارك، القاهرة الجديدة", en: "Villa Collection — Hyde Park, New Cairo" }, category: "residential", location: { ar: "القاهرة الجديدة", en: "New Cairo" }, image: "contracting", gallery: ["contracting", "kitchen", "finish3"] },
+  ...referenceProjects,
 ];
 
 

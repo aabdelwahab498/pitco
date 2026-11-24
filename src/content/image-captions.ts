@@ -1,8 +1,10 @@
 import type { ImageKey } from "./images";
 import type { Text } from "./projects";
+import { referencePhotoCaptions } from "./reference-projects";
 
 /** General, factual description of what each project photo visibly shows — never a project-specific claim. */
 export const imageCaptions: Record<ImageKey, Text> = {
+  ...referencePhotoCaptions,
   resortAerial: { ar: "واجهة مبنى بعد تنفيذ أعمال التشطيب الخارجي", en: "Building facade after exterior finishing works" },
   golfWide: { ar: "حديقة بعد تنفيذ أعمال اللاندسكيب والزراعة", en: "Garden after landscaping and planting works" },
   resortPool: { ar: "حمام سباحة بعد التنفيذ والتشطيب", en: "Swimming pool after construction and finishing" },

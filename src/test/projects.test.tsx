@@ -6,18 +6,18 @@ const ar = getContent("ar").projects;
 const en = getContent("en").projects;
 
 describe("portfolio filters", () => {
-  it("returns the 20 remaining projects without the removed Nubaria project in both languages", () => {
-    expect(filterProjects(ar, "all", "")).toHaveLength(20);
-    expect(filterProjects(en, "all", "")).toHaveLength(20);
+  it("returns all 63 reference projects without the removed Nubaria project in both languages", () => {
+    expect(filterProjects(ar, "all", "")).toHaveLength(63);
+    expect(filterProjects(en, "all", "")).toHaveLength(63);
     expect(ar.some((project) => project.slug === 'nubaria-power')).toBe(false);
     expect(en.some((project) => project.slug === 'nubaria-power')).toBe(false);
   });
-  it("filters sports projects to the 4 listed", () => {
-    expect(filterProjects(en, "sports", "")).toHaveLength(4);
+  it("filters sports projects to the 17 listed", () => {
+    expect(filterProjects(en, "sports", "")).toHaveLength(17);
   });
   it("searches by location in Arabic and English", () => {
-    expect(filterProjects(ar, "all", "شرم الشيخ").map((p) => p.slug)).toEqual(["reef-oasis", "golf-sinai"]);
-    expect(filterProjects(en, "all", "sharm").map((p) => p.slug)).toEqual(["reef-oasis", "golf-sinai"]);
+    expect(filterProjects(ar, "all", "شرم الشيخ").map((p) => p.slug)).toEqual(["reef-oasis", "golf-sinai", "delta-sharm-village", "pansieh-company", "amigo-mall"]);
+    expect(filterProjects(en, "all", "sharm").map((p) => p.slug)).toEqual(["reef-oasis", "golf-sinai", "delta-sharm-village", "pansieh-company", "amigo-mall"]);
   });
 });
 
