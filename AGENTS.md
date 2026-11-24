@@ -46,4 +46,4 @@ use the editor.
 
 - Admin media uses a private `site-media` bucket; `/api/public/media/$file` serves only files referenced by published content, verified before any privileged storage read.
 - Traffic totals record approximate page views without identifiers; never label them unique visitors or synthesize historical statistics.
-- Meta Pixel accepts only numeric IDs, sends page views without matching data, and is gated by the consent module; no raw tracking scripts are stored or executed.
+- Meta Pixel accepts only numeric IDs, sends page views without matching data, and loads only through the `src/lib/consent.ts` gate (region, opt-out, Global Privacy Control) — no raw tracking scripts are stored or executed.

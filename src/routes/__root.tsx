@@ -117,7 +117,6 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <SiteContentContext.Provider value={cms}>
-      <SiteTracking/>
       <Toaster/>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:start-2 focus:z-[60] focus:bg-forest focus:p-3 focus:text-primary-foreground">{t.common.skipToContent}</a>
       <LogoIntro />
@@ -125,6 +124,7 @@ function RootComponent() {
       <main id="main" className="animate-pagein pb-16 lg:pb-0">
         <Outlet />
       </main>
+      <SiteTracking/>
       <SiteFooter />
       <WhatsAppCTA />
       <AssistantChat />

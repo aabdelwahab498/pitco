@@ -46,4 +46,5 @@
 - [x] Add media uploads, social links, visitor reporting and safe pixel configuration.
 - [x] Verify authorized editing, public read-back, permission isolation and mobile/tablet layouts.
 
-- [ ] Activate and verify Meta receipt — awaiting the user’s actual pixel number and consent choice.
+- [x] Settle the consent route: no consent banner, ad tracking is switched off in regions that require it.
+- [ ] Activate and verify Meta receipt — awaiting the user’s actual pixel number (they will enter it in the dashboard).

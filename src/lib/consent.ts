@@ -128,11 +128,6 @@ export function saveChoices(choices: Partial<Record<Purpose, Choice>>) {
   window.dispatchEvent(new Event(CHANGE_EVENT));
 }
 
-export async function needsAnswer(purposes: Purpose[]): Promise<boolean> {
-  const required = await isConsentRequiredRegion();
-  return required && !globalPrivacyControl() && purposes.some((purpose) => storedAnswer(purpose)?.stale ?? true);
-}
-
 /** Fires on changes from this tab and from other tabs. */
 export function onConsentChange(listener: () => void): () => void {
   const onStorage = (event: StorageEvent) => {
