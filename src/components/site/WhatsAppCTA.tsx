@@ -26,6 +26,7 @@ export function WhatsAppCTA() {
           <a
             key={key}
             href={href}
+            onClick={() => window.__lovableEvents?.track?.("project.social_link_clicked", { platform: key, placement: "floating" })}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`${socialPlatformByKey[key].latin} — PITCO`}
@@ -40,7 +41,7 @@ export function WhatsAppCTA() {
         <a href={company.phoneHref} className="flex flex-col items-center gap-1 py-2.5 text-xs text-forest"><Phone className="size-5" aria-hidden />{t.common.call}</a>
         <a href={company.whatsapp} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-1 py-2.5 text-xs text-[#25D366]"><MessageCircle className="size-5" aria-hidden />{t.common.whatsapp}</a>
         {social.map(({ key, href }) => (
-          <a key={key} href={href} target="_blank" rel="noopener noreferrer" aria-label={socialPlatformByKey[key].latin} className={`flex items-center justify-center px-3 ${key === "facebook" ? "text-[#1877F2]" : "text-[#E4405F]"}`}>
+          <a key={key} href={href} onClick={() => window.__lovableEvents?.track?.("project.social_link_clicked", { platform: key, placement: "mobile_bar" })} target="_blank" rel="noopener noreferrer" aria-label={socialPlatformByKey[key].latin} className={`flex items-center justify-center px-3 ${key === "facebook" ? "text-[#1877F2]" : "text-[#E4405F]"}`}>
             {key === "facebook" ? <Facebook className="size-5" /> : <Instagram className="size-5" />}
           </a>
         ))}

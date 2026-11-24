@@ -46,4 +46,5 @@ use the editor.
 
 - Admin media uses a private `site-media` bucket; `/api/public/media/$file` serves only files referenced by published content, verified before any privileged storage read.
 - Traffic totals record approximate page views without identifiers; never label them unique visitors or synthesize historical statistics.
+- Public social-link clicks call the injected Lovable event tracker directly in each existing click handler, with platform and placement only; this keeps counts queryable without collecting destination URLs or counting admin previews.
 - Meta Pixel accepts only numeric IDs, sends page views without matching data, and loads only through the `src/lib/consent.ts` gate (region, opt-out, Global Privacy Control) — no raw tracking scripts are stored or executed.
