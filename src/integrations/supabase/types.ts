@@ -188,6 +188,27 @@ export type Database = {
         }
         Relationships: []
       }
+      site_social_clicks: {
+        Row: {
+          clicks: number
+          day: string
+          placement: string
+          platform: string
+        }
+        Insert: {
+          clicks?: number
+          day?: string
+          placement: string
+          platform: string
+        }
+        Update: {
+          clicks?: number
+          day?: string
+          placement?: string
+          platform?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           created_at: string
@@ -225,6 +246,10 @@ export type Database = {
       media_is_published: { Args: { media_path: string }; Returns: boolean }
       record_site_view: {
         Args: { view_device: string; view_path: string }
+        Returns: undefined
+      }
+      record_social_click: {
+        Args: { click_placement: string; click_platform: string }
         Returns: undefined
       }
     }

@@ -55,4 +55,4 @@
 
 # Conversion and social reporting
 - [x] Track successful quote submissions and verify success/failure branches.
-- [ ] Add admin social-click reporting by platform, placement and date range — awaiting an available runtime event-query source or the user's choice of an independent counter.
+- [x] Add admin social-click reporting by platform, placement and date range (independent anonymous daily counter).
