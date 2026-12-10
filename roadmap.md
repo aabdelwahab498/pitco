@@ -56,3 +56,7 @@
 # Conversion and social reporting
 - [x] Track successful quote submissions and verify success/failure branches.
 - [x] Add admin social-click reporting by platform, placement and date range (independent anonymous daily counter).
+
+# Current error and delivery audit
+- [x] Resolve the reported React import error and verify the preview.
+- [x] Prepare an honest current-site report covering pages, content, administration, gaps and delivery steps.
