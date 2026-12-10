@@ -31,7 +31,7 @@ use the editor.
 
 ## PITCO site
 - Typed files under `src/content/` are CMS fallbacks; `site_content` stores validated drafts and published bilingual overrides, loaded by the root query provider. Public reads project only published columns; staff saves use authenticated server functions and optimistic timestamps.
-- The quote form submits through `src/lib/quote-submit.ts` → `submitQuoteRequest` server fn (saves + AI-scores); the contact form is still demo. Admin access is role-based via `public.user_roles` (owner/admin); the first account to sign up becomes owner.
+- The quote form submits through `src/lib/quote-submit.ts` → `submitQuoteRequest` server fn (saves + AI-scores); the contact form saves to `public.contact_messages` via `submitContactMessage` (shown in the admin "رسائل التواصل" tab). Admin access is role-based via `public.user_roles` (owner/admin); the first account to sign up becomes owner.
 - Logo renders via the `Logo` component only, so an official SVG can replace the PNG in one place.
 - Logo intro (`LogoIntro`) is a mask reveal of the real raster logo plus a FLIP onto `[data-header-logo]`, gated by a pre-hydration sessionStorage script; no vector logo exists, so never fake SVG paths.
 - i18n: pages live under the optional `src/routes/{-$lang}/` segment (Arabic unprefixed, English `/en`); UI strings come from `src/i18n/messages/*` via `useT()`/`getT()` and bilingual content via `useContent()`, and internal links use `LLink` — one implementation per page, no duplicated routes.

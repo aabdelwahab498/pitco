@@ -25,6 +25,7 @@ export type Database = {
           target_email: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           actor_email?: string | null
           actor_id?: string | null
@@ -44,6 +45,37 @@ export type Database = {
           role?: string | null
           target_email?: string | null
           user_agent?: string | null
+        }
+        Relationships: []
+      }
+      contact_messages: {
+        Row: {
+          created_at: string
+          id: string
+          locale: string
+          message: string
+          name: string
+          phone: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          locale?: string
+          message: string
+          name: string
+          phone: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          locale?: string
+          message?: string
+          name?: string
+          phone?: string
+          status?: string
         }
         Relationships: []
       }
@@ -70,6 +102,7 @@ export type Database = {
           status: string
           worth_call: boolean | null
         }
+        ComputedFields: never
         Insert: {
           ai_error?: string | null
           ai_reasons?: string[] | null
@@ -118,21 +151,22 @@ export type Database = {
       }
       site_content: {
         Row: {
-          draft: Json
+          draft: NonNullable<Json>
           key: string
-          published: Json
+          published: NonNullable<Json>
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
-          draft?: Json
+          draft?: NonNullable<Json>
           key: string
-          published?: Json
+          published?: NonNullable<Json>
           updated_at?: string
         }
         Update: {
-          draft?: Json
+          draft?: NonNullable<Json>
           key?: string
-          published?: Json
+          published?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
@@ -144,6 +178,7 @@ export type Database = {
           path: string
           views: number
         }
+        ComputedFields: never
         Insert: {
           day?: string
           device: string
@@ -168,6 +203,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           email?: string | null
           facebook?: string | null
@@ -195,6 +231,7 @@ export type Database = {
           placement: string
           platform: string
         }
+        ComputedFields: never
         Insert: {
           clicks?: number
           day?: string
@@ -216,6 +253,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string

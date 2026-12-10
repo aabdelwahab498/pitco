@@ -1,5 +1,7 @@
 import {publishedContentOptions} from "@/lib/published-content";
 import { useState } from "react";
+import { useServerFn } from "@tanstack/react-start";
+import { submitContactMessage } from "@/lib/contact.functions";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useContent } from "@/content";
 import { getT, langParam, seo, toLocale, useLocale, useT } from "@/i18n";
@@ -29,6 +31,9 @@ function Contact() {
     message: z.string().trim().min(5, v.message).max(1000, v.messageMax),
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const send = useServerFn(submitContactMessage);
   const cards = [
     { icon: Phone, k: t.contact.phone, v: <span className="latin">{company.phone}</span>, href: company.phoneHref },
     { icon: MessageCircle, k: t.common.whatsapp, v: t.contact.directMessage, href: company.whatsapp, ext: true },
@@ -74,12 +79,17 @@ function Contact() {
                 setErrors(Object.fromEntries(r.error.issues.map((i) => [i.path[0], i.message])));
                 return;
               }
-              void navigate({ to: "/{-$lang}/thank-you", params: { lang: langParam(locale) } });
+              setErrors({});
+              setFailed(false);
+              setBusy(true);
+              send({ data: { ...r.data, locale } })
+                .then(() => navigate({ to: "/{-$lang}/thank-you", params: { lang: langParam(locale) } }))
+                .catch(() => setFailed(true))
+                .finally(() => setBusy(false));
             }}
           >
             <h2 className="text-2xl font-bold text-forest">{t.contact.formTitle}</h2>
-            <p className="mt-2 text-sm text-muted-foreground">{t.contact.demoDisclosure}</p>
-            <div className="mt-8 space-y-5">
+                        <div className="mt-8 space-y-5">
               {[{ n: "name", l: t.contact.name }, { n: "phone", l: t.contact.phoneNumber, t: "tel" }].map((f) => (
                 <label key={f.n} className="block">
                   <span className="mb-2 block text-sm font-medium">{f.l}</span>
@@ -93,7 +103,8 @@ function Contact() {
                 {errors["message"] && <span role="alert" className="mt-2 block text-sm text-destructive">{errors["message"]}</span>}
               </label>
             </div>
-            <button type="submit" className={`${btn.primary} mt-8 w-full`}>{t.contact.submit}</button>
+            {failed && <p role="alert" className="mt-6 text-sm text-destructive">{t.contact.sendError}</p>}
+            <button type="submit" disabled={busy} className={`${btn.primary} mt-8 w-full disabled:opacity-60`}>{busy ? t.contact.sending : t.contact.submit}</button>
           </form>
         </div>
       </section>

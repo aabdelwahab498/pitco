@@ -17,7 +17,7 @@ export const saveContent = createServerFn({method:'POST'}).middleware([requireSu
  const value=parseCms(v.key,v.value);if(JSON.stringify(value).length>2000000)throw new Error('المحتوى أكبر من الحد المسموح');return {...v,value};
 }).handler(async({data,context})=>{
  const {data:staff}=await context.supabase.rpc('is_staff',{_user_id:context.userId});if(!staff)throw new Error('غير مصرح');
- const stamp=new Date().toISOString();const value=JSON.parse(JSON.stringify(data.value)) as Json;
+ const stamp=new Date().toISOString();const value=JSON.parse(JSON.stringify(data.value)) as NonNullable<Json>;
  if(data.expected){
  const {data:saved,error}=await context.supabase.from('site_content').update({draft:value,...(data.publish?{published:value}:{}),updated_at:stamp}).eq('key',data.key).eq('updated_at',data.expected).select('key').maybeSingle();
  if(error)throw error;if(!saved)throw new Error('تغير المحتوى بواسطة مشرف آخر. أعد التحميل قبل الحفظ');
