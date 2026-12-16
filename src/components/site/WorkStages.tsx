@@ -38,7 +38,7 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
       {opening && <CinematicHero />}
       <div className={cn('container-site', opening && 'pt-9 md:pt-12')}>
         <Label n="02">{t.home.stagesLabel}</Label>
-        <h2 className="mt-5 max-w-3xl text-3xl leading-[1.6] font-light md:text-4xl">{t.home.stagesTitle}</h2>
+        <h2 id="homepage-content" tabIndex={-1} className="mt-5 max-w-3xl scroll-mt-28 text-3xl leading-[1.6] font-light md:text-4xl">{t.home.stagesTitle}</h2>
         <p className="mt-4 text-xs leading-7 text-muted-foreground">{t.home.stagesNote}</p>
         <div role="tablist" aria-label={t.home.stagesLabel} className="mt-9 grid grid-cols-2 border-b md:grid-cols-4 border-border">
           {workStageGroups.map((item, index) => (

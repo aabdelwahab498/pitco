@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
+import { ArrowDown, Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { useContent } from "@/content";
 import { usePhotography } from "@/content/cms-context";
 import { workPhotography, type WorkPhoto } from "@/content/photography";
@@ -29,6 +29,7 @@ export function CinematicHero() {
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [ended, setEnded] = useState(false);
+  const [skipped, setSkipped] = useState(false);
   const [muted, setMuted] = useState(true);
   const [inView, setInView] = useState(false);
   const [tabVisible, setTabVisible] = useState(true);
@@ -65,13 +66,13 @@ export function CinematicHero() {
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!video || !ready || ended || failed) return;
+    if (!video || !ready || ended || failed || skipped) return;
     if (inView && tabVisible && !userPaused.current) {
       video.play().catch(() => setPlayback("paused"));
     } else {
       video.pause();
     }
-  }, [inView, tabVisible, ready, ended, failed]);
+  }, [inView, tabVisible, ready, ended, failed, skipped]);
 
   useEffect(() => {
     if (videoRef.current) videoRef.current.muted = muted;
@@ -97,9 +98,21 @@ export function CinematicHero() {
     video.pause();
   };
 
-  const showVideo = source !== null && !failed;
-  const showFrame = ready && !ended && !failed;
-  const showControls = ready && !failed;
+  const skipVideo = () => {
+    userPaused.current = true;
+    videoRef.current?.pause();
+    setSkipped(true);
+    setPlayback("paused");
+    const content = document.getElementById("homepage-content");
+    if (!content) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    content.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+    content.focus({ preventScroll: true });
+  };
+
+  const showVideo = source !== null && !failed && !skipped;
+  const showFrame = ready && !ended && !failed && !skipped;
+  const showControls = ready && !failed && !skipped;
 
   return (
     <div ref={root} className="relative isolate min-h-[100svh] overflow-hidden portrait:min-h-[calc(100svh-5rem)] landscape:min-h-[calc(100svh-5rem)] max-lg:landscape:min-h-[calc(100svh-9rem)] bg-deep" aria-label={t.home.video.label}>
@@ -155,6 +168,17 @@ export function CinematicHero() {
           <LLink to="/services"><ArrowLink light>{t.home.exploreServices}</ArrowLink></LLink>
         </div>
       </div>
+
+      {showVideo && !ended && (
+        <button
+          type="button"
+          onClick={skipVideo}
+          className="absolute left-1/2 z-30 inline-flex min-h-11 -translate-x-1/2 items-center gap-2 border border-on-image/40 bg-overlay/60 px-3 text-xs text-on-image backdrop-blur-md transition-colors hover:bg-on-image hover:text-deep portrait:left-5 portrait:top-[calc(56.25vw+0.75rem)] portrait:translate-x-0 landscape:top-28 sm:px-4 sm:text-sm"
+        >
+          <span>{t.home.video.skip}</span>
+          <ArrowDown className="size-4" aria-hidden="true" />
+        </button>
+      )}
 
       {showControls && (
         <div className="absolute end-5 z-20 flex gap-2 portrait:top-[calc(56.25vw+0.75rem)] landscape:top-28 md:end-10" dir="ltr" aria-label={t.home.video.controls}>
