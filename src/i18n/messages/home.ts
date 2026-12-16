@@ -38,6 +38,15 @@ export const ar = {
   compareStages: "مقارنة مراحل الأعمال",
   identityTitle: "بيتكو للمقاولات والتشطيبات",
   identityIntro: "أعمال التنفيذ، التشطيبات الداخلية والواجهات — من الموقع إلى تفاصيل المساحة.",
+  video: {
+    label: "مقدمة بيتكو السينمائية",
+    controls: "التحكم في الفيديو",
+    pause: "إيقاف الفيديو مؤقتًا",
+    play: "تشغيل الفيديو",
+    replay: "إعادة الفيديو من البداية",
+    mute: "كتم الصوت",
+    unmute: "تشغيل الصوت",
+  },
 };
 
 export const en: typeof ar = {
@@ -80,4 +89,13 @@ export const en: typeof ar = {
   compareStages: "Compare work stages",
   identityTitle: "PITCO Contracting & Finishing",
   identityIntro: "Construction, interior finishes and facades — from the site to every detail of the space.",
+  video: {
+    label: "PITCO cinematic introduction",
+    controls: "Video controls",
+    pause: "Pause video",
+    play: "Play video",
+    replay: "Replay video from the beginning",
+    mute: "Mute sound",
+    unmute: "Turn sound on",
+  },
 };

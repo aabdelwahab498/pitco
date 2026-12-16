@@ -8,7 +8,7 @@ import { Button } from '@/components/ui/button';
 import { Label } from './primitives';
 import { cn } from '@/lib/utils';
 import { StageComparison } from './StageComparison';
-import { OpeningShowcase } from './OpeningShowcase';
+import { CinematicHero } from './CinematicHero';
 
 export function WorkStages({ opening = false }: { opening?: boolean }) {
   const {stages:workStages}=usePhotography();
@@ -35,7 +35,7 @@ export function WorkStages({ opening = false }: { opening?: boolean }) {
   if (!stage) return null;
   return (
     <section ref={section} id="work-stages" className={cn('border-y border-border scroll-mt-24', opening ? 'pt-20 pb-12 md:pb-16' : 'py-16 md:py-24')}>
-      {opening && <OpeningShowcase />}
+      {opening && <CinematicHero />}
       <div className={cn('container-site', opening && 'pt-9 md:pt-12')}>
         <Label n="02">{t.home.stagesLabel}</Label>
         <h2 className="mt-5 max-w-3xl text-3xl leading-[1.6] font-light md:text-4xl">{t.home.stagesTitle}</h2>

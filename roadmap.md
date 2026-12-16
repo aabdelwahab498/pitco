@@ -60,3 +60,8 @@
 # Current error and delivery audit
 - [x] Resolve the reported React import error and verify the preview.
 - [x] Prepare an honest current-site report covering pages, content, administration, gaps and delivery steps.
+
+# Cinematic Mux introduction
+- [x] Add a full-screen, accessible Mux hero with static poster, playback controls and performance fallbacks.
+- [ ] Verify the supplied Mux identifier and playback; blocked: Mux rejects it as an Asset ID, awaiting a public Playback ID.
+- [x] Recheck the reported mobile-hook TypeScript error and test desktop/mobile and reduced-data behavior.
