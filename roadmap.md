@@ -63,5 +63,6 @@
 
 # Cinematic Mux introduction
 - [x] Add a full-screen, accessible Mux hero with static poster, playback controls and performance fallbacks.
-- [ ] Verify the supplied Mux identifier and playback; blocked: Mux rejects it as an Asset ID, awaiting a public Playback ID.
+- [x] Replace Mux with the client-uploaded film, hosted as two optimized CDN files (720p and 480p).
+- [x] Verify playback, controls and layout on desktop, tablet and mobile.
 - [x] Recheck the reported mobile-hook TypeScript error and test desktop/mobile and reduced-data behavior.

@@ -1,15 +1,13 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Pause, Play, RotateCcw, Volume2, VolumeX } from "lucide-react";
 import { useContent } from "@/content";
 import { usePhotography } from "@/content/cms-context";
 import { workPhotography, type WorkPhoto } from "@/content/photography";
 import { useT } from "@/i18n";
 import { LLink } from "@/i18n/LLink";
-import { MUX_PLAYBACK_ID, shouldLoadCinematicVideo } from "@/lib/cinematic-video";
+import { pickCinematicSource, shouldLoadCinematicVideo } from "@/lib/cinematic-video";
 import { cn } from "@/lib/utils";
 import { ArrowLink, Logo } from "./primitives";
-
-const MuxVideo = lazy(() => import("@mux/mux-video-react"));
 
 type PlaybackState = "loading" | "playing" | "paused" | "ended";
 
@@ -18,16 +16,16 @@ interface NetworkInformationLike {
   effectiveType?: string;
 }
 
-/** Full-screen cinematic opening. Mux loads only after the static, usable hero has rendered. */
+/** Full-screen cinematic opening. The film loads only after the static, usable hero has rendered. */
 export function CinematicHero() {
   const t = useT();
   const { locale } = useContent();
   const { opening } = usePhotography();
   const poster: WorkPhoto = opening[0]?.photos[0] ?? workPhotography.doorEntrance;
   const root = useRef<HTMLDivElement>(null);
-  const videoRef = useRef<HTMLVideoElement | undefined>(undefined);
+  const videoRef = useRef<HTMLVideoElement>(null);
   const userPaused = useRef(false);
-  const [shouldLoad, setShouldLoad] = useState(false);
+  const [source, setSource] = useState<string | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
   const [ended, setEnded] = useState(false);
@@ -37,7 +35,6 @@ export function CinematicHero() {
   const [playback, setPlayback] = useState<PlaybackState>("loading");
 
   useEffect(() => {
-    if (!MUX_PLAYBACK_ID) return;
     const connection = (navigator as Navigator & { connection?: NetworkInformationLike }).connection;
     if (!shouldLoadCinematicVideo({
       reducedMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -46,7 +43,7 @@ export function CinematicHero() {
     })) return;
 
     let cancelled = false;
-    const load = () => { if (!cancelled) setShouldLoad(true); };
+    const load = () => { if (!cancelled) setSource(pickCinematicSource(window.innerWidth)); };
     const id = window.setTimeout(load, 900);
     return () => { cancelled = true; window.clearTimeout(id); };
   }, []);
@@ -76,6 +73,10 @@ export function CinematicHero() {
     }
   }, [inView, tabVisible, ready, ended, failed]);
 
+  useEffect(() => {
+    if (videoRef.current) videoRef.current.muted = muted;
+  }, [muted, source]);
+
   const play = (fromStart = false) => {
     const video = videoRef.current;
     if (!video) return;
@@ -96,12 +97,12 @@ export function CinematicHero() {
     video.pause();
   };
 
-  const showVideo = Boolean(MUX_PLAYBACK_ID) && shouldLoad && !failed;
+  const showVideo = source !== null && !failed;
   const showFrame = ready && !ended && !failed;
   const showControls = ready && !failed;
 
   return (
-    <div ref={root} className="relative isolate min-h-[100svh] overflow-hidden bg-deep" aria-label={t.home.video.label}>
+    <div ref={root} className="relative isolate min-h-[100svh] overflow-hidden portrait:min-h-[calc(100svh-5rem)] landscape:min-h-[calc(100svh-5rem)] max-lg:landscape:min-h-[calc(100svh-9rem)] bg-deep" aria-label={t.home.video.label}>
       <img
         src={poster.large}
         srcSet={poster.srcSet}
@@ -113,39 +114,39 @@ export function CinematicHero() {
         fetchPriority="high"
         className="absolute inset-0 size-full object-cover"
       />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-overlay/90 via-overlay/25 to-overlay/55" />
+      {/* The film carries its own logo and caption: wide screens show it full-bleed without the site text; upright screens show it uncropped above the text. */}
       {showVideo && (
-        <Suspense fallback={null}>
-          <MuxVideo
-            ref={videoRef}
-            playbackId={MUX_PLAYBACK_ID}
-            streamType="on-demand"
-            className={cn(
-              "absolute inset-0 size-full object-cover transition-opacity duration-700",
-              showFrame ? "opacity-100" : "pointer-events-none opacity-0",
-            )}
-            autoPlay="muted"
-            muted={muted}
-            playsInline
-            controls={false}
-            loop={false}
-            preload="auto"
-            capRenditionToPlayerSize
-            disableTracking
-            disableCookies
-            maxReconnectRetries={1}
-            aria-hidden="true"
-            onCanPlay={() => setReady(true)}
-            onPlaying={() => { setReady(true); setPlayback("playing"); }}
-            onPause={() => { if (!ended) setPlayback("paused"); }}
-            onEnded={() => { setEnded(true); setPlayback("ended"); }}
-            onError={() => { setFailed(true); setReady(false); }}
-          />
-        </Suspense>
+        <video
+          ref={videoRef}
+          src={source}
+          className={cn(
+            "absolute inset-x-0 top-0 aspect-video w-full object-cover transition-opacity duration-700 landscape:inset-0 landscape:aspect-auto landscape:size-full",
+            showFrame ? "opacity-100" : "pointer-events-none opacity-0",
+          )}
+          autoPlay
+          muted
+          playsInline
+          controls={false}
+          loop={false}
+          preload="auto"
+          aria-hidden="true"
+          onCanPlay={() => setReady(true)}
+          onPlaying={() => { setReady(true); setPlayback("playing"); }}
+          onPause={() => { if (!ended) setPlayback("paused"); }}
+          onEnded={() => { setEnded(true); setPlayback("ended"); }}
+          onError={() => { setFailed(true); setReady(false); }}
+        />
       )}
 
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-overlay/90 via-overlay/25 to-overlay/55" />
-      <div className="container-site pointer-events-none relative z-10 flex min-h-[100svh] flex-col justify-end pb-52 pt-32 text-on-image md:pb-40">
-        <div className="dark mb-5 w-fit"><Logo className="size-20 md:size-24" /></div>
+      <div
+        className={cn(
+          "container-site pointer-events-none relative z-10 flex min-h-[100svh] flex-col portrait:min-h-[calc(100svh-5rem)] landscape:min-h-[calc(100svh-5rem)] max-lg:landscape:min-h-[calc(100svh-9rem)] justify-end pb-52 pt-32 text-on-image transition-opacity duration-500 md:pb-40",
+          showVideo && "portrait:pt-[calc(56.25vw+4.5rem)]",
+          showFrame && "landscape:invisible landscape:absolute landscape:inset-0 landscape:opacity-0",
+        )}
+      >
+        <div className={cn("dark mb-5 w-fit", showVideo && "portrait:hidden")}><Logo className="size-20 md:size-24" /></div>
         <h1 className="max-w-3xl text-3xl font-light leading-[1.6] md:text-5xl">{t.home.identityTitle}</h1>
         <p className="mt-4 max-w-xl text-sm leading-8 text-on-image/85 md:text-base">{t.home.identityIntro}</p>
         <div className="pointer-events-auto mt-6 flex flex-wrap gap-x-8 gap-y-3 text-sm">
@@ -156,7 +157,7 @@ export function CinematicHero() {
       </div>
 
       {showControls && (
-        <div className="absolute top-28 end-5 z-20 flex gap-2 md:end-10" dir="ltr" aria-label={t.home.video.controls}>
+        <div className="absolute end-5 z-20 flex gap-2 portrait:top-[calc(56.25vw+0.75rem)] landscape:top-28 md:end-10" dir="ltr" aria-label={t.home.video.controls}>
           <button
             type="button"
             onClick={togglePlayback}
@@ -166,7 +167,7 @@ export function CinematicHero() {
           >
             {ended ? <RotateCcw className="size-4" /> : playback === "playing" ? <Pause className="size-4" /> : <Play className="size-4" />}
           </button>
-          <button
+          {!ended && <button
             type="button"
             onClick={() => play(true)}
             aria-label={t.home.video.replay}
@@ -174,7 +175,7 @@ export function CinematicHero() {
             className="flex size-11 items-center justify-center border border-on-image/30 bg-overlay/30 text-on-image backdrop-blur-md transition-colors hover:bg-on-image hover:text-deep"
           >
             <RotateCcw className="size-4" />
-          </button>
+          </button>}
           <button
             type="button"
             onClick={() => setMuted((value) => !value)}

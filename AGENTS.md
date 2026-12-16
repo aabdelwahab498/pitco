@@ -48,3 +48,4 @@ use the editor.
 - Traffic totals record approximate page views without identifiers; never label them unique visitors or synthesize historical statistics.
 - Public social-link clicks call the injected Lovable event tracker directly in each existing click handler, with platform and placement only; this keeps counts queryable without collecting destination URLs or counting admin previews.
 - Meta Pixel accepts only numeric IDs, sends page views without matching data, and loads only through the `src/lib/consent.ts` gate (region, opt-out, Global Privacy Control) — no raw tracking scripts are stored or executed.
+- The homepage opening film is self-hosted as two CDN asset pointers (720p/480p) chosen in `src/lib/cinematic-video.ts`; it carries its own logo and caption, so wide screens hide the site text during playback and upright screens show the film uncropped above it — keeps the baked-in caption readable.

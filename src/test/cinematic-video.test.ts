@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { shouldLoadCinematicVideo } from "@/lib/cinematic-video";
+import { CINEMATIC_VIDEO, pickCinematicSource, shouldLoadCinematicVideo } from "@/lib/cinematic-video";
 
 describe("cinematic video loading preferences", () => {
   it("keeps the static hero when reduced motion is requested", () => {
@@ -17,5 +17,11 @@ describe("cinematic video loading preferences", () => {
 
   it("allows adaptive playback on a suitable connection", () => {
     expect(shouldLoadCinematicVideo({ reducedMotion: false, saveData: false, effectiveType: "4g" })).toBe(true);
+  });
+
+  it("serves the lighter file to phones and the 720p file to wider screens", () => {
+    expect(pickCinematicSource(390)).toBe(CINEMATIC_VIDEO.mobile);
+    expect(pickCinematicSource(820)).toBe(CINEMATIC_VIDEO.desktop);
+    expect(pickCinematicSource(1280)).toBe(CINEMATIC_VIDEO.desktop);
   });
 });

@@ -1,5 +1,13 @@
-/** Add the asset's public Playback ID here. The supplied Asset ID is intentionally not requested. */
-export const MUX_PLAYBACK_ID = "";
+import desktopVideo from "@/assets/video/pitco-intro-720.mp4.asset.json";
+import mobileVideo from "@/assets/video/pitco-intro-480.mp4.asset.json";
+
+/** Client-supplied opening film, hosted as CDN assets in two sizes. */
+export const CINEMATIC_VIDEO = { desktop: desktopVideo.url, mobile: mobileVideo.url } as const;
+
+/** Phones get the lighter file; tablets and desktops the 720p one. */
+export function pickCinematicSource(viewportWidth: number): string {
+  return viewportWidth < 768 ? CINEMATIC_VIDEO.mobile : CINEMATIC_VIDEO.desktop;
+}
 
 export interface VideoConnectionPreference {
   reducedMotion: boolean;
