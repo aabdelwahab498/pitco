@@ -2,6 +2,7 @@ import {publishedContentOptions} from "@/lib/published-content";
 import { useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { submitContactMessage } from "@/lib/contact.functions";
+import { trackPixel } from "@/lib/meta-pixel";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useContent } from "@/content";
 import { getT, langParam, seo, toLocale, useLocale, useT } from "@/i18n";
@@ -83,7 +84,7 @@ function Contact() {
               setFailed(false);
               setBusy(true);
               send({ data: { ...r.data, locale } })
-                .then(() => navigate({ to: "/{-$lang}/thank-you", params: { lang: langParam(locale) } }))
+                .then(() => { trackPixel("Contact"); return navigate({ to: "/{-$lang}/thank-you", params: { lang: langParam(locale) } }); })
                 .catch(() => setFailed(true))
                 .finally(() => setBusy(false));
             }}

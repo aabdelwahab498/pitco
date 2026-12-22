@@ -17,7 +17,7 @@ export const cmsSchemas = {
  media:z.record(mediaUrl),
  opening:z.array(z.object({id:z.string(),label:text,description:text,photos:z.array(workPhoto).min(1).max(50)})).length(4),
  stages:z.array(z.object({id:z.string(),groupId:z.enum(['facades','interiors','landscape','sports']),label:text,before:workPhoto,after:workPhoto})).min(1).max(100),
- tracking:z.object({pixelId:z.string().regex(/^$|^[0-9]{8,25}$/),enabled:z.boolean()}).refine(v=>!v.enabled || v.pixelId.length>=8,'أدخل رقم البيكسل قبل تفعيله'),
+ tracking:z.object({pixelId:z.string().regex(/^$|^[0-9]{15,16}$/,'رقم البيكسل لازم يكون أرقام فقط وطوله 15 أو 16 رقم'),enabled:z.boolean()}).refine(v=>!v.enabled || v.pixelId.length>=15,'أدخل رقم البيكسل قبل تفعيله'),
 } as const;
 export type CmsKey = keyof typeof cmsSchemas;
 export type CmsData = { [K in CmsKey]?: z.infer<(typeof cmsSchemas)[K]> };

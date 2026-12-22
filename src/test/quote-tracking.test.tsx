@@ -3,7 +3,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { QuoteForm } from "@/components/site/QuoteForm";
 import { en } from "@/i18n/messages/quote";
 
-const mocks = vi.hoisted(() => ({ submit: vi.fn(), navigate: vi.fn() }));
+const mocks = vi.hoisted(() => ({ submit: vi.fn(), navigate: vi.fn(), pixel: vi.fn() }));
+vi.mock("@/lib/meta-pixel", () => ({ trackPixel: mocks.pixel }));
 vi.mock("@/lib/quote-submit", async (original) => ({
   ...await original<typeof import("@/lib/quote-submit")>(),
   submitQuote: mocks.submit,
@@ -17,6 +18,7 @@ vi.mock("@/components/site/primitives", () => ({ btn: { outline: "", primary: ""
 beforeEach(() => {
   mocks.submit.mockReset();
   mocks.navigate.mockReset();
+  mocks.pixel.mockReset();
 });
 afterEach(() => {
   cleanup();
@@ -47,10 +49,13 @@ describe("completed quote request tracking", () => {
     await fillRequest();
     await waitFor(() => expect(mocks.submit).toHaveBeenCalledTimes(1));
     expect(track).not.toHaveBeenCalled();
+    expect(mocks.pixel).not.toHaveBeenCalled();
     if (!confirm) throw new Error("Submission was not started");
     confirm({ ok: true });
     await waitFor(() => expect(track).toHaveBeenCalledTimes(1));
     expect(track).toHaveBeenCalledWith("project.quote_request_submitted");
+    expect(mocks.pixel).toHaveBeenCalledTimes(1);
+    expect(mocks.pixel).toHaveBeenCalledWith("Lead");
     expect(mocks.navigate).toHaveBeenCalledTimes(1);
   });
 
@@ -63,6 +68,7 @@ describe("completed quote request tracking", () => {
     await fillRequest();
     await waitFor(() => expect(alert).toHaveBeenCalledTimes(1));
     expect(track).not.toHaveBeenCalled();
+    expect(mocks.pixel).not.toHaveBeenCalled();
     expect(mocks.navigate).not.toHaveBeenCalled();
   });
 

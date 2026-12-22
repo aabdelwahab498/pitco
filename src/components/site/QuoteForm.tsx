@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Paperclip } from "lucide-react";
 import { quoteBaseSchema, quoteSchema, submitQuote, type QuoteInput } from "@/lib/quote-submit";
+import { trackPixel } from "@/lib/meta-pixel";
 import { useContent } from "@/content";
 import { useT } from "@/i18n";
 import { langParam, useLocale } from "@/i18n/locale";
@@ -52,6 +53,7 @@ export function QuoteForm({ defaultService }: { defaultService?: string | undefi
     try { await submitQuote(data, locale === "en" ? "en" : "ar"); }
     catch { alert(locale === "en" ? "Sorry, the request could not be sent. Please try again or call us." : "عذرًا، تعذّر إرسال الطلب. حاول مرة أخرى أو اتصل بنا."); return; }
     window.__lovableEvents?.track?.("project.quote_request_submitted");
+    trackPixel("Lead");
     void navigate({ to: "/{-$lang}/thank-you", params: { lang: langParam(locale) } });
   };
 
