@@ -66,3 +66,8 @@
 - [x] Replace Mux with the client-uploaded film, hosted as two optimized CDN files (720p and 480p).
 - [x] Verify playback, controls and layout on desktop, tablet and mobile.
 - [x] Recheck the reported mobile-hook TypeScript error and test desktop/mobile and reduced-data behavior.
+
+# Single homepage film
+- [x] Replace opening film with the existing static villa entrance, keeping text and links.
+- [x] Verify one finishing film and static opening on desktop/mobile.
+- [ ] Publish and verify the live custom domain.
