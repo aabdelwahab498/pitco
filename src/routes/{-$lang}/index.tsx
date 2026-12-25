@@ -1,6 +1,6 @@
 import {publishedContentOptions} from "@/lib/published-content";
 import { CountUp } from "@/components/site/CountUp";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useContent } from "@/content";
@@ -11,6 +11,7 @@ import { ArrowLink, CtaBand, Label, Reveal } from "@/components/site/primitives"
 import { workPhotography, type WorkPhoto } from "@/content/photography";
 import { Button } from "@/components/ui/button";
 import { ProjectCard } from "@/components/site/projects";
+import { pickCinematicSource } from "@/lib/cinematic-video";
 import { cn } from "@/lib/utils";
 import { WorkStages } from "@/components/site/WorkStages";
 
@@ -55,10 +56,40 @@ function PhotoFigure({ photo, className, aspect }: { photo: WorkPhoto; className
 
 function FinishingShowcase() {
   const t = useT();
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [videoSrc, setVideoSrc] = useState<string | null>(null);
+
+  useEffect(() => {
+    setVideoSrc(pickCinematicSource(window.innerWidth));
+  }, []);
+
+  useEffect(() => {
+    const video = videoRef.current;
+    if (!video || !videoSrc) return;
+    video.muted = true;
+    video.play().catch(() => {});
+  }, [videoSrc]);
+
   return <section id="finishing" className="container-site scroll-mt-24 pb-20 md:pb-32">
     <div className="mb-12 grid gap-6 md:grid-cols-12">
       <div className="md:col-span-3"><Label n="02">{t.home.finishingLabel}</Label></div>
       <h2 className="max-w-3xl text-3xl leading-[1.6] font-light md:col-span-9 md:text-4xl">{t.home.finishingTitle}</h2>
+    </div>
+    <div className="mb-10 aspect-video w-full overflow-hidden bg-deep md:mb-16">
+      {videoSrc && (
+        <video
+          ref={videoRef}
+          src={videoSrc}
+          poster={workPhotography.staircase.large}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label={t.home.video.label}
+          className="size-full object-cover"
+        />
+      )}
     </div>
     <div className="grid items-start gap-10 md:grid-cols-12 md:gap-x-12 md:gap-y-20">
       <PhotoFigure photo={workPhotography.staircase} aspect="aspect-[3/4]" className="md:col-span-7" />
