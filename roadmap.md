@@ -70,4 +70,4 @@
 # Single homepage film
 - [x] Replace opening film with the existing static villa entrance, keeping text and links.
 - [x] Verify one finishing film and static opening on desktop/mobile.
-- [ ] Publish and verify the live custom domain.
+- [x] Publish and verify the live custom domain.
